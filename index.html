@@ -290,6 +290,23 @@
       .fader-cell { display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1; }
       .fader-cell .fader { flex: 1; min-width: 0; }
       .fader-val { width: 2.5rem; flex-shrink: 0; text-align: right; font-size: 0.75rem; color: var(--dim); }
+      .fader-wrap { position: relative; display: flex; flex: 1; min-width: 0; }
+      .fader-brand {
+        position: absolute; top: 50%; pointer-events: none;
+        left: calc(13px + (100% - 26px) * var(--p, 0.5));
+        transform: translate(-50%, -50%);
+        font-size: 7px; font-weight: 700; letter-spacing: 0.05em; line-height: 1;
+        color: rgba(0,0,0,0.55); text-shadow: 0 1px 0 rgba(255,255,255,0.2);
+      }
+
+      /* ---------- engraved button brand ---------- */
+      button.engraved { position: relative; }
+      .btn-brand {
+        position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+        font-size: 6px; font-weight: 700; letter-spacing: 0.22em; text-indent: 0.22em; line-height: 1;
+        white-space: nowrap; pointer-events: none;
+        color: rgba(0,0,0,0.42); text-shadow: 0 1px 0 rgba(255,255,255,0.13);
+      }
 
       /* ---------- knobs ---------- */
       .knob-unit { display: flex; flex-direction: column; align-items: center; width: 3.5rem; }
@@ -301,23 +318,20 @@
         box-shadow: 0 3px 8px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.18), inset 0 -6px 10px rgba(0,0,0,0.45);
       }
       .knob-pointer { position: absolute; inset: 0; }
-      .knob-pointer span {
+      .knob-pointer .knob-tick {
         position: absolute; left: 50%; top: 3px; width: 3px; height: 11px;
         transform: translateX(-50%); border-radius: 9999px; background: var(--amber);
       }
-      input[type="range"].knob-input {
-        -webkit-appearance: none; appearance: none; background: transparent; cursor: ns-resize;
-        position: absolute; inset: 0; width: 2.75rem; height: 2.75rem; opacity: 0; margin: 0;
+      .knob-pointer .knob-brand {
+        position: absolute; left: 0; right: 0; top: 58%;
+        text-align: center; font-size: 8px; font-weight: 700; letter-spacing: 0.14em; line-height: 1;
+        color: rgba(0,0,0,0.52); text-shadow: 0 1px 0 rgba(255,255,255,0.16);
       }
-      input[type="range"].knob-input::-webkit-slider-runnable-track { background: transparent; }
-      input[type="range"].knob-input::-webkit-slider-thumb {
-        -webkit-appearance: none; appearance: none; width: 44px; height: 44px;
-        border-radius: 9999px; background: transparent; border: none;
+      .knob-ctl {
+        position: absolute; inset: 0; border-radius: 9999px;
+        cursor: ns-resize; touch-action: none; -webkit-tap-highlight-color: transparent;
       }
-      input[type="range"].knob-input::-moz-range-track { background: transparent; }
-      input[type="range"].knob-input::-moz-range-thumb {
-        width: 44px; height: 44px; border-radius: 9999px; background: transparent; border: none;
-      }
+      .knob-ctl:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--brass); }
       .knob-val { text-align: center; font-size: 11px; line-height: 1.25; color: var(--dim); margin-top: 0.25rem; }
       .knob-label { font-size: 11px; font-weight: 600; color: var(--dim); margin-top: 0.125rem; }
 
@@ -617,7 +631,7 @@
         <div class="master-row">
           <span class="row-label">MASTER</span>
           <div class="fader-cell">
-            <input type="range" class="fader" id="master-fader" min="0" max="1" step="0.01" value="0.9" aria-label="Master volume" />
+            <span class="fader-wrap"><input type="range" class="fader" id="master-fader" min="0" max="1" step="0.01" value="0.9" aria-label="Master volume" /><span class="fader-brand" aria-hidden="true">setu</span></span>
             <span class="fader-val led" id="master-val">90</span>
           </div>
         </div>
@@ -628,7 +642,7 @@
             <span id="limiter-label">LIMITER OFF</span>
           </button>
           <div class="fader-cell">
-            <input type="range" class="fader" id="limiter-fader" min="-24" max="0" step="0.5" value="-1" aria-label="Limiter threshold in decibels" />
+            <span class="fader-wrap"><input type="range" class="fader" id="limiter-fader" min="-24" max="0" step="0.5" value="-1" aria-label="Limiter threshold in decibels" /><span class="fader-brand" aria-hidden="true">setu</span></span>
             <span class="fader-val led" id="limiter-val">-1.0</span>
           </div>
           <span class="ceil-label">dB CEIL</span>
@@ -1783,31 +1797,86 @@
     /* ---------------- faders & knobs ---------------- */
     function paintFader(input) {
       var min = parseFloat(input.min), max = parseFloat(input.max), v = parseFloat(input.value);
-      var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
-      input.style.setProperty("--pct", pct + "%");
+      var frac = max > min ? (v - min) / (max - min) : 0;
+      input.style.setProperty("--pct", (frac * 100) + "%");
+      var wrap = input.parentElement;
+      if (wrap && wrap.classList.contains("fader-wrap")) wrap.style.setProperty("--p", frac);
     }
     function makeFaderHTML(cls, min, max, step, value, fill, label) {
-      return '<input type="range" class="fader ' + cls + '" min="' + min + '" max="' + max + '" step="' + step +
-        '" value="' + value + '" style="--fill:' + fill + '" aria-label="' + esc(label) + '" />';
+      return '<span class="fader-wrap"><input type="range" class="fader ' + cls + '" min="' + min + '" max="' + max + '" step="' + step +
+        '" value="' + value + '" style="--fill:' + fill + '" aria-label="' + esc(label) + '" />' +
+        '<span class="fader-brand" aria-hidden="true">setu</span></span>';
     }
-    function makeKnobHTML(id, min, max, step, value, label, fmtVal, caption) {
+    /* Engrave "setu" under the visible label of every labelled button. */
+    function engraveButtons(root) {
+      if (!root || !root.querySelectorAll) return;
+      root.querySelectorAll("button").forEach(function (b) {
+        if (b.classList.contains("engraved")) return;
+        var probe = b.cloneNode(true);
+        probe.querySelectorAll("svg, .btn-brand").forEach(function (n) { n.remove(); });
+        if (!probe.textContent || !probe.textContent.trim()) return;
+        var brand = document.createElement("span");
+        brand.className = "btn-brand";
+        brand.setAttribute("aria-hidden", "true");
+        brand.textContent = "setu";
+        b.appendChild(brand);
+        b.classList.add("engraved");
+      });
+    }
+    function knobBoxHTML(id, min, max, step, value, label) {
       var pct = (value - min) / (max - min);
       var angle = -135 + pct * 270;
+      return '<div class="knob-box">' +
+        '<div class="knob-face"><div class="knob-pointer" data-knob-pointer="' + id + '" style="transform:rotate(' + angle + 'deg)"><span class="knob-tick"></span><span class="knob-brand" aria-hidden="true">setu</span></div></div>' +
+        '<div class="knob-ctl" role="slider" tabindex="0" data-knob="' + id + '" data-min="' + min + '" data-max="' + max + '" data-step="' + step + '" data-value="' + value + '" aria-label="' + esc(label) + '" aria-valuemin="' + min + '" aria-valuemax="' + max + '" aria-valuenow="' + value + '" aria-valuetext="' + esc(knobFormat(id, value)) + '"></div>' +
+      '</div>';
+    }
+    function makeKnobHTML(id, min, max, step, value, label, fmtVal, caption) {
       return '<div class="knob-unit">' +
-        '<div class="knob-box">' +
-          '<div class="knob-face"><div class="knob-pointer" data-knob-pointer="' + id + '" style="transform:rotate(' + angle + 'deg)"><span></span></div></div>' +
-          '<input type="range" class="knob-input" data-knob="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '" aria-label="' + esc(label) + '" />' +
-        '</div>' +
+        knobBoxHTML(id, min, max, step, value, label) +
         '<span class="knob-val led" data-knob-val="' + id + '">' + fmtVal + '</span>' +
         '<span class="knob-label">' + caption + '</span>' +
       '</div>';
     }
-    function paintKnob(input) {
-      var id = input.getAttribute("data-knob");
-      var min = parseFloat(input.min), max = parseFloat(input.max), v = parseFloat(input.value);
+    function paintKnobEl(el) {
+      var id = el.getAttribute("data-knob");
+      var min = parseFloat(el.getAttribute("data-min")), max = parseFloat(el.getAttribute("data-max"));
+      var v = parseFloat(el.getAttribute("data-value"));
       var pct = max > min ? (v - min) / (max - min) : 0;
-      var ptr = document.querySelector('[data-knob-pointer="' + id + '"]');
+      var box = el.closest(".knob-box");
+      var ptr = box ? box.querySelector("[data-knob-pointer]") : null;
       if (ptr) ptr.style.transform = "rotate(" + (-135 + pct * 270) + "deg)";
+      el.setAttribute("aria-valuenow", String(v));
+      el.setAttribute("aria-valuetext", knobFormat(id, v));
+    }
+    /* Live-apply a knob value exactly as the old range "input" event did. */
+    function applyKnobValue(id, kv) {
+      var valSpan = document.querySelector('[data-knob-val="' + id + '"]');
+      if (valSpan) valSpan.textContent = knobFormat(id, kv);
+      var dash = id.lastIndexOf("-");
+      var key = id.slice(0, dash), kIdx = parseInt(id.slice(dash + 1), 10);
+      if (key === "pan") {
+        var t2 = state.project.tracks[kIdx];
+        t2.pan = kv;
+        var chain3 = engine.sources[kIdx];
+        if (chain3 && engine.ctx) chain3.pan.pan.setTargetAtTime(kv, engine.ctx.currentTime, 0.02);
+      } else {
+        var patch = {};
+        patch[key] = kv;
+        liveFx(kIdx, patch);
+      }
+    }
+    function setKnobValue(el, raw, commit) {
+      var min = parseFloat(el.getAttribute("data-min")), max = parseFloat(el.getAttribute("data-max"));
+      var step = parseFloat(el.getAttribute("data-step")) || 1;
+      var v = clamp(raw, min, max);
+      v = parseFloat((Math.round(v / step) * step).toFixed(6));
+      v = clamp(v, min, max);
+      if (v === parseFloat(el.getAttribute("data-value"))) return;
+      el.setAttribute("data-value", String(v));
+      paintKnobEl(el);
+      applyKnobValue(el.getAttribute("data-knob"), v);
+      if (commit) persist();
     }
 
     /* ---------------- track lanes (Timeline) ---------------- */
@@ -1911,12 +1980,7 @@
       return h;
     }
     function makeKnobInner(id, min, max, step, value, label) {
-      var pct = (value - min) / (max - min);
-      var angle = -135 + pct * 270;
-      return '<div class="knob-box">' +
-        '<div class="knob-face"><div class="knob-pointer" data-knob-pointer="' + id + '" style="transform:rotate(' + angle + 'deg)"><span></span></div></div>' +
-        '<input type="range" class="knob-input" data-knob="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '" aria-label="' + esc(label) + '" />' +
-      '</div>';
+      return knobBoxHTML(id, min, max, step, value, label);
     }
 
     /* ---------------- FX panel ---------------- */
@@ -1973,6 +2037,9 @@
       if (nameInput) { nameInput.focus(); nameInput.select(); }
       drawAllWaveforms();
       drawStripMeters();
+      engraveButtons($("lane-list"));
+      engraveButtons($("strip-grid"));
+      engraveButtons($("fx-slot"));
     }
 
     /* Apply an FX patch live (running chain) + state; persist on commit. */
@@ -2166,6 +2233,7 @@
             : "") +
         '</div>';
       }).join("");
+      engraveButtons(list);
     }
     function openProjectsDialog() {
       dbListProjects().then(function (projects) {
@@ -2441,25 +2509,6 @@
             if (chain2 && engine.ctx) chain2.pan.pan.setTargetAtTime(v, engine.ctx.currentTime, 0.02);
           }
         }
-        if (el.classList.contains("knob-input")) {
-          var id = el.getAttribute("data-knob");
-          var kv = parseFloat(el.value);
-          paintKnob(el);
-          var valSpan = document.querySelector('[data-knob-val="' + id + '"]');
-          if (valSpan) valSpan.textContent = knobFormat(id, kv);
-          var dash = id.lastIndexOf("-");
-          var key = id.slice(0, dash), kIdx = parseInt(id.slice(dash + 1), 10);
-          if (key === "pan") {
-            var t2 = state.project.tracks[kIdx];
-            t2.pan = kv;
-            var chain3 = engine.sources[kIdx];
-            if (chain3 && engine.ctx) chain3.pan.pan.setTargetAtTime(kv, engine.ctx.currentTime, 0.02);
-          } else {
-            var patch = {};
-            patch[key] = kv;
-            liveFx(kIdx, patch);
-          }
-        }
       }
       function indexOfStrip(el) {
         var strips = $("strip-grid").children;
@@ -2473,6 +2522,59 @@
       $("lane-list").addEventListener("change", onTrackAreaChange);
       $("strip-grid").addEventListener("change", onTrackAreaChange);
       $("fx-slot").addEventListener("change", onTrackAreaChange);
+
+      /* Knobs: pointer-capture rotary drag (live) + commit on release,
+         arrow keys step the value. touch-action:none on .knob-ctl keeps
+         vertical drags from scrolling the FX bottom sheet. */
+      var knobDrag = null;
+      function knobFromEvent(e) {
+        return e.target && e.target.closest ? e.target.closest(".knob-ctl") : null;
+      }
+      function onKnobPointerDown(e) {
+        var el = knobFromEvent(e);
+        if (!el) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        e.preventDefault();
+        try { el.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+        try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+        knobDrag = { el: el, pid: e.pointerId, startY: e.clientY, startVal: parseFloat(el.getAttribute("data-value")) };
+      }
+      function onKnobPointerMove(e) {
+        if (!knobDrag || e.pointerId !== knobDrag.pid) return;
+        var el = knobDrag.el;
+        var min = parseFloat(el.getAttribute("data-min")), max = parseFloat(el.getAttribute("data-max"));
+        var v = knobDrag.startVal + (knobDrag.startY - e.clientY) * (max - min) / 150;
+        setKnobValue(el, v, false);
+      }
+      function onKnobPointerUp(e) {
+        if (!knobDrag || e.pointerId !== knobDrag.pid) return;
+        var changed = parseFloat(knobDrag.el.getAttribute("data-value")) !== knobDrag.startVal;
+        knobDrag = null;
+        if (changed) persist();
+      }
+      function onKnobKeyDown(e) {
+        var el = knobFromEvent(e);
+        if (!el) return;
+        var step = parseFloat(el.getAttribute("data-step")) || 1;
+        var cur = parseFloat(el.getAttribute("data-value"));
+        var mult = e.shiftKey ? 10 : 1;
+        var next = null;
+        if (e.key === "ArrowUp" || e.key === "ArrowRight") next = cur + step * mult;
+        else if (e.key === "ArrowDown" || e.key === "ArrowLeft") next = cur - step * mult;
+        else if (e.key === "Home") next = parseFloat(el.getAttribute("data-min"));
+        else if (e.key === "End") next = parseFloat(el.getAttribute("data-max"));
+        if (next === null) return;
+        e.preventDefault();
+        setKnobValue(el, next, true);
+      }
+      ["lane-list", "strip-grid", "fx-slot"].forEach(function (cid) {
+        var c = $(cid);
+        c.addEventListener("pointerdown", onKnobPointerDown);
+        c.addEventListener("pointermove", onKnobPointerMove);
+        c.addEventListener("pointerup", onKnobPointerUp);
+        c.addEventListener("pointercancel", onKnobPointerUp);
+        c.addEventListener("keydown", onKnobKeyDown);
+      });
 
       /* Track rename inputs: Enter / Escape */
       function onNameKey(e) {
@@ -2518,6 +2620,7 @@
         if (document.hidden) persistNow();
       });
       window.addEventListener("pagehide", function () { persistNow(); });
+      engraveButtons(document);
     }
 
     /* ---------------- boot ---------------- */
