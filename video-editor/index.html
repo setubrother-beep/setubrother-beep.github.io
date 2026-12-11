@@ -350,7 +350,7 @@
 
   .toast{ position:fixed; left:50%; bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     transform:translate(-50%,16px); background:#232329; border:1px solid #45454f; color:#f0f0f4;
-    padding:11px 18px; border-radius:11px; font-size:14px; font-weight:500; z-index:50;
+    padding:11px 18px; border-radius:11px; font-size:14px; font-weight:500; z-index:70;
     opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; max-width:min(92vw,560px);
     text-align:center; box-shadow:0 14px 34px rgba(0,0,0,.7); }
   .toast.on{ opacity:1; transform:translate(-50%,0); }
@@ -1099,6 +1099,54 @@
     }
   }
 
+  /* ============ EXPORT OPTIONS DIALOG ============ */
+  [hidden]{ display:none !important; }
+  #exportVeil{ z-index:56; }
+  .export-sheet{ max-width:580px; outline:none; }
+  .export-sheet h2{ margin-bottom:4px; }
+  .exp-sub{ font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--dim);
+    margin:0 0 4px; line-height:1.5; word-break:break-word; }
+  .exp-group{ margin-top:15px; }
+  .exp-label{ font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:12.5px;
+    letter-spacing:.24em; color:var(--dim); }
+  .exp-seg{ display:flex; gap:6px; margin-top:7px; flex-wrap:wrap; }
+  .exp-seg .segbtn{ flex:1 1 0; min-width:62px; min-height:44px; padding:5px 6px;
+    font-size:14.5px; letter-spacing:.1em; line-height:1.15; }
+  .exp-seg .segbtn small{ display:block; font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px; letter-spacing:0; opacity:.78; margin-top:2px; font-weight:400; }
+  .exp-seg .segbtn:disabled{ opacity:.36; cursor:not-allowed; }
+  .exp-res .segbtn{ flex:1 1 calc(25% - 5px); }
+  .exp-group.dim{ opacity:.45; }
+  .exp-name-row{ display:flex; align-items:stretch; margin-top:7px; }
+  .exp-name-row input{ flex:1; min-width:0; min-height:46px; border-radius:8px 0 0 8px;
+    border:1px solid #3a3a43; background:var(--inset); color:var(--txt);
+    padding:9px 12px; font-size:16px; font-family:"Barlow",sans-serif;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.7); }
+  .exp-ext{ display:flex; align-items:center; padding:0 13px; background:#202027;
+    border:1px solid #3a3a43; border-left:none; border-radius:0 8px 8px 0;
+    font-family:"IBM Plex Mono",monospace; font-size:13.5px; color:var(--gold2); }
+  .exp-note{ font-size:12.5px; color:var(--faint); line-height:1.45; margin:7px 0 0; }
+  .exp-summary{ margin-top:17px; background:linear-gradient(180deg,var(--lcd2),var(--lcd) 70%);
+    border:1px solid #22345a; border-radius:9px; padding:11px 13px;
+    font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--cyan);
+    line-height:1.55; word-break:break-word;
+    box-shadow:inset 0 4px 18px rgba(0,0,0,.6); }
+  .exp-summary .exp-warn{ color:var(--amber); }
+  .exp-actions{ display:flex; gap:8px; margin-top:16px;
+    position:sticky; bottom:-16px; padding:10px 0 2px;
+    background:linear-gradient(180deg,rgba(20,20,23,0),#141417 34%); }
+  .exp-actions .bigbtn{ flex:1.4; min-height:48px; }
+  .exp-actions .bigbtn.exp-cancel{ flex:.8; }
+  .export-open-btn{ width:100%; margin-top:11px; min-height:42px;
+    color:var(--gold2); border-color:rgba(212,175,55,.55); font-size:14.5px; }
+  @media (max-width:640px){
+    #exportVeil{ padding:10px; align-items:flex-end;
+      padding-bottom:max(10px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+    .export-sheet{ padding:17px 16px 16px; max-height:calc(100dvh - 20px); }
+    .exp-res .segbtn{ flex:1 1 calc(50% - 3px); }
+    .exp-seg .segbtn{ min-height:46px; }
+    .exp-group{ margin-top:13px; }
+  }
 </style>
 </head>
 <body>
@@ -1211,10 +1259,11 @@
           <dt>EDIT</dt><dd id="infoEdit">00:12</dd>
           <dt>FORMAT</dt><dd id="infoFormat">—</dd>
         </dl>
+        <button class="smallbtn export-open-btn" id="exportOptionsBtn" type="button">EXPORT OPTIONS…</button>
         <div class="progress" id="exportProgress"><i></i></div>
         <a class="dl-link" id="downloadLink" href="#" download="setubro-edit.webm">DOWNLOAD VIDEO</a>
         <button class="smallbtn danger cancel-btn" id="cancelExportBtn" type="button">CANCEL EXPORT</button>
-        <p class="export-note">Export plays the multi-track edit through once and records the composited video with the mixed audio, grade and text burned in. Keep this tab in front while it runs.</p>
+        <p class="export-note">EXPORT opens options: resolution (1080p/720p/480p/original), MP4/WebM, video &amp; audio bitrate, audio-only WAV/MP3, file name and save location. Export plays the edit through once — keep this tab in front while it runs.</p>
       </section>
 
       <section class="module" data-panel="keys" aria-label="Keyboard shortcuts">
@@ -1384,8 +1433,101 @@
   </div>
 </div>
 
+<!-- EXPORT OPTIONS DIALOG -->
+<div class="veil" id="exportVeil" role="dialog" aria-modal="true" aria-label="Export options">
+  <div class="sheet export-sheet" id="exportSheet" tabindex="-1">
+    <h2>EXPORT</h2>
+    <p class="exp-sub" id="expProject">—</p>
+
+    <div class="exp-group">
+      <div class="exp-label">MODE</div>
+      <div class="exp-seg" role="group" aria-label="Export mode">
+        <button class="segbtn on" data-exp-mode="video" type="button">VIDEO<small>picture + mixed audio</small></button>
+        <button class="segbtn" data-exp-mode="audio" type="button">AUDIO ONLY<small>mixed tracks, no picture</small></button>
+      </div>
+    </div>
+
+    <div id="expVideoSection">
+      <div class="exp-group">
+        <div class="exp-label">RESOLUTION</div>
+        <div class="exp-seg exp-res" role="group" aria-label="Export resolution">
+          <button class="segbtn" data-exp-res="1920" type="button">1080p<small data-dims-for="1920">1920×1080</small></button>
+          <button class="segbtn" data-exp-res="1280" type="button">720p<small data-dims-for="1280">1280×720</small></button>
+          <button class="segbtn" data-exp-res="854" type="button">480p<small data-dims-for="854">854×480</small></button>
+          <button class="segbtn" data-exp-res="original" type="button">ORIGINAL<small data-dims-for="original">—</small></button>
+        </div>
+        <p class="exp-note" id="expResNote">Aspect ratio follows the project — a vertical edit exports vertical (1080p = 1080×1920).</p>
+      </div>
+
+      <div class="exp-group">
+        <div class="exp-label">FORMAT</div>
+        <div class="exp-seg" role="group" aria-label="Video format">
+          <button class="segbtn" data-exp-format="mp4" type="button">MP4<small>H.264 + AAC</small></button>
+          <button class="segbtn" data-exp-format="webm" type="button">WebM<small>VP9/VP8 + Opus</small></button>
+        </div>
+        <p class="exp-note" id="expFormatNote" hidden></p>
+      </div>
+
+      <div class="exp-group">
+        <div class="exp-label">VIDEO BITRATE</div>
+        <div class="exp-seg" role="group" aria-label="Video bitrate">
+          <button class="segbtn" data-exp-vbitrate="4" type="button">4 Mbps<small>small</small></button>
+          <button class="segbtn" data-exp-vbitrate="8" type="button">8 Mbps<small>balanced</small></button>
+          <button class="segbtn" data-exp-vbitrate="12" type="button">12 Mbps<small>best</small></button>
+          <button class="segbtn" data-exp-vbitrate="20" type="button">20 Mbps<small>max</small></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-group" id="expAudioFormatGroup" hidden>
+      <div class="exp-label">AUDIO FORMAT</div>
+      <div class="exp-seg" role="group" aria-label="Audio format">
+        <button class="segbtn" data-exp-audioformat="wav" type="button">WAV<small>lossless 16-bit</small></button>
+        <button class="segbtn" data-exp-audioformat="mp3" type="button">MP3<small>compressed</small></button>
+      </div>
+      <p class="exp-note" id="expMp3Note" hidden></p>
+    </div>
+
+    <div class="exp-group" id="expAbitrateGroup">
+      <div class="exp-label">AUDIO BITRATE</div>
+      <div class="exp-seg" role="group" aria-label="Audio bitrate">
+        <button class="segbtn" data-exp-abitrate="128" type="button">128 kbps</button>
+        <button class="segbtn" data-exp-abitrate="192" type="button">192 kbps</button>
+        <button class="segbtn" data-exp-abitrate="256" type="button">256 kbps</button>
+        <button class="segbtn" data-exp-abitrate="320" type="button">320 kbps</button>
+      </div>
+      <p class="exp-note" id="expAbitrateNote" hidden>WAV is lossless — audio bitrate does not apply.</p>
+    </div>
+
+    <div class="exp-group">
+      <div class="exp-label">FILE NAME</div>
+      <div class="exp-name-row">
+        <input id="expFilename" type="text" maxlength="80" autocomplete="off" aria-label="Export file name">
+        <span class="exp-ext" id="expExt">.mp4</span>
+      </div>
+    </div>
+
+    <div class="exp-group">
+      <div class="exp-label">SAVE TO</div>
+      <div class="exp-seg" role="group" aria-label="Save location">
+        <button class="segbtn" data-exp-save="picker" type="button">CHOOSE LOCATION…<small>pick folder + name</small></button>
+        <button class="segbtn" data-exp-save="download" type="button">DOWNLOADS<small>browser download folder</small></button>
+      </div>
+      <p class="exp-note" id="expSaveNote"></p>
+    </div>
+
+    <div class="exp-summary" id="expSummary">—</div>
+
+    <div class="exp-actions">
+      <button class="bigbtn exp-cancel" id="expCancelBtn" type="button">CANCEL</button>
+      <button class="bigbtn gold" id="expStartBtn" type="button">START EXPORT</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -3020,19 +3162,87 @@ screen.addEventListener("drop", function(e){
 
 /* ================= EXPORT ================= */
 var recorder = null, exportChunks = [], exportMime = "";
-function pickMime(){
+/* Export options, kept for the session. Resolution/format defaults
+   follow the project until the user picks one explicitly. */
+var exportOpts = {
+  mode: "video",            // "video" | "audio"
+  res: "1280", resChosen: false,   // long edge: 1920 | 1280 | 854 | "original"
+  format: "mp4", formatChosen: false,  // "mp4" | "webm"
+  vbitrate: 12,             // Mbps
+  abitrate: 192,            // kbps
+  audioFormat: "mp3",       // "wav" | "mp3" (audio-only mode)
+  saveTo: "download",       // "picker" | "download"
+  filename: ""
+};
+var exportJob = null;       // snapshot of the running export
+var pickerFailed = false;   // showSaveFilePicker blocked in this frame
+var audioTap = null, audioChunksL = [], audioChunksR = [], audioSampleRate = 48000;
+var prevRenderW = 0, prevRenderH = 0;
+
+function mimeCandidates(format){
+  return format === "mp4"
+    ? ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4"]
+    : ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+}
+/* Best supported mime for a format, or null when this browser cannot
+   record it at all. */
+function pickMimeFor(format){
   if (typeof MediaRecorder === "undefined") return null;
-  var candidates = [
-    "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
-    "video/mp4",
-    "video/webm;codecs=vp9,opus",
-    "video/webm;codecs=vp8,opus",
-    "video/webm"
-  ];
+  var candidates = mimeCandidates(format);
   for (var i = 0; i < candidates.length; i++){
-    if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
+    try { if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i]; }
+    catch (e) {}
   }
-  return "";
+  return null;
+}
+function pickMime(){
+  return pickMimeFor("mp4") || pickMimeFor("webm");
+}
+function evenDim(n){ return Math.max(2, Math.round(n / 2) * 2); }
+/* Export size for a resolution choice. The tier is the long edge, so
+   the project aspect is kept: 16:9 gives 1920×1080 / 1280×720 /
+   854×480, vertical gives 1080×1920 / 720×1280 / 480×854. */
+function exportDims(res){
+  var pw = state.vidW || 1280, ph = state.vidH || 720;
+  if (res === "original"){
+    var s = Math.min(1, 3840 / Math.max(pw, ph));
+    return { w: evenDim(pw * s), h: evenDim(ph * s) };
+  }
+  var scale = (+res) / Math.max(pw, ph);
+  return { w: evenDim(pw * scale), h: evenDim(ph * scale) };
+}
+function hasAudibleAudio(){
+  return clips.some(function(c){
+    return (c.kind === "audio" || c.kind === "video") && !trackById(c.trackId).muted;
+  });
+}
+function sanitizeFilename(name){
+  var clean = String(name || "")
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^[.\-]+|[.\-]+$/g, "");
+  return clean || "setubro-edit";
+}
+function exportExt(){
+  return exportOpts.mode === "audio" ? exportOpts.audioFormat : exportOpts.format;
+}
+function exportPickerMime(ext){
+  return ext === "mp4" ? "video/mp4" : ext === "webm" ? "video/webm"
+       : ext === "wav" ? "audio/wav" : "audio/mpeg";
+}
+function estimateExportBytes(){
+  var dur = contentDur();
+  if (exportOpts.mode === "audio"){
+    if (exportOpts.audioFormat === "wav")
+      return (audioCtx ? audioCtx.sampleRate : 48000) * 4 * dur;
+    return exportOpts.abitrate * 1000 * dur / 8;
+  }
+  return (exportOpts.vbitrate * 1000000 + exportOpts.abitrate * 1000) * dur / 8;
+}
+function fmtSize(bytes){
+  if (bytes < 1048576) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+  return (bytes / 1048576).toFixed(1) + " MB";
 }
 var previewCanvas = $("previewCanvas");
 var previewCtx = previewCanvas.getContext("2d");
@@ -3153,85 +3363,489 @@ function drawCurrent(){
 }
 function drawComposite(){ drawCurrent(); }
 
-function startExport(){
+/* ================= EXPORT OPTIONS DIALOG ================= */
+function segSelect(selector, attr, value){
+  document.querySelectorAll(selector).forEach(function(btn){
+    btn.classList.toggle("on", btn.getAttribute(attr) === String(value));
+  });
+}
+function refreshExportDialog(){
+  var o = exportOpts;
+  /* defaults follow the project until picked explicitly */
+  if (!o.resChosen){
+    var longEdge = Math.max(state.vidW || 1280, state.vidH || 720);
+    o.res = longEdge >= 1920 ? "1920" : longEdge >= 1280 ? "1280" : "854";
+  }
+  var mp4Mime = pickMimeFor("mp4"), webmMime = pickMimeFor("webm");
+  if (!o.formatChosen) o.format = mp4Mime ? "mp4" : "webm";
+  if (o.format === "mp4" && !mp4Mime && webmMime) o.format = "webm";
+  if (o.format === "webm" && !webmMime && mp4Mime) o.format = "mp4";
+  var mp3OK = typeof window.lamejs !== "undefined" && !!window.lamejs.Mp3Encoder;
+  if (!mp3OK && o.audioFormat === "mp3") o.audioFormat = "wav";
+  var pickerOK = typeof window.showSaveFilePicker === "function" && !pickerFailed;
+  if (!pickerOK && o.saveTo === "picker") o.saveTo = "download";
+
+  $("expProject").textContent =
+    state.clipName + " · " + (state.vidW || 1280) + "×" + (state.vidH || 720) +
+    " · " + fmtMS(contentDur()) + " · V1/V2 + A1/A2 mix";
+  segSelect("[data-exp-mode]", "data-exp-mode", o.mode);
+  $("expVideoSection").hidden = o.mode !== "video";
+  $("expAudioFormatGroup").hidden = o.mode !== "audio";
+  ["1920", "1280", "854", "original"].forEach(function(res){
+    var d = exportDims(res);
+    var el = document.querySelector("[data-dims-for=\"" + res + "\"]");
+    if (el) el.textContent = d.w + "×" + d.h;
+  });
+  segSelect("[data-exp-res]", "data-exp-res", o.res);
+  $("expResNote").textContent =
+    "Aspect ratio follows the project — a vertical edit exports vertical (1080p = 1080×1920)." +
+    (Math.max(state.vidW || 0, state.vidH || 0) > 3840
+      ? " Original is capped at 3840 on the long edge." : "");
+  segSelect("[data-exp-format]", "data-exp-format", o.format);
+  document.querySelector("[data-exp-format=\"mp4\"]").disabled = !mp4Mime;
+  document.querySelector("[data-exp-format=\"webm\"]").disabled = !webmMime;
+  var fmtNote = $("expFormatNote");
+  if (!mp4Mime && !webmMime){
+    fmtNote.hidden = false;
+    fmtNote.textContent = "Video recording is not supported in this browser — audio-only export still works.";
+  } else if (!mp4Mime || !webmMime){
+    fmtNote.hidden = false;
+    fmtNote.textContent = (!mp4Mime ? "MP4" : "WebM") +
+      " recording is not supported in this browser, so it is unavailable here.";
+  } else fmtNote.hidden = true;
+  segSelect("[data-exp-vbitrate]", "data-exp-vbitrate", o.vbitrate);
+  segSelect("[data-exp-audioformat]", "data-exp-audioformat", o.audioFormat);
+  document.querySelector("[data-exp-audioformat=\"mp3\"]").disabled = !mp3OK;
+  var mp3Note = $("expMp3Note");
+  mp3Note.hidden = mp3OK;
+  if (!mp3OK) mp3Note.textContent = "MP3 encoder could not load — WAV is available.";
+  segSelect("[data-exp-abitrate]", "data-exp-abitrate", o.abitrate);
+  var wavLossless = o.mode === "audio" && o.audioFormat === "wav";
+  $("expAbitrateGroup").classList.toggle("dim", wavLossless);
+  document.querySelectorAll("[data-exp-abitrate]").forEach(function(btn){
+    btn.disabled = wavLossless;
+  });
+  $("expAbitrateNote").hidden = !wavLossless;
+  segSelect("[data-exp-save]", "data-exp-save", o.saveTo);
+  document.querySelector("[data-exp-save=\"picker\"]").disabled = !pickerOK;
+  $("expSaveNote").textContent = pickerOK
+    ? (o.saveTo === "picker"
+        ? "The folder picker opens when you tap START EXPORT, before rendering begins."
+        : "The finished file downloads to the browser's download folder.")
+    : "This browser cannot open a save-location picker, so the finished file goes to Downloads.";
+  $("expExt").textContent = "." + exportExt();
+
+  var dims = exportDims(o.res);
+  var summary = o.mode === "audio"
+    ? (o.audioFormat === "wav"
+        ? "WAV · lossless 16-bit stereo · mixed A1/A2 + video audio"
+        : "MP3 · " + o.abitrate + " kbps stereo · mixed A1/A2 + video audio")
+    : o.format.toUpperCase() + " · " + dims.w + "×" + dims.h +
+      " · " + o.vbitrate + " Mbps video · " + o.abitrate + " kbps audio";
+  summary += " · " + fmtMS(contentDur()) + " · approx " + fmtSize(estimateExportBytes());
+  var warn = hasAudibleAudio() ? "" :
+    "<br><span class=\"exp-warn\">No audio on the timeline — the export will be silent.</span>";
+  $("expSummary").innerHTML = summary + warn;
+}
+function openExportDialog(){
+  if (state.exporting){ toast("Export is already running"); return; }
+  if (contentDur() <= 0){ toast("Timeline is empty — add a clip before exporting"); return; }
+  if (!exportOpts.filename){
+    exportOpts.filename = sanitizeFilename(state.clipName);
+    $("expFilename").value = exportOpts.filename;
+  }
+  refreshExportDialog();
+  $("exportVeil").classList.add("on");
+  try { $("exportSheet").focus({ preventScroll: true }); } catch (e) { $("exportSheet").focus(); }
+}
+function closeExportDialog(){
+  $("exportVeil").classList.remove("on");
+}
+function bindExportSeg(selector, attr, apply){
+  document.querySelectorAll(selector).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (btn.disabled) return;
+      apply(btn.getAttribute(attr));
+      refreshExportDialog();
+    });
+  });
+}
+bindExportSeg("[data-exp-mode]", "data-exp-mode", function(v){ exportOpts.mode = v; });
+bindExportSeg("[data-exp-res]", "data-exp-res", function(v){
+  exportOpts.res = v; exportOpts.resChosen = true;
+});
+bindExportSeg("[data-exp-format]", "data-exp-format", function(v){
+  exportOpts.format = v; exportOpts.formatChosen = true;
+});
+bindExportSeg("[data-exp-vbitrate]", "data-exp-vbitrate", function(v){
+  exportOpts.vbitrate = +v;
+});
+bindExportSeg("[data-exp-audioformat]", "data-exp-audioformat", function(v){
+  exportOpts.audioFormat = v;
+});
+bindExportSeg("[data-exp-abitrate]", "data-exp-abitrate", function(v){
+  exportOpts.abitrate = +v;
+});
+bindExportSeg("[data-exp-save]", "data-exp-save", function(v){
+  exportOpts.saveTo = v;
+});
+$("expFilename").addEventListener("input", function(e){
+  exportOpts.filename = e.target.value;
+});
+$("expFilename").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); startExportFromDialog(); }
+});
+$("expCancelBtn").addEventListener("click", closeExportDialog);
+$("exportVeil").addEventListener("click", function(e){
+  if (e.target === $("exportVeil")) closeExportDialog();
+});
+$("expStartBtn").addEventListener("click", startExportFromDialog);
+
+/* START EXPORT: when a save location was chosen, the picker must run
+   inside this tap (user activation) and before the long render. */
+async function startExportFromDialog(){
   if (state.exporting) return;
   if (contentDur() <= 0){ toast("Timeline is empty — add a clip before exporting"); return; }
-  var mime = pickMime();
-  if (mime === null){ toast("Export is not supported in this browser"); return; }
-  if (!glOK){ toast("WebGL unavailable — cannot export"); return; }
-  ensureAudio();
-  exportMime = mime;
-  var stream;
-  try { stream = previewCanvas.captureStream(30); }
-  catch (e){ toast("Canvas capture is not supported in this browser"); return; }
-  var hasAudio = clips.some(function(c){
-    return (c.kind === "audio" || c.kind === "video") && !trackById(c.trackId).muted;
-  });
-  if (exportDest){
-    exportDest.stream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); });
+  var o = exportOpts;
+  o.filename = sanitizeFilename($("expFilename").value || o.filename);
+  $("expFilename").value = o.filename;
+  var ext = exportExt();
+  var job = {
+    mode: o.mode, res: o.res, dims: exportDims(o.res),
+    format: o.format, vbitrate: o.vbitrate, abitrate: o.abitrate,
+    audioFormat: o.audioFormat, ext: ext,
+    filename: o.filename + "." + ext,
+    mime: o.mode === "video" ? pickMimeFor(o.format) : null,
+    handle: null
+  };
+  if (job.mode === "video"){
+    if (!job.mime){
+      toast(o.format.toUpperCase() + " recording is not supported in this browser");
+      refreshExportDialog();
+      return;
+    }
+    if (!glOK){ toast("WebGL unavailable — cannot export"); return; }
   }
-  exportChunks = [];
+  if (job.mode === "audio" && job.audioFormat === "mp3" &&
+      (typeof window.lamejs === "undefined" || !window.lamejs.Mp3Encoder)){
+    toast("MP3 encoder could not load — choose WAV");
+    refreshExportDialog();
+    return;
+  }
+  if (o.saveTo === "picker" && typeof window.showSaveFilePicker === "function"){
+    var accept = {};
+    accept[exportPickerMime(ext)] = ["." + ext];
+    try {
+      job.handle = await window.showSaveFilePicker({
+        suggestedName: job.filename,
+        types: [{ description: ext.toUpperCase() + " file", accept: accept }]
+      });
+    } catch (e) {
+      if (e && e.name === "AbortError"){
+        toast("Save location cancelled — export not started");
+        return;
+      }
+      pickerFailed = true;
+      o.saveTo = "download";
+      toast("Location picker unavailable here — saving to Downloads instead");
+      refreshExportDialog();
+    }
+  }
+  closeExportDialog();
+  beginExport(job);
+}
+
+/* Exact render size for the export (preview/composite/GL together).
+   Aspect matches the project, so the on-screen preview does not move. */
+function setRenderSize(w, h){
+  glCanvas.width = w; glCanvas.height = h;
+  previewCanvas.width = w; previewCanvas.height = h;
+  compCanvas.width = w; compCanvas.height = h;
+  fitScreen();
+}
+function restoreRenderSize(){
+  if (prevRenderW && (previewCanvas.width !== prevRenderW ||
+                      previewCanvas.height !== prevRenderH)){
+    setRenderSize(prevRenderW, prevRenderH);
+  }
+  prevRenderW = 0; prevRenderH = 0;
+  drawCurrent();
+}
+
+/* Audio-only capture: tap the same export mix bus the video recorder
+   hears, so track volume/mute, clip volume and transition fades are
+   identical. Samples are stored as Int16 channel chunks. */
+function floatToInt16(buf){
+  var out = new Int16Array(buf.length);
+  for (var i = 0; i < buf.length; i++){
+    var s = clamp(buf[i], -1, 1);
+    out[i] = s < 0 ? s * 32768 : s * 32767;
+  }
+  return out;
+}
+function startAudioTap(){
+  audioChunksL = []; audioChunksR = [];
+  audioSampleRate = audioCtx.sampleRate;
+  var proc = audioCtx.createScriptProcessor(4096, 2, 2);
+  var zero = audioCtx.createGain();
+  zero.gain.value = 0;
+  proc.onaudioprocess = function(e){
+    if (!state.exporting || state.exportCancelled) return;
+    var l = e.inputBuffer.getChannelData(0);
+    var r = e.inputBuffer.numberOfChannels > 1
+      ? e.inputBuffer.getChannelData(1) : l;
+    audioChunksL.push(floatToInt16(l));
+    audioChunksR.push(floatToInt16(r));
+  };
+  exportGain.connect(proc);
+  proc.connect(zero);
+  zero.connect(audioCtx.destination);
+  audioTap = { proc: proc, zero: zero };
+}
+function stopAudioTap(){
+  if (!audioTap) return;
+  try { exportGain.disconnect(audioTap.proc); } catch (e) {}
+  try { audioTap.proc.disconnect(); } catch (e) {}
+  try { audioTap.zero.disconnect(); } catch (e) {}
+  audioTap.proc.onaudioprocess = null;
+  audioTap = null;
+}
+function encodeWavBlob(){
+  var total = 0, i;
+  for (i = 0; i < audioChunksL.length; i++) total += audioChunksL[i].length;
+  var buffer = new ArrayBuffer(44 + total * 4);
+  var view = new DataView(buffer);
+  function writeStr(off, s){
+    for (var j = 0; j < s.length; j++) view.setUint8(off + j, s.charCodeAt(j));
+  }
+  writeStr(0, "RIFF"); view.setUint32(4, 36 + total * 4, true);
+  writeStr(8, "WAVE"); writeStr(12, "fmt ");
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 2, true); view.setUint32(24, audioSampleRate, true);
+  view.setUint32(28, audioSampleRate * 4, true);
+  view.setUint16(32, 4, true); view.setUint16(34, 16, true);
+  writeStr(36, "data"); view.setUint32(40, total * 4, true);
+  var off = 44;
+  for (i = 0; i < audioChunksL.length; i++){
+    var L = audioChunksL[i], R = audioChunksR[i];
+    for (var k = 0; k < L.length; k++){
+      view.setInt16(off, L[k], true);
+      view.setInt16(off + 2, R[k], true);
+      off += 4;
+    }
+  }
+  return new Blob([buffer], { type: "audio/wav" });
+}
+/* MP3 encoding runs in slices so a long mix does not freeze the page. */
+function encodeAudioExport(job){
+  $("exportProgress").classList.add("on");
+  $("exportProgress").querySelector("i").style.width = "0%";
+  lcdParam("EXPORT", "Encoding " + job.audioFormat.toUpperCase() + "…",
+           "Mix captured — encoding the audio file");
+  if (job.audioFormat === "wav"){
+    var blob = encodeWavBlob();
+    audioChunksL = []; audioChunksR = [];
+    deliverExport(job, blob);
+    return;
+  }
+  var encoder;
   try {
-    recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 12000000 } : undefined);
-  } catch (e){
-    try { recorder = new MediaRecorder(stream); exportMime = recorder.mimeType || ""; }
-    catch (e2){ toast("Could not start the recorder"); return; }
+    encoder = new window.lamejs.Mp3Encoder(2, audioSampleRate, job.abitrate);
+  } catch (e) {
+    toast("MP3 encoding failed at this sample rate — saving WAV instead");
+    job.audioFormat = "wav"; job.ext = "wav";
+    job.filename = job.filename.replace(/\.mp3$/i, ".wav");
+    var wavBlob = encodeWavBlob();
+    audioChunksL = []; audioChunksR = [];
+    deliverExport(job, wavBlob);
+    return;
   }
-  recorder.ondataavailable = function(e){ if (e.data && e.data.size) exportChunks.push(e.data); };
-  recorder.onstop = finishExport;
+  var parts = [], idx = 0, totalChunks = audioChunksL.length;
+  function step(){
+    var end = Math.min(totalChunks, idx + 40);
+    for (; idx < end; idx++){
+      var out = encoder.encodeBuffer(audioChunksL[idx], audioChunksR[idx]);
+      if (out.length) parts.push(new Uint8Array(out));
+    }
+    $("exportProgress").querySelector("i").style.width =
+      (totalChunks ? idx / totalChunks * 100 : 100).toFixed(1) + "%";
+    if (idx < totalChunks){ setTimeout(step, 0); return; }
+    var tail = encoder.flush();
+    if (tail.length) parts.push(new Uint8Array(tail));
+    audioChunksL = []; audioChunksR = [];
+    deliverExport(job, new Blob(parts, { type: "audio/mpeg" }));
+  }
+  setTimeout(step, 30);
+}
+
+function beginExport(job){
+  ensureAudio();
+  exportJob = job;
+  exportChunks = [];
+  exportMime = job.mime || "";
+  if (job.mode === "video"){
+    prevRenderW = previewCanvas.width;
+    prevRenderH = previewCanvas.height;
+    setRenderSize(job.dims.w, job.dims.h);
+    var stream;
+    try { stream = previewCanvas.captureStream(30); }
+    catch (e){
+      restoreRenderSize();
+      exportJob = null;
+      toast("Canvas capture is not supported in this browser");
+      return;
+    }
+    if (exportDest){
+      exportDest.stream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); });
+    }
+    var recOpts = {
+      mimeType: job.mime,
+      videoBitsPerSecond: job.vbitrate * 1000000,
+      audioBitsPerSecond: job.abitrate * 1000
+    };
+    try { recorder = new MediaRecorder(stream, recOpts); }
+    catch (e1) {
+      try { recorder = new MediaRecorder(stream, { mimeType: job.mime }); }
+      catch (e2) {
+        try {
+          recorder = new MediaRecorder(stream);
+          exportMime = recorder.mimeType || "";
+          job.ext = exportMime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+          job.filename = job.filename.replace(/\.(mp4|webm)$/i, "." + job.ext);
+        } catch (e3) {
+          restoreRenderSize();
+          exportJob = null;
+          toast("Could not start the recorder");
+          return;
+        }
+      }
+    }
+    recorder.ondataavailable = function(e){
+      if (e.data && e.data.size) exportChunks.push(e.data);
+    };
+    recorder.onstop = finishExport;
+  } else {
+    if (!audioCtx || !exportGain){
+      exportJob = null;
+      toast("Audio is not available in this browser — cannot export audio");
+      return;
+    }
+    recorder = null;
+  }
   state.exporting = true;
   state.exportCancelled = false;
+  if (job.mode === "audio") startAudioTap();
   $("downloadLink").classList.remove("on");
   $("exportProgress").classList.add("on");
   $("exportProgress").querySelector("i").style.width = "0%";
   $("cancelExportBtn").classList.add("on");
   $("recBadge").classList.add("on");
   $("exportBtnTop").disabled = true;
-  var ext = (exportMime.indexOf("mp4") >= 0) ? "MP4" : "WebM";
-  $("infoFormat").textContent = ext + " · " + previewCanvas.width + "×" + previewCanvas.height +
-    " · " + (hasAudio ? "mixed audio" : "silent");
-  lcdParam("EXPORT", ext + " recording…", "Playing the multi-track edit through — keep this tab in front");
+  $("pExport").disabled = true;
+  var label = job.mode === "audio"
+    ? job.audioFormat.toUpperCase() + " · " +
+      (job.audioFormat === "wav" ? "lossless" : job.abitrate + " kbps") + " · mixed audio"
+    : job.ext.toUpperCase() + " · " + job.dims.w + "×" + job.dims.h +
+      " · " + job.vbitrate + " Mbps · " +
+      (hasAudibleAudio() ? "mixed audio" : "silent");
+  $("infoFormat").textContent = label;
+  lcdParam("EXPORT", label + " recording…",
+           "Playing the multi-track edit through — keep this tab in front");
   seekTimeline(0, true);
   drawCurrent();
-  recorder.start(250);
+  if (recorder) recorder.start(250);
   setPlaying(true);
   $("lcdState").textContent = "EXPORTING";
   if (mobileMQ.matches) openSheet("clip");
-  toast("Exporting " + ext + " — playing through the edit");
+  toast("Exporting " + label + " — playing through the edit");
 }
 function stopExport(cancelled){
   if (!state.exporting) return;
   state.exportCancelled = !!cancelled;
   setPlaying(false);
   if (recorder && recorder.state !== "inactive"){
-    setTimeout(function(){ try { recorder.stop(); } catch (e) { finishExport(); } }, 250);
+    setTimeout(function(){
+      try { recorder.stop(); } catch (e) { finishExport(); }
+    }, 250);
+  } else if (exportJob && exportJob.mode === "audio"){
+    /* let the last audio block reach the tap before encoding */
+    setTimeout(finishExport, cancelled ? 0 : 220);
   } else finishExport();
 }
 function finishExport(){
   if (!state.exporting) return;
   state.exporting = false;
-  $("exportProgress").classList.remove("on");
+  var job = exportJob;
   $("cancelExportBtn").classList.remove("on");
   $("recBadge").classList.remove("on");
   $("exportBtnTop").disabled = false;
+  $("pExport").disabled = false;
   $("lcdState").textContent = "PAUSED";
-  if (state.exportCancelled || !exportChunks.length){
+  if (state.exportCancelled || !job){
+    stopAudioTap();
+    audioChunksL = []; audioChunksR = [];
+    restoreRenderSize();
+    $("exportProgress").classList.remove("on");
+    exportJob = null;
     lcdParam("EXPORT", "Cancelled", "Nothing was saved");
     toast("Export cancelled");
     return;
   }
-  var type = exportMime || "video/webm";
-  var blob = new Blob(exportChunks, { type: type });
-  var ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
+  if (job.mode === "audio"){
+    stopAudioTap();
+    if (!audioChunksL.length){
+      $("exportProgress").classList.remove("on");
+      exportJob = null;
+      lcdParam("EXPORT", "No audio captured", "Nothing was saved");
+      toast("Export failed — no audio was captured");
+      return;
+    }
+    encodeAudioExport(job);
+    return;
+  }
+  restoreRenderSize();
+  if (!exportChunks.length){
+    $("exportProgress").classList.remove("on");
+    exportJob = null;
+    lcdParam("EXPORT", "No video captured", "Nothing was saved");
+    toast("Export failed — nothing was recorded");
+    return;
+  }
+  var blob = new Blob(exportChunks, { type: exportMime || "video/webm" });
+  exportChunks = [];
+  deliverExport(job, blob);
+}
+function deliverExport(job, blob){
+  $("exportProgress").classList.remove("on");
+  exportJob = null;
   var url = URL.createObjectURL(blob);
   var link = $("downloadLink");
   link.href = url;
-  link.download = "setubro-edit." + ext;
-  link.textContent = "DOWNLOAD VIDEO · " + (blob.size / 1048576).toFixed(1) + " MB";
+  link.download = job.filename;
+  link.textContent = (job.handle ? "DOWNLOAD AGAIN" :
+    "DOWNLOAD " + (job.mode === "audio" ? "AUDIO" : "VIDEO")) +
+    " · " + fmtSize(blob.size);
   link.classList.add("on");
   if (mobileMQ.matches) openSheet("clip");
   else { try { link.scrollIntoView({ block: "nearest" }); } catch (e) {} }
-  lcdParam("EXPORT DONE", (blob.size / 1048576).toFixed(1) + " MB", ext.toUpperCase() + " ready — tap DOWNLOAD VIDEO");
+  if (job.handle){
+    lcdParam("EXPORT DONE", fmtSize(blob.size), "Writing " + job.filename + "…");
+    job.handle.createWritable().then(function(writable){
+      return writable.write(blob).then(function(){ return writable.close(); });
+    }).then(function(){
+      lcdParam("EXPORT SAVED", fmtSize(blob.size),
+               job.filename + " written to the chosen location");
+      toast("Saved " + job.filename + " to the chosen location");
+    }).catch(function(){
+      lcdParam("EXPORT DONE", fmtSize(blob.size),
+               "Could not write to the chosen location — tap DOWNLOAD AGAIN");
+      toast("Could not write to the chosen location — use the download button");
+    });
+    return;
+  }
+  lcdParam("EXPORT DONE", fmtSize(blob.size),
+           job.filename + " ready — tap DOWNLOAD " +
+           (job.mode === "audio" ? "AUDIO" : "VIDEO"));
   toast("Export finished — download is ready");
 }
 
@@ -3291,7 +3905,8 @@ $("volSlider").addEventListener("input", function(e){
   syncMedia(false);
 });
 $("importBtnTop").addEventListener("click", function(){ openImport(state.targetTrackId === "T1" ? null : state.targetTrackId); });
-$("exportBtnTop").addEventListener("click", startExport);
+$("exportBtnTop").addEventListener("click", openExportDialog);
+$("exportOptionsBtn").addEventListener("click", openExportDialog);
 $("cancelExportBtn").addEventListener("click", function(){ stopExport(true); });
 $("addTextBtn").addEventListener("click", function(){ addTextClip(state.t, true); });
 $("splitBtn").addEventListener("click", splitAtPlayhead);
@@ -3393,7 +4008,7 @@ $("keysVeil").addEventListener("click", function(e){
 });
 $("pDelete").addEventListener("click", function(){ deleteSelected(false); });
 $("pReset").addEventListener("click", resetGrade);
-$("pExport").addEventListener("click", startExport);
+$("pExport").addEventListener("click", openExportDialog);
 $("pMute").addEventListener("click", function(){
   state.muted = !state.muted;
   if (masterGain) masterGain.gain.value = state.muted ? 0 : masterVol();
@@ -3491,7 +4106,7 @@ document.addEventListener("keydown", function(e){
     case "Home": e.preventDefault(); seekTimeline(0, true); break;
     case "End": e.preventDefault(); seekTimeline(contentDur(), true); break;
     case "?": if (!e.repeat) $("keysVeil").classList.toggle("on"); break;
-    case "Escape": $("keysVeil").classList.remove("on"); if (document.body.classList.contains("deck-open")) closeGradeDeck(); else closeSheet(); break;
+    case "Escape": if ($("exportVeil").classList.contains("on")){ closeExportDialog(); break; } $("keysVeil").classList.remove("on"); if (document.body.classList.contains("deck-open")) closeGradeDeck(); else closeSheet(); break;
   }
 });
 /* One-screen fit (PC/Mac and phone): size the preview to the monitor
@@ -3584,8 +4199,8 @@ buildWheels();
 refreshLCDValues();
 loadDemo(false);
 var mime0 = pickMime();
-$("infoFormat").textContent = mime0 === null ? "Not supported here" :
-  ((mime0.indexOf("mp4") >= 0 ? "MP4" : "WebM") + " · up to 1280 wide");
+$("infoFormat").textContent = mime0 === null ? "Video not supported here" :
+  ((mime0.indexOf("mp4") >= 0 ? "MP4" : "WebM") + " · options on EXPORT");
 requestAnimationFrame(frame);
 fitScreen();
 setTimeout(function(){ fitScreen(); refreshWheels(); }, 60);
