@@ -102,7 +102,7 @@ header{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-are
 .key{position:relative;height:34px;border-radius:7px;font:600 8.5px/1.15 var(--sans);letter-spacing:.06em;color:#d7d6d3;text-transform:uppercase;padding:0 4px;
  background:linear-gradient(180deg,#323337,#26272a);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 #121214,0 4px 8px rgba(0,0,0,.45);transition:transform .06s,box-shadow .06s,color .15s}
 .key:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 #121214,0 1px 3px rgba(0,0,0,.5)}
-.key.on{color:#fff8e6;text-shadow:0 0 8px rgba(243,226,179,.65)}
+.key{overflow:hidden}.key.long{font-size:6.5px;letter-spacing:0}.key.on{color:#fff8e6;text-shadow:0 0 8px rgba(243,226,179,.65)}
 .key.on::after{content:"";position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:#f3d58a;box-shadow:0 0 6px #f0c45c,0 0 12px rgba(240,196,92,.6)}
 .key svg{width:13px;height:13px;display:block;margin:auto}
 .key.blank{height:14px;border-radius:4px}
@@ -840,7 +840,7 @@ const balls={};
 function mkKey(label,fn,id){const b=document.createElement('button');b.className='key'+(label.replace(/<[^>]+>/g,'').length>8?' long':'');b.innerHTML=label;b.onclick=fn;if(id)b.id=id;return b;}
 LOOKS.forEach((n,i)=>$('#leftKeys').appendChild(mkKey(n,()=>{pushUndo();S.look=i;uiDirty=true;syncKeys();toast('Look',n);},'look'+i)));
 $('#leftKeys').append(mkKey('Split Clip',()=>{if(window.__splitClip)window.__splitClip();else{S.split=!S.split;syncKeys();}},'kSplit'),mkKey('Bypass',()=>{S.bypass=!S.bypass;syncKeys();toast('Bypass',S.bypass?'original':'graded');},'kBypass'),mkKey('Reset<br>All',resetAll));
-const RK=[['Import',()=>$('#file').click()],['Demo',loadDemo],['Export',exportVideo],['Still',grabStill],['Undo',doUndo],['Full',full],['Mark In',()=>setIn(curT())],['Mark Out',()=>setOut(curT())],['Clear',()=>{inT=0;outT=src.dur;uiDirty=true;toast('Mark','cleared');}],['Loop',()=>{S.loop=!S.loop;syncKeys();toast('Loop',S.loop?'on':'off');},'kLoop'],['Mute',()=>{S.mute=!S.mute;syncKeys();toast('Audio',S.mute?'muted':'on');},'kMute'],['© Credit',()=>{S.credit=!S.credit;syncKeys();toast('Export credit',S.credit?'© Setu on':'off');},'kCredit']];
+const RK=[['Import',()=>$('#file').click()],['Demo',()=>loadDemo()],['Export',()=>exportVideo()],['Still',grabStill],['Undo',doUndo],['Full',full],['Mark In',()=>setIn(curT())],['Mark Out',()=>setOut(curT())],['Clear',()=>{inT=0;outT=src.dur;uiDirty=true;toast('Mark','cleared');}],['Loop',()=>{S.loop=!S.loop;syncKeys();toast('Loop',S.loop?'on':'off');},'kLoop'],['Mute',()=>{S.mute=!S.mute;syncKeys();toast('Audio',S.mute?'muted':'on');},'kMute'],['© Credit',()=>{S.credit=!S.credit;syncKeys();toast('Export credit',S.credit?'© Setu on':'off');},'kCredit']];
 RK.forEach(([l,f,id])=>$('#rightKeys').appendChild(mkKey(l,f,id)));
 [['start','start'],['end','end'],['prev','prev'],['next','next'],['stop','stop'],['play','play']].forEach(([a,ic])=>$('#transport').appendChild(mkKey(IC[ic],()=>act(a),a==='play'?'kPlay':null)));
 function resetAll(){pushUndo();for(const k in P)V[k]=P[k].d;S.look=0;S.split=false;S.bypass=false;uiDirty=true;syncKeys();toast('Grade','reset');if(src.type==='video')vid.playbackRate=1;}
@@ -852,7 +852,7 @@ function syncKeys(){
  $('#bSplit').classList.toggle('on',S.split&&!S.bypass);$('#bBypass').classList.toggle('on',S.bypass);
  $('#mLook').textContent=LOOKS[S.look];
 }
-function full(){const v=$('#viewer');(v.requestFullscreen||v.webkitRequestFullscreen||function(){}).call(v);}
+function full(){const v=$('#viewer');const r=(v.requestFullscreen||v.webkitRequestFullscreen);if(!r){toast('Full','not supported here');return;}try{const pr=r.call(v);if(pr&&pr.catch)pr.catch(()=>{try{document.documentElement.requestFullscreen();}catch(e){toast('Full','blocked by browser');}});}catch(e){toast('Full','blocked by browser');}}
 
 /* ---------------- timeline ---------------- */
 const track=$('#track'),strip=$('#strip');
@@ -1599,7 +1599,7 @@ document.querySelector('#file').onchange=function(e){
 };
 loadDemo=function(){pause();snapshot();clips=clips.filter(function(c){return c.track!=='V1';});
  clips.unshift({id:uid++,track:'V1',kind:'demo',name:'Demo Reel',start:0,dur:12,offset:0,srcDur:12,vol:1,trans:{type:'none',dur:.7}});
- src.name='Demo Reel';setSource(1280,720);refreshSeq(false);seek(0);};
+ src.name='Demo Reel';setSource(1280,720);refreshSeq(false);seek(0);toast('Demo','reset');};
 /* ---------- keyboard: Premiere clip keys (capture, before core) ---------- */
 addEventListener('keydown',function(e){
  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable)return;
@@ -1751,7 +1751,7 @@ refreshSeq(false);seek(0);requestAnimationFrame(mtLoop);
  .mt-area{height:32px}.mt-head{min-height:32px}
  .mt-head button{width:24px;height:24px}
  .deck-wrap{position:relative;padding:6px 10px 3px;max-width:none}
- .deck{padding-bottom:6px;border-radius:20px}
+ .deck{padding:28px 0 6px;border-radius:20px}
  .deck-top{padding:6px 14px;gap:12px}
  .lcd{padding:3px 9px 4px}.lcd-title{font-size:13px}.lcd-vals b{font-size:11px}
  .keys{grid-template-columns:repeat(4,48px);gap:4px}.key{height:19px;font-size:7.5px}
@@ -1779,6 +1779,7 @@ refreshSeq(false);seek(0);requestAnimationFrame(mtLoop);
   t.title='Collapse / expand grading panel';
   t.addEventListener('click',function(){var off=document.body.classList.toggle('deck-off');t.textContent=off?'PANEL \u25B4':'PANEL \u25BE';});
   wrap.appendChild(t);}
+ if(typeof syncKeys==='function')syncKeys();
 })();
 </script>
 </body>
