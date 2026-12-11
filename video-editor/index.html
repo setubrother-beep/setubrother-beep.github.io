@@ -221,9 +221,9 @@
   .seg-label b{ font-family:"Barlow Condensed",sans-serif; letter-spacing:.14em; font-size:12.5px; color:#fff; }
   .seg-dur{ position:absolute; left:9px; bottom:5px; pointer-events:none;
     font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:#93a7c9; white-space:nowrap; }
-  .handle{ position:absolute; top:0; bottom:0; width:18px; cursor:ew-resize; z-index:2; touch-action:none; }
+  .handle{ position:absolute; top:0; bottom:0; width:22px; cursor:ew-resize; z-index:2; touch-action:none; }
   .handle::after{ content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    width:5px; height:22px; border-radius:3px; background:rgba(255,255,255,.55);
+    width:5px; height:24px; border-radius:3px; background:rgba(255,255,255,.6);
     box-shadow:-4px 0 0 rgba(255,255,255,.28), 4px 0 0 rgba(255,255,255,.28); }
   .handle.left{ left:0; } .handle.right{ right:0; }
   .playhead{ position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--red);
@@ -827,7 +827,7 @@
     border-radius:7px; border:1px solid transparent; cursor:pointer; min-width:0; }
   .track-head:last-child{ margin-bottom:0; }
   .track-head.target{ border-color:rgba(212,175,55,.55); background:rgba(212,175,55,.07); }
-  .track-head .th-label{ font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:15px; letter-spacing:.08em; width:24px; flex:none; }
+  .track-head .th-label{ font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:15px; letter-spacing:.08em; width:24px; flex:none; background:none; border:none; padding:0; text-align:left; cursor:pointer; }
   .track-head[data-track="T1"] .th-label{ color:var(--gold2); }
   .track-head[data-track="V2"] .th-label{ color:#c4a7ff; }
   .track-head[data-track="V1"] .th-label{ color:#9fd8ff; }
@@ -848,11 +848,11 @@
   .clip.selected{ border-color:var(--gold); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 1.5px var(--gold), 0 0 14px rgba(212,175,55,.35); z-index:2; }
   .clip.invalid{ border-color:var(--red); box-shadow:0 0 0 1.5px var(--red); }
   .clip .wave{ position:absolute; inset:0; width:100%; height:100%; opacity:.55; pointer-events:none; }
-  .clip-label{ position:absolute; left:8px; top:50%; transform:translateY(-50%); right:6px; pointer-events:none;
+  .clip-label{ position:absolute; left:26px; top:50%; transform:translateY(-50%); right:26px; pointer-events:none;
     font-family:"IBM Plex Mono",monospace; font-size:11px; color:#eef3fb; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     text-shadow:0 1px 3px rgba(0,0,0,.8); }
   .clip-label b{ font-family:"Barlow Condensed",sans-serif; letter-spacing:.12em; font-size:12.5px; }
-  .clip-dur{ position:absolute; right:7px; bottom:3px; pointer-events:none; font-family:"IBM Plex Mono",monospace;
+  .clip-dur{ position:absolute; right:26px; bottom:3px; pointer-events:none; font-family:"IBM Plex Mono",monospace;
     font-size:9.5px; color:rgba(255,255,255,.65); text-shadow:0 1px 2px #000; }
   .trans-badge{ position:absolute; left:0; top:0; bottom:0; width:17px; z-index:3; cursor:pointer;
     display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl;
@@ -866,6 +866,7 @@
   .ctl-val{ font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--cyan); width:44px; flex:none; text-align:right; }
   .trans-row{ display:flex; gap:5px; margin-top:8px; }
   .module .ctl-label{ width:74px; }
+  .module .ctl-row{ flex-wrap:wrap; }
   .module .info-grid dd{ white-space:normal; overflow:visible; text-overflow:clip; word-break:break-word; }
   .trans-row .segbtn{ font-size:12px; letter-spacing:.06em; padding:0 2px; }
   @media (min-width:901px) and (min-height:641px){
@@ -905,6 +906,197 @@
     .tl-headers{ width:72px; }
     .h-T1{ height:17px; } .h-V2{ height:22px; } .h-V1{ height:26px; } .h-A1,.h-A2{ height:20px; }
     .lane,.track-head{ margin-bottom:2px; }
+  }
+
+
+  /* ============ PHONE TOUCH TIMELINE ============
+     Portrait phones: every track (T1/V2/V1/A1/A2) is tall enough to
+     hit with a finger, headers carry big M / + buttons plus a volume
+     slider row, clip edge handles are wide, and the grading deck
+     starts compact (LCD readout only) so the preview runs full width
+     and the timeline gets the height. GRADE + opens the full deck as
+     a bottom sheet over the timeline; DONE / backdrop / GRADE again
+     returns to the tall timeline. PC layout is untouched. */
+  .grade-close{ display:none; }
+  .th-label:focus-visible{ outline:2px solid var(--gold); outline-offset:1px; border-radius:6px; }
+  .lane.target{ border-color:rgba(212,175,55,.5); background-color:rgba(212,175,55,.045); }
+  @media (max-width:900px){
+    .topbar .bigbtn{ min-height:40px; }
+    .transport{ padding-top:7px; gap:3px; }
+    .tbtn{ width:33px; height:40px; }
+    .tbtn.play{ width:46px; }
+    .tc-read{ padding:9px 6px; font-size:11.5px; }
+
+    /* timeline head: panel toggles + split + zoom, all finger sized */
+    .timeline-mod{ margin-top:7px; padding:8px 9px 9px; }
+    .tl-head{ margin-bottom:6px; }
+    .panel-toggles{ gap:4px; }
+    .sheet-toggle, .panel-btn{
+      flex:1; min-width:0; min-height:44px; padding:0 2px;
+      font-size:clamp(11px,3vw,12.5px); letter-spacing:.04em; white-space:nowrap;
+    }
+    .panel-btn{
+      border-radius:7px; border:1px solid #3a3a43;
+      background:linear-gradient(180deg,#2e2e35,#202027);
+      font-family:"Barlow Condensed",sans-serif; font-weight:600; color:#d8d8e0;
+      box-shadow:0 2px 0 #0a0a0c, inset 0 1px 0 rgba(255,255,255,.1);
+    }
+    .panel-btn:active{ transform:translateY(1px); box-shadow:0 1px 0 #0a0a0c; }
+    .panel-btn.zoom-btn{ flex:.55; font-size:19px; line-height:1; }
+    #gradeToggle{ flex:1.3; }
+
+    /* tall tracks: added tracks are no longer slivers */
+    .tl-headers{ width:118px; }
+    .tl-corner{ height:20px; font-size:10px; }
+    .ruler{ height:20px; font-size:10.5px; }
+    .tl-inner .playhead{ top:15px; }
+    .h-T1{ height:clamp(44px,6.6dvh,62px); }
+    .h-V2{ height:clamp(50px,7.6dvh,72px); }
+    .h-V1{ height:clamp(52px,8.1dvh,76px); }
+    .h-A1,.h-A2{ height:clamp(46px,7.1dvh,68px); }
+    .lane,.track-head{ margin-bottom:5px; }
+    .lane{ border-radius:9px; }
+    .lane-hint{ font-size:12px; right:12px; }
+
+    /* track headers: whole header selects the track; M / + are big,
+       volume slider gets its own full-width row under them */
+    .track-head{
+      display:grid; grid-template-columns:42px minmax(0,1fr);
+      grid-template-rows:31px 16px; column-gap:3px; row-gap:1px;
+      align-items:center; padding:2px 5px; border-radius:9px;
+      background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));
+      border-color:#26262c;
+    }
+    .track-head.target{
+      border-color:var(--gold); background:rgba(212,175,55,.13);
+      box-shadow:inset 3px 0 0 var(--gold);
+    }
+    .track-head .th-label{ grid-row:1 / 3; width:auto; height:100%; display:flex; align-items:center; font-size:18px; line-height:1; white-space:nowrap; }
+    .th-btn{ width:31px; height:31px; font-size:14px; border-radius:8px; }
+    .th-mute{ grid-column:2; grid-row:1; justify-self:start; }
+    .th-add{ grid-column:2; grid-row:1; justify-self:end; margin-left:0; font-size:19px; }
+    .track-head.target .th-add{ display:block; }
+    .track-head .th-vol{ display:block; grid-column:2; grid-row:2; width:100%; height:16px; margin:0; }
+    .track-head.target .th-vol{ display:block; }
+    .th-vol::-webkit-slider-thumb{ width:20px; height:20px; margin-top:-7.5px; }
+    .th-vol::-moz-range-thumb{ width:19px; height:19px; }
+
+    /* clips: wide trim handles, label clear of the handles */
+    .clip{ top:2px; bottom:2px; border-radius:8px; min-width:20px; }
+    .clip.selected{ box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px var(--gold), 0 0 16px rgba(212,175,55,.4); }
+    .clip-label{ left:25px; right:25px; top:8px; transform:none; font-size:11.5px; }
+    .clip-label b{ font-size:13.5px; }
+    .clip-dur{ display:block; right:25px; bottom:6px; font-size:10px; }
+    .handle{ width:28px; background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.03)); }
+    .handle.right{ background:linear-gradient(270deg,rgba(255,255,255,.16),rgba(255,255,255,.03)); }
+    .handle::after{ width:6px; height:28px; background:rgba(255,255,255,.8);
+      box-shadow:-5px 0 0 rgba(255,255,255,.35), 5px 0 0 rgba(255,255,255,.35); }
+    .clip.selected .handle::after{ background:var(--gold2);
+      box-shadow:-5px 0 0 rgba(240,212,122,.45), 5px 0 0 rgba(240,212,122,.45); }
+    .trans-badge{ width:26px; font-size:10px; }
+    .tl-scroll::-webkit-scrollbar{ height:6px; }
+    .tl-scroll::-webkit-scrollbar-thumb{ background:#3a3a44; border-radius:3px; }
+  }
+  /* compact deck (portrait): LCD readout only, preview + timeline grow */
+  @media (max-width:900px) and (orientation:portrait){
+    body.deck-compact .deck{ padding:8px 9px 19px; }
+    body.deck-compact .btn-grid,
+    body.deck-compact .knob-row,
+    body.deck-compact .wheels{ display:none; }
+    body.deck-compact .deck-top{ grid-template-areas:"lcdL lcdR"; }
+    body.deck-compact .lcd{ padding:6px 9px 7px; }
+    body.deck-compact .lcd-main{ font-size:18px; }
+    body.deck-compact .lcd-values div{ font-size:11px; }
+
+    /* full deck as a bottom sheet over the timeline */
+    body.deck-open #sheetBackdrop{ opacity:1; pointer-events:auto; }
+    body.deck-open .deck{
+      position:fixed; left:6px; right:6px; z-index:47;
+      bottom:max(6px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      max-width:640px; margin:0 auto;
+      max-height:min(66dvh,580px); overflow-y:auto; overscroll-behavior:contain;
+      border-radius:16px; padding:10px 11px 22px;
+      box-shadow:0 24px 60px rgba(0,0,0,.88), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    body.deck-open .grade-close{
+      display:block; width:100%; min-height:42px; margin-bottom:9px;
+      position:sticky; top:0; z-index:5;
+      color:#171204; background:linear-gradient(180deg,#e8c65c,#c39a26);
+      border-color:#8a6d18; font-size:14px; letter-spacing:.14em;
+    }
+    body.deck-open .pbtn{ min-height:34px; font-size:10px; padding:2px 0; }
+    body.deck-open .knob{ width:min(42px,9.5vw); height:min(42px,9.5vw); }
+    body.deck-open .knob-label{ font-size:10px; }
+    body.deck-open .wheel{ width:min(96px,24vw); }
+    body.deck-open .wheel-arcbtns{ max-width:118px; }
+    body.deck-open .arcbtn{ min-height:26px; font-size:10px; }
+    body.deck-open .level-row{ display:flex; max-width:118px; }
+    body.deck-open .lcd-tag{ display:flex; }
+    body.deck-open .level-row input{ height:22px; }
+  }
+  /* shorter portrait phones: same idea, scaled down a step */
+  @media (max-width:900px) and (max-height:780px){
+    .sheet-toggle, .panel-btn{ min-height:42px; }
+    .tl-corner{ display:flex; height:18px; }
+    .ruler{ display:block; height:18px; }
+    .tl-inner .playhead{ top:13px; }
+    .track-head{ grid-template-rows:29px 14px; }
+    .th-btn{ width:29px; height:29px; }
+    .track-head .th-vol{ height:14px; }
+    .track-head .th-label{ font-size:17px; }
+    .tbtn{ height:38px; }
+  }
+  @media (max-width:900px) and (max-height:680px) and (orientation:portrait){
+    .h-T1{ height:42px; } .h-V2{ height:48px; } .h-V1{ height:52px; } .h-A1,.h-A2{ height:46px; }
+    .sheet-toggle, .panel-btn{ min-height:38px; }
+    .tl-corner{ height:15px; } .ruler{ height:15px; font-size:9.5px; }
+    .tl-inner .playhead{ top:10px; }
+    .track-head{ grid-template-columns:38px minmax(0,1fr); grid-template-rows:26px 12px; }
+    .th-btn{ width:26px; height:26px; font-size:12.5px; }
+    .track-head .th-vol{ height:12px; }
+    .track-head .th-label{ font-size:16px; }
+    .clip-label{ top:6px; font-size:10.5px; }
+    body.deck-compact .lcd-values{ display:none; }
+    body.deck-compact .lcd-main{ font-size:16px; }
+    body.deck-open .deck{ max-height:88dvh; }
+  }
+  @media (max-width:900px) and (max-height:600px) and (orientation:portrait){
+    .h-T1{ height:36px; } .h-V2{ height:42px; } .h-V1{ height:46px; } .h-A1,.h-A2{ height:40px; }
+    .sheet-toggle, .panel-btn{ min-height:34px; }
+    .track-head{ grid-template-columns:34px minmax(0,1fr); grid-template-rows:23px 10px; }
+    .th-btn{ width:23px; height:23px; font-size:11.5px; }
+    .track-head .th-vol{ height:10px; }
+    .track-head .th-label{ font-size:15px; }
+    .tbtn{ height:34px; }
+  }
+  /* landscape phones: taller tracks than before, deck stays at the side;
+     headers go back to one row (volume swaps with + on the target) */
+  @media (max-width:900px) and (orientation:landscape) and (max-height:560px){
+    .tl-headers{ width:88px; }
+    .tl-corner{ display:none; }
+    .ruler{ display:none; }
+    .tl-inner .playhead{ top:0; }
+    .h-T1{ height:27px; } .h-V2{ height:35px; } .h-V1{ height:39px; } .h-A1,.h-A2{ height:33px; }
+    .lane,.track-head{ margin-bottom:3px; }
+    .track-head{ display:flex; flex-wrap:nowrap; gap:3px; padding:0 4px 0 3px; }
+    .track-head .th-label{ font-size:15px; width:22px; height:auto; display:block; }
+    .th-btn{ width:27px; height:27px; font-size:12.5px; }
+    .th-add{ margin-left:0; font-size:16px; }
+    .track-head .th-vol{ display:none; flex:1 1 auto; width:auto; height:27px; margin:0; }
+    .track-head.target .th-vol{ display:block; }
+    .track-head.target .th-add{ display:none; }
+    .sheet-toggle, .panel-btn{ min-height:34px; }
+    .clip-label{ left:26px; right:26px; top:50%; transform:translateY(-50%); font-size:10.5px; }
+    .clip-dur{ display:none; }
+    .handle{ width:24px; }
+    .trans-badge{ width:20px; }
+    .tbtn{ width:32px; height:32px; }
+    .tbtn.play{ width:44px; }
+    /* GRADE in landscape hides the side deck; stage/timeline take the width */
+    body.deck-hidden .console{
+      grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"top" "stage" "timeline";
+    }
   }
 
 </style>
@@ -1012,7 +1204,7 @@
         <div class="ctl-row"><span class="ctl-label">OPACITY</span><input type="range" id="clipOpacity" min="0" max="100" value="100" aria-label="Clip opacity"><span class="ctl-val" id="clipOpacityVal">100%</span></div>
         <div class="ctl-row"><span class="ctl-label">SCALE</span><input type="range" id="clipScale" min="25" max="150" value="100" aria-label="Clip scale"><span class="ctl-val" id="clipScaleVal">100%</span></div>
         <div class="ctl-row"><span class="ctl-label">CLIP VOL</span><input type="range" id="clipVol" min="0" max="150" value="100" aria-label="Clip volume"><span class="ctl-val" id="clipVolVal">100%</span></div>
-        <div class="seg-row"><button class="segbtn" id="dupClipBtn" type="button">DUPLICATE CLIP</button></div>
+        <div class="seg-row"><button class="segbtn" id="dupClipBtn" type="button">DUPLICATE</button><button class="segbtn" id="undoBtnSheet" type="button">UNDO</button><button class="segbtn" id="deleteBtnSheet" type="button">DELETE</button></div>
         <dl class="info-grid" style="margin-top:11px">
           <dt>CLIPS</dt><dd id="infoName">—</dd>
           <dt>SELECTED</dt><dd id="infoSource">—</dd>
@@ -1048,7 +1240,10 @@
         <button class="smallbtn sheet-toggle" data-sheet="title" type="button" aria-expanded="false">TEXT</button>
         <button class="smallbtn sheet-toggle" data-sheet="clip" type="button" aria-expanded="false">CLIP</button>
         <button class="smallbtn sheet-toggle" data-sheet="keys" type="button" aria-expanded="false">KEYS</button>
-        <button class="smallbtn sheet-toggle on" id="gradeToggle" type="button" aria-expanded="true">GRADE</button>
+        <button class="smallbtn panel-btn" id="splitBtnM" type="button">SPLIT</button>
+        <button class="smallbtn panel-btn zoom-btn" id="zoomOutBtnM" type="button" aria-label="Zoom timeline out">−</button>
+        <button class="smallbtn panel-btn zoom-btn" id="zoomInBtnM" type="button" aria-label="Zoom timeline in">+</button>
+        <button class="smallbtn sheet-toggle" id="gradeToggle" type="button" aria-expanded="false">GRADE +</button>
       </div>
       <div class="tl-actions">
         <button class="smallbtn" id="addTextBtn" type="button">+ TEXT [T]</button>
@@ -1076,6 +1271,7 @@
 
   <!-- PANEL DECK -->
   <section class="deck" aria-label="Color grading panel">
+    <button class="smallbtn grade-close" id="gradeClose" type="button">DONE — BACK TO TIMELINE</button>
     <div class="deck-top">
       <div class="btn-grid left">
         <button class="pbtn" id="pImport" type="button">IMPORT</button>
@@ -1785,6 +1981,11 @@ var tlInner = $("tlInner"), tlScroll = $("tlScroll"), lanesEl = $("lanes"),
     playhead = $("playhead"), ruler = $("ruler"), tlHeaders = $("tlHeaders");
 var LANE_HINTS = { T1: "TEXT", V2: "OVERLAY", V1: "MAIN VIDEO", A1: "AUDIO", A2: "AUDIO" };
 
+function selectTargetTrack(tr){
+  state.targetTrackId = tr.id;
+  refreshHeaders();
+  lcdParam("TARGET TRACK", tr.id, tr.type === "text" ? "T adds text here" : "IMPORT lands on " + tr.id + " (drag clips to move)");
+}
 function buildTrackHeaders(){
   tracks.forEach(function(tr){
     var head = document.createElement("div");
@@ -1792,16 +1993,20 @@ function buildTrackHeaders(){
     head.dataset.track = tr.id;
     head.title = tr.id + " — tap to target imports here";
     head.innerHTML =
-      '<span class="th-label">' + tr.label + "</span>" +
+      '<button class="th-label" type="button" aria-pressed="false" aria-label="Select track ' + tr.id + '">' + tr.label + "</button>" +
       '<button class="th-btn th-mute" type="button" aria-label="Mute or hide ' + tr.id + '">M</button>' +
       '<input class="th-vol" type="range" min="0" max="150" value="100" aria-label="' + tr.id + ' volume">' +
       '<button class="th-btn th-add" type="button" aria-label="Add to ' + tr.id + '">+</button>';
     tlHeaders.appendChild(head);
+    /* select on pointerdown, not click: a finger that slides a little
+       off the header still selects the track */
+    head.addEventListener("pointerdown", function(e){
+      if (e.target.closest(".th-mute") || e.target.closest(".th-add") || e.target.closest(".th-vol")) return;
+      selectTargetTrack(tr);
+    });
     head.addEventListener("click", function(e){
       if (e.target.closest(".th-mute") || e.target.closest(".th-add") || e.target.closest(".th-vol")) return;
-      state.targetTrackId = tr.id;
-      refreshHeaders();
-      lcdParam("TARGET TRACK", tr.id, tr.type === "text" ? "T adds text here" : "IMPORT lands on " + tr.id + " (drag clips to move)");
+      selectTargetTrack(tr);
     });
     head.querySelector(".th-mute").addEventListener("click", function(){
       pushUndo();
@@ -1834,9 +2039,14 @@ function refreshHeaders(){
   tlHeaders.querySelectorAll(".track-head").forEach(function(head){
     var tr = trackById(head.dataset.track);
     head.classList.toggle("target", state.targetTrackId === tr.id);
+    head.querySelector(".th-label").setAttribute("aria-pressed", state.targetTrackId === tr.id ? "true" : "false");
     head.querySelector(".th-mute").classList.toggle("mute-on", tr.muted);
     var vol = head.querySelector(".th-vol");
     if (document.activeElement !== vol) vol.value = Math.round(tr.vol * 100);
+  });
+  /* the target lane lights up across the timeline too */
+  lanesEl.querySelectorAll(".lane").forEach(function(lane){
+    lane.classList.toggle("target", state.targetTrackId === lane.dataset.track);
   });
 }
 function escHtml(s){
@@ -1935,15 +2145,24 @@ function timeAtX(clientX){
   return clamp((clientX - rect.left) / rect.width, 0, 1) * scaleDur();
 }
 function laneAtY(clientY){
-  var found = null;
-  lanesEl.querySelectorAll(".lane").forEach(function(lane){
+  /* nearest lane wins, so a finger in the gap between lanes (or a
+     little above/below the stack) still lands on a track */
+  var lanes = lanesEl.querySelectorAll(".lane");
+  if (!lanes.length) return null;
+  var first = lanes[0].getBoundingClientRect();
+  var last = lanes[lanes.length - 1].getBoundingClientRect();
+  if (clientY < first.top - 10 || clientY > last.bottom + 10) return null;
+  var found = null, bestD = Infinity;
+  lanes.forEach(function(lane){
     var r = lane.getBoundingClientRect();
-    if (clientY >= r.top - 2 && clientY <= r.bottom + 2) found = lane.dataset.track;
+    var d = clientY < r.top ? r.top - clientY
+          : clientY > r.bottom ? clientY - r.bottom : 0;
+    if (d < bestD){ bestD = d; found = lane.dataset.track; }
   });
   return found;
 }
 function snapTime(t, ignoreId){
-  var thresh = 9 / Math.max(pxPerSec(), 1);
+  var thresh = 13 / Math.max(pxPerSec(), 1);
   var points = [0, state.t];
   clips.forEach(function(o){
     if (o.id === ignoreId) return;
@@ -1985,15 +2204,28 @@ tlInner.addEventListener("pointerdown", function(e){
     } else splitAt(t);
     return;
   }
-  if (handle && clipEl){
+  /* Trim zone is wider than the visible handle for fingers, but a
+     narrow clip keeps a movable middle: only clips wide enough to
+     spare both edge zones trim from the edge, the rest just move. */
+  var edge = null;
+  if (clipEl){
+    var cr = clipEl.getBoundingClientRect();
+    var edgePx = e.pointerType === "touch" ? 30 : 20;
+    if (cr.width > edgePx * 2 + 26){
+      if (e.clientX - cr.left <= edgePx) edge = "left";
+      else if (cr.right - e.clientX <= edgePx) edge = "right";
+    }
+  }
+  if (edge && clipEl){
     var hc = clips.filter(function(c){ return c.id == clipEl.dataset.id; })[0];
     if (!hc) return;
     state.selectedId = hc.id;
+    state.targetTrackId = hc.trackId;
     var redoBackup = redoStack;
     pushUndo();
-    tlDrag = { kind: "edge", clip: hc, edge: handle.dataset.edge, redoBackup: redoBackup,
+    tlDrag = { kind: "edge", clip: hc, edge: edge, redoBackup: redoBackup,
                startX: e.clientX, origStart: hc.start, origIn: hc["in"], origOut: hc.out,
-               pps: pxPerSec(), moved: false };
+               pps: pxPerSec(), moved: false, touch: e.pointerType === "touch" };
     refreshTimeline(); syncPanels();
     return;
   }
@@ -2006,7 +2238,7 @@ tlInner.addEventListener("pointerdown", function(e){
     pushUndo();
     tlDrag = { kind: "move", clip: c, redoBackup: rb, startX: e.clientX, startY: e.clientY,
                grabOffset: t - c.start, origStart: c.start, origTrack: c.trackId,
-               pps: pxPerSec(), moved: false };
+               pps: pxPerSec(), moved: false, touch: e.pointerType === "touch" };
     refreshTimeline(); syncPanels();
     return;
   }
@@ -2016,12 +2248,27 @@ tlInner.addEventListener("pointerdown", function(e){
   seekTimeline(t, true);
   refreshHeaders();
 });
+function autoScrollTimeline(e){
+  /* dragging a clip against the side of a zoomed timeline scrolls it */
+  if (state.zoom <= 1) return 0;
+  var r = tlScroll.getBoundingClientRect();
+  var before = tlScroll.scrollLeft;
+  if (e.clientX < r.left + 36) tlScroll.scrollLeft = before - 14;
+  else if (e.clientX > r.right - 36) tlScroll.scrollLeft = before + 14;
+  return tlScroll.scrollLeft - before;
+}
 tlInner.addEventListener("pointermove", function(e){
   if (!tlDrag) return;
   if (tlDrag.kind === "scrub"){ seekTimeline(timeAtX(e.clientX), true); return; }
   var c = tlDrag.clip;
   if (tlDrag.kind === "edge"){
-    var dSec = (e.clientX - tlDrag.startX) / tlDrag.pps;
+    tlDrag.startX -= autoScrollTimeline(e);
+    var dxEdge = e.clientX - tlDrag.startX;
+    var dead = tlDrag.touch ? 7 : 3;
+    if (Math.abs(dxEdge) <= dead && !tlDrag.moved) return;
+    if (!tlDrag.deadSign) tlDrag.deadSign = dxEdge > 0 ? 1 : -1;
+    dxEdge -= dead * tlDrag.deadSign;
+    var dSec = dxEdge / tlDrag.pps;
     if (Math.abs(dSec) > 0.01) tlDrag.moved = true;
     var media = mediaPool[c.mediaId];
     var maxOut = media && isFinite(media.dur) ? media.dur : (c.kind === "text" ? 120 : tlDrag.origOut + 60);
@@ -2051,8 +2298,12 @@ tlInner.addEventListener("pointermove", function(e){
   }
   if (tlDrag.kind === "move"){
     var dx = e.clientX - tlDrag.startX, dy = e.clientY - tlDrag.startY;
-    if (!tlDrag.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+    /* a tap to select must not nudge the clip: fingers get a bigger
+       dead zone than a mouse before the move starts */
+    var thresh = tlDrag.touch ? 9 : 4;
+    if (!tlDrag.moved && Math.abs(dx) < thresh && Math.abs(dy) < thresh) return;
     tlDrag.moved = true;
+    autoScrollTimeline(e);
     var want = timeAtX(e.clientX) - tlDrag.grabOffset;
     want = snapTime(want, c.id);
     var endWant = snapTime(want + clipDur(c), c.id);
@@ -2248,6 +2499,11 @@ function addTextClip(at, focus){
 function setZoom(z){
   state.zoom = clamp(z, 1, 10);
   refreshTimeline();
+  if (state.zoom > 1){
+    var x = state.t / scaleDur() * tlInner.clientWidth;
+    tlScroll.scrollLeft = clamp(x - tlScroll.clientWidth / 2, 0,
+      Math.max(0, tlInner.clientWidth - tlScroll.clientWidth));
+  } else tlScroll.scrollLeft = 0;
   lcdParam("TIMELINE ZOOM", state.zoom === 1 ? "Fit" : state.zoom.toFixed(1) + "×",
            state.zoom > 1 ? "Scroll the timeline sideways" : "Whole edit in view");
 }
@@ -2987,13 +3243,14 @@ var mobileMQ = window.matchMedia("(max-width:900px)");
 var SHEET_TITLES = { title: "TEXT CLIP", clip: "CLIP / EXPORT", keys: "SHORTCUTS" };
 var openPanel = null;
 function openSheet(name){
+  if (document.body.classList.contains("deck-open")) closeGradeDeck();
   openPanel = name;
   document.querySelectorAll(".side .module").forEach(function(mod){
     mod.classList.toggle("active", mod.dataset.panel === name);
   });
   $("sheetTitle").textContent = SHEET_TITLES[name] || "PANEL";
   document.body.classList.add("sheet-open");
-  document.querySelectorAll(".sheet-toggle").forEach(function(btn){
+  document.querySelectorAll(".sheet-toggle[data-sheet]").forEach(function(btn){
     var on = btn.dataset.sheet === name;
     btn.classList.toggle("on", on);
     btn.setAttribute("aria-expanded", on ? "true" : "false");
@@ -3002,19 +3259,22 @@ function openSheet(name){
 function closeSheet(){
   openPanel = null;
   document.body.classList.remove("sheet-open");
-  document.querySelectorAll(".sheet-toggle").forEach(function(btn){
+  document.querySelectorAll(".sheet-toggle[data-sheet]").forEach(function(btn){
     btn.classList.remove("on");
     btn.setAttribute("aria-expanded", "false");
   });
 }
-document.querySelectorAll(".sheet-toggle").forEach(function(btn){
+document.querySelectorAll(".sheet-toggle[data-sheet]").forEach(function(btn){
   btn.addEventListener("click", function(){
     if (openPanel === btn.dataset.sheet && document.body.classList.contains("sheet-open")) closeSheet();
     else openSheet(btn.dataset.sheet);
   });
 });
 $("sheetClose").addEventListener("click", closeSheet);
-$("sheetBackdrop").addEventListener("click", closeSheet);
+$("sheetBackdrop").addEventListener("click", function(){
+  if (document.body.classList.contains("deck-open")) closeGradeDeck();
+  else closeSheet();
+});
 if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", function(){
   if (!mobileMQ.matches) closeSheet();
 });
@@ -3039,17 +3299,76 @@ $("deleteBtn").addEventListener("click", function(){ deleteSelected(false); });
 $("zoomInBtn").addEventListener("click", function(){ setZoom(state.zoom * 1.5); });
 $("zoomOutBtn").addEventListener("click", function(){ setZoom(state.zoom / 1.5); });
 $("zoomFitBtn").addEventListener("click", function(){ setZoom(1); });
-function toggleGradeDeck(btn){
-  var hidden = document.body.classList.toggle("deck-hidden");
+/* Portrait phones start with the deck compact (LCD readout only) so
+   the preview and the tall timeline get the screen; GRADE + opens the
+   full deck as a bottom sheet. PC / landscape keep the show/hide deck. */
+var portraitMQ = window.matchMedia("(max-width:900px) and (orientation:portrait)");
+function syncGradeToggle(){
+  var expanded = portraitMQ.matches
+    ? document.body.classList.contains("deck-open")
+    : !document.body.classList.contains("deck-hidden");
   document.querySelectorAll("#gradeToggle,#gradeTogglePc").forEach(function(b){
-    b.classList.toggle("on", !hidden);
-    b.setAttribute("aria-expanded", hidden ? "false" : "true");
+    b.classList.toggle("on", expanded);
+    b.setAttribute("aria-expanded", expanded ? "true" : "false");
   });
+  $("gradeToggle").textContent = portraitMQ.matches
+    ? (expanded ? "GRADE −" : "GRADE +") : "GRADE";
+}
+function openGradeDeck(){
+  closeSheet();
+  document.body.classList.remove("deck-compact", "deck-hidden");
+  document.body.classList.add("deck-open");
+  syncGradeToggle();
+  setTimeout(fitScreen, 30);
+}
+function closeGradeDeck(){
+  document.body.classList.remove("deck-open");
+  if (portraitMQ.matches) document.body.classList.add("deck-compact");
+  syncGradeToggle();
+  setTimeout(fitScreen, 30);
+}
+function toggleGradeDeck(){
+  if (portraitMQ.matches){
+    if (document.body.classList.contains("deck-open")){
+      closeGradeDeck();
+      toast("Grade compact — timeline & preview bigger");
+    } else {
+      openGradeDeck();
+      toast("Grade controls — DONE returns to the timeline");
+    }
+    return;
+  }
+  document.body.classList.remove("deck-compact", "deck-open");
+  var hidden = document.body.classList.toggle("deck-hidden");
+  syncGradeToggle();
   setTimeout(fitScreen, 30);
   toast(hidden ? "Grade deck hidden — preview bigger" : "Grade deck shown");
 }
 $("gradeToggle").addEventListener("click", toggleGradeDeck);
 $("gradeTogglePc").addEventListener("click", toggleGradeDeck);
+$("gradeClose").addEventListener("click", function(){
+  closeGradeDeck();
+  toast("Grade compact — timeline & preview bigger");
+});
+if (portraitMQ.matches) document.body.classList.add("deck-compact");
+syncGradeToggle();
+if (portraitMQ.addEventListener) portraitMQ.addEventListener("change", function(){
+  document.body.classList.remove("deck-open");
+  if (portraitMQ.matches){
+    document.body.classList.remove("deck-hidden");
+    document.body.classList.add("deck-compact");
+  } else {
+    document.body.classList.remove("deck-compact");
+  }
+  syncGradeToggle();
+  setTimeout(fitScreen, 30);
+});
+/* phone timeline head: split + zoom without opening a panel */
+$("splitBtnM").addEventListener("click", splitAtPlayhead);
+$("zoomInBtnM").addEventListener("click", function(){ setZoom(state.zoom * 1.5); });
+$("zoomOutBtnM").addEventListener("click", function(){ setZoom(state.zoom / 1.5); });
+$("undoBtnSheet").addEventListener("click", undo);
+$("deleteBtnSheet").addEventListener("click", function(){ deleteSelected(false); });
 
 $("pImport").addEventListener("click", function(){ openImport(state.targetTrackId === "T1" ? null : state.targetTrackId); });
 $("pPlay").addEventListener("click", togglePlay);
@@ -3172,7 +3491,7 @@ document.addEventListener("keydown", function(e){
     case "Home": e.preventDefault(); seekTimeline(0, true); break;
     case "End": e.preventDefault(); seekTimeline(contentDur(), true); break;
     case "?": if (!e.repeat) $("keysVeil").classList.toggle("on"); break;
-    case "Escape": $("keysVeil").classList.remove("on"); closeSheet(); break;
+    case "Escape": $("keysVeil").classList.remove("on"); if (document.body.classList.contains("deck-open")) closeGradeDeck(); else closeSheet(); break;
   }
 });
 /* One-screen fit (PC/Mac and phone): size the preview to the monitor
