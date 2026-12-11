@@ -1,5 +1,5 @@
 {
-  "background_color": "#0c0d10",
+  "background_color": "#b4bdc5",
   "description": "A professional multi-track audio recording studio for your phone \u2014 record, mix and export. Projects and recordings are stored on this device.",
   "display": "fullscreen",
   "display_override": [
@@ -33,5 +33,5 @@
   "scope": ".",
   "short_name": "SetuBro",
   "start_url": ".",
-  "theme_color": "#0c0d10"
+  "theme_color": "#b4bdc5"
 }
