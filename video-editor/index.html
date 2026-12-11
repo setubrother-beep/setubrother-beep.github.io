@@ -212,6 +212,10 @@
   .segment::before{ content:""; position:absolute; inset:0;
     background:repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 9px); opacity:.5; }
   .segment.selected{ border-color:var(--gold); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 1.5px var(--gold), 0 0 14px rgba(212,175,55,.3); }
+  .segment.blank{ background:repeating-linear-gradient(45deg,#141417 0 7px,#1b1b20 7px 14px);
+    border-color:#33333b; box-shadow:inset 0 1px 0 rgba(255,255,255,.05); }
+  .segment.blank .seg-label{ color:#8b8b95; } .segment.blank .seg-label b{ color:#b9b9c2; }
+  .track.razor, .track.razor .segment, .track.razor .handle{ cursor:crosshair; }
   .seg-label{ position:absolute; left:9px; top:5px; right:9px; pointer-events:none;
     font-family:"IBM Plex Mono",monospace; font-size:11px; color:#dbe6f7; white-space:nowrap; overflow:hidden; }
   .seg-label b{ font-family:"Barlow Condensed",sans-serif; letter-spacing:.14em; font-size:12.5px; color:#fff; }
@@ -336,7 +340,8 @@
     align-items:center; justify-content:center; padding:18px; }
   .veil.on{ display:flex; }
   .sheet{ background:linear-gradient(180deg,#222228,#141417); border:1px solid #3a3a44; border-radius:16px;
-    max-width:480px; width:100%; padding:20px 22px; box-shadow:0 30px 70px rgba(0,0,0,.8); }
+    max-width:520px; width:100%; max-height:calc(100dvh - 36px); overflow-y:auto;
+    padding:20px 22px; box-shadow:0 30px 70px rgba(0,0,0,.8); }
   .sheet h2{ font-family:"Barlow Condensed",sans-serif; letter-spacing:.3em; font-size:19px; margin:0 0 14px; }
   .sheet table{ width:100%; border-collapse:collapse; font-size:14.5px; }
   .sheet td{ padding:7px 4px; border-bottom:1px solid var(--line2); color:#d8d8e0; }
@@ -598,18 +603,19 @@
       min-height:clamp(25px,3.2dvh,29px); padding:2px 1px;
       font-size:clamp(8.5px,2.2vw,10.5px); letter-spacing:.02em;
     }
-    .lcd{ min-height:0; padding:6px 9px; }
-    .lcd-tag{ font-size:9px; letter-spacing:.14em; white-space:nowrap; line-height:1.25; }
+    /* LCD meters shrunk so the preview above gets the height back */
+    .lcd{ min-height:0; padding:4px 8px 5px; }
+    .lcd-tag{ font-size:8.5px; letter-spacing:.12em; white-space:nowrap; line-height:1.2; }
     .lcd-main{
-      font-size:clamp(16.5px,2.3dvh,20px); letter-spacing:.01em;
-      margin:2px 0 0; line-height:1.15;
+      font-size:clamp(14.5px,1.9dvh,17px); letter-spacing:.01em;
+      margin:1px 0 0; line-height:1.12;
     }
     .lcd-sub{ display:none; }
-    .lcd-values{ margin-top:5px; gap:4px; }
-    .lcd-values div{ font-size:11px; line-height:1.2; white-space:nowrap; }
+    .lcd-values{ margin-top:3px; gap:4px; }
+    .lcd-values div{ font-size:10px; line-height:1.15; white-space:nowrap; }
     .lcd-values small{
-      font-size:8px; letter-spacing:.04em; margin-top:2px; padding-top:3px;
-      white-space:nowrap; line-height:1.2;
+      font-size:7.5px; letter-spacing:.04em; margin-top:1px; padding-top:2px;
+      white-space:nowrap; line-height:1.15;
     }
 
     .knob-row{ grid-template-columns:repeat(8,1fr); gap:4px; margin-top:6px; }
@@ -620,20 +626,21 @@
     }
     .knob-val{ font-size:9.5px; white-space:nowrap; line-height:1.2; }
 
-    .wheels{ gap:6px; margin-top:6px; }
-    .wheel-arcbtns{ width:100%; max-width:118px; gap:4px; margin-bottom:5px; }
+    /* Lift/Gamma/Gain balls shrunk for the same reason */
+    .wheels{ gap:6px; margin-top:5px; }
+    .wheel-arcbtns{ width:100%; max-width:104px; gap:4px; margin-bottom:4px; }
     .arcbtn{
-      flex:1; min-width:0; min-height:clamp(21px,2.7dvh,24px);
-      padding:0 2px; font-size:9px; letter-spacing:0;
+      flex:1; min-width:0; min-height:clamp(19px,2.4dvh,21px);
+      padding:0 2px; font-size:8.5px; letter-spacing:0;
       white-space:nowrap; line-height:1.1;
     }
-    .wheel{ width:min(108px,26.5vw,12dvh); }
-    .wheel-dot{ width:14px; height:14px; margin:-7px; }
-    .wheel-name{ font-size:14px; letter-spacing:.3em; margin-top:5px; line-height:1.2; }
-    .wheel-sub{ font-size:8.5px; white-space:nowrap; line-height:1.3; min-height:0; }
-    .level-row{ width:100%; max-width:118px; gap:5px; margin-top:2px; }
+    .wheel{ width:min(84px,22vw,9.5dvh); }
+    .wheel-dot{ width:12px; height:12px; margin:-6px; }
+    .wheel-name{ font-size:12.5px; letter-spacing:.3em; margin-top:3px; line-height:1.2; }
+    .wheel-sub{ font-size:8px; white-space:nowrap; line-height:1.25; min-height:0; }
+    .level-row{ width:100%; max-width:104px; gap:5px; margin-top:1px; }
     .level-row .ctl-label{ display:none; }
-    .level-row input{ height:18px; }
+    .level-row input{ height:15px; }
     .level-val{ width:28px; font-size:10px; }
     .deck-foot{
       position:absolute; right:10px; bottom:5px; padding:0; flex-wrap:nowrap;
@@ -704,25 +711,25 @@
     .sheet-toggle{ min-height:28px; }
     .ruler{ display:none; }
     .track{ height:32px; }
-    .deck{ padding:7px 8px 17px; }
+    .deck{ padding:6px 8px 17px; }
     .deck-top{ gap:5px; }
     .pbtn{ min-height:24px; }
-    .lcd{ padding:5px 8px; }
-    .lcd-main{ font-size:17px; }
-    .lcd-values{ margin-top:4px; }
-    .lcd-values div{ font-size:10.5px; }
+    .lcd{ padding:4px 7px; }
+    .lcd-main{ font-size:15px; }
+    .lcd-values{ margin-top:3px; }
+    .lcd-values div{ font-size:10px; }
     .knob-row{ margin-top:6px; }
     .knob{ width:min(34px,8.6vw,4.3dvh); height:min(34px,8.6vw,4.3dvh); }
     .knob-label{ font-size:8.5px; }
     .knob-val{ font-size:9.5px; }
-    .wheels{ margin-top:6px; }
-    .wheel-arcbtns{ margin-bottom:4px; }
-    .arcbtn{ min-height:21px; }
-    .wheel{ width:min(98px,26vw,11.5dvh); }
-    .wheel-name{ font-size:13.5px; margin-top:4px; }
+    .wheels{ margin-top:5px; }
+    .wheel-arcbtns{ margin-bottom:3px; }
+    .arcbtn{ min-height:19px; }
+    .wheel{ width:min(78px,21.5vw,9dvh); }
+    .wheel-name{ font-size:12px; margin-top:3px; }
     .wheel-sub{ display:none; }
     .level-row{ margin-top:1px; }
-    .level-row input{ height:15px; }
+    .level-row input{ height:14px; }
   }
   /* very short portrait phones */
   @media (max-width:900px) and (max-height:660px) and (orientation:portrait){
@@ -736,18 +743,18 @@
     .tl-head{ margin-bottom:4px; }
     .sheet-toggle{ min-height:26px; font-size:11px; padding:0 8px; }
     .track{ height:28px; }
-    .deck{ margin-top:5px; padding:6px 8px 15px; }
+    .deck{ margin-top:5px; padding:5px 8px 15px; }
     .lcd-tag{ display:none; }
-    .lcd-main{ font-size:17px; margin:0; }
-    .lcd-values div{ font-size:11px; }
-    .lcd-values small{ font-size:7.5px; }
+    .lcd-main{ font-size:15px; margin:0; }
+    .lcd-values div{ font-size:10px; }
+    .lcd-values small{ font-size:7px; }
     .pbtn{ min-height:22px; font-size:8px; }
     .knob{ width:min(32px,8.8vw,4.4dvh); height:min(32px,8.8vw,4.4dvh); }
     .knob-label{ font-size:8px; }
     .knob-val{ font-size:9px; }
-    .arcbtn{ min-height:19px; font-size:9px; }
-    .wheel{ width:min(96px,27vw,11.8dvh); }
-    .wheel-name{ font-size:12px; margin-top:3px; }
+    .arcbtn{ min-height:18px; font-size:8.5px; }
+    .wheel{ width:min(74px,21vw,9dvh); }
+    .wheel-name{ font-size:11.5px; margin-top:2px; }
     .level-row{ display:none; }
     .maker{ font-size:10px; }
     .maker-logo{ height:10px; }
@@ -783,18 +790,18 @@
     .sheet-toggle{ flex:1; min-height:26px; }
     .ruler{ display:none; }
     .track{ height:30px; }
-    .deck{ grid-area:deck; margin-top:0; padding:7px 8px 16px; overflow:hidden; }
-    .lcd-main{ font-size:16px; }
-    .lcd-values div{ font-size:11px; }
+    .deck{ grid-area:deck; margin-top:0; padding:6px 8px 16px; overflow:hidden; }
+    .lcd-main{ font-size:14.5px; }
+    .lcd-values div{ font-size:10px; }
     .pbtn{ min-height:21px; font-size:8px; }
     .knob-row{ margin-top:6px; }
     .knob{ width:min(34px,9dvh); height:min(34px,9dvh); }
     .knob-label{ font-size:8px; }
     .knob-val{ font-size:9px; }
-    .wheels{ margin-top:6px; }
-    .arcbtn{ min-height:19px; font-size:9px; }
-    .wheel{ width:min(88px,19dvh); }
-    .wheel-name{ font-size:12px; margin-top:3px; }
+    .wheels{ margin-top:5px; }
+    .arcbtn{ min-height:18px; font-size:8.5px; }
+    .wheel{ width:min(72px,16dvh); }
+    .wheel-name{ font-size:11.5px; margin-top:2px; }
     .wheel-sub{ display:none; }
     .level-row{ display:none; }
     .side{ max-height:88dvh; }
@@ -906,9 +913,11 @@
       <section class="module" data-panel="keys" aria-label="Keyboard shortcuts">
         <h2 class="mod-title"><span class="dot"></span>SHORTCUTS</h2>
         <p class="keys-hint">
-          <kbd>Space</kbd> play / stop &nbsp; <kbd>I</kbd>/<kbd>O</kbd> trim in / out<br>
-          <kbd>S</kbd> split &nbsp; <kbd>⌫</kbd> delete segment &nbsp; <kbd>←</kbd><kbd>→</kbd> step<br>
-          <kbd>⌘Z</kbd> undo &nbsp; <kbd>⇧⌘Z</kbd> redo &nbsp; <kbd>?</kbd> all shortcuts
+          <kbd>Space</kbd> play / stop &nbsp; <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> shuttle<br>
+          <kbd>C</kbd> razor &nbsp; <kbd>V</kbd> select &nbsp; <kbd>Ctrl/⌘K</kbd> split<br>
+          <kbd>I</kbd>/<kbd>O</kbd> trim &nbsp; <kbd>Q</kbd>/<kbd>W</kbd> ripple trim<br>
+          <kbd>←</kbd><kbd>→</kbd> frame (⇧ 5) &nbsp; <kbd>↑</kbd><kbd>↓</kbd> edit point<br>
+          <kbd>⌫</kbd> lift &nbsp; <kbd>⇧⌫</kbd> ripple delete &nbsp; <kbd>?</kbd> all shortcuts
         </p>
       </section>
     </aside>
@@ -1030,12 +1039,17 @@
     <h2>SHORTCUTS</h2>
     <table>
       <tr><td><kbd>Space</kbd></td><td>Play / stop</td></tr>
+      <tr><td><kbd>J</kbd> / <kbd>K</kbd> / <kbd>L</kbd></td><td>Shuttle reverse / stop / forward — tap J or L again for 2×, 4×, 8×</td></tr>
+      <tr><td><kbd>C</kbd></td><td>Razor tool — click the timeline to cut there</td></tr>
+      <tr><td><kbd>V</kbd></td><td>Selection tool — click / drag to select and scrub</td></tr>
+      <tr><td><kbd>Ctrl+K</kbd> / <kbd>⌘K</kbd></td><td>Split segment at playhead (S also splits)</td></tr>
       <tr><td><kbd>I</kbd> / <kbd>O</kbd></td><td>Trim segment start / end to playhead</td></tr>
-      <tr><td><kbd>S</kbd></td><td>Split segment at playhead</td></tr>
-      <tr><td><kbd>⌫</kbd> / <kbd>Delete</kbd></td><td>Delete selected segment</td></tr>
-      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Step 1 frame (⇧ = 1 second)</td></tr>
+      <tr><td><kbd>Q</kbd> / <kbd>W</kbd></td><td>Ripple trim start / end to playhead</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Step 1 frame (⇧ = 5 frames)</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Previous / next edit point</td></tr>
       <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>Jump to start / end</td></tr>
-      <tr><td><kbd>L</kbd></td><td>Loop on / off</td></tr>
+      <tr><td><kbd>⌫</kbd> / <kbd>Delete</kbd></td><td>Lift selected segment (leaves a gap)</td></tr>
+      <tr><td><kbd>⇧⌫</kbd> / <kbd>Shift+Delete</kbd></td><td>Ripple delete selected segment (gap closes)</td></tr>
       <tr><td><kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd></td><td>Undo edit</td></tr>
       <tr><td><kbd>⇧⌘Z</kbd> / <kbd>Ctrl+Shift+Z</kbd></td><td>Redo edit</td></tr>
       <tr><td><kbd>?</kbd></td><td>This list</td></tr>
@@ -1078,6 +1092,9 @@ var grade = {
 };
 var undoStack = [];
 var redoStack = [];
+var tool = "selection";   // "selection" (V) | "razor" (C)
+var shuttleRate = 0;      // J/K/L shuttle: 0 stopped, ±1, ±2, ±4, ±8
+var lastReverseSeek = 0;
 var video = $("srcVideo");
 var objectUrl = null;
 
@@ -1377,9 +1394,10 @@ function refreshClipInfo(){
   $("infoEdit").textContent = state.segments.length + (state.segments.length === 1 ? " segment · " : " segments · ") + fmtMS(totalDur());
   $("tlMeta").textContent = state.segments.length + (state.segments.length === 1 ? " segment" : " segments") +
     " · edited length " + fmtMS(totalDur()) + " · selected S" + (selectedIndex() + 1);
-  $("lcdClip").textContent = state.clipName.toUpperCase() + " · SEG " + (m.index + 1) + "/" + state.segments.length;
-  $("lcdIn").textContent = fmtMS(m.seg.start);
-  $("lcdOut").textContent = fmtMS(m.seg.end);
+  $("lcdClip").textContent = state.clipName.toUpperCase() + " · SEG " + (m.index + 1) + "/" + state.segments.length +
+    (m.seg.blank ? " · GAP" : "");
+  $("lcdIn").textContent = m.seg.blank ? "GAP" : fmtMS(m.seg.start);
+  $("lcdOut").textContent = m.seg.blank ? fmtMS(m.seg.end - m.seg.start) : fmtMS(m.seg.end);
   $("lcdSegLen").textContent = fmtMS(m.seg.end - m.seg.start);
   $("lcdEditLen").textContent = fmtMS(totalDur());
   $("tcTotal").textContent = fmtTC(totalDur());
@@ -1404,14 +1422,15 @@ function refreshTimeline(){
   state.segments.forEach(function(seg, idx){
     var len = seg.end - seg.start;
     var el = document.createElement("div");
-    el.className = "segment" + (seg.id === state.selectedId ? " selected" : "");
+    el.className = "segment" + (seg.blank ? " blank" : "") + (seg.id === state.selectedId ? " selected" : "");
     el.style.left = (acc / total * 100) + "%";
     el.style.width = (len / total * 100) + "%";
     el.dataset.id = seg.id;
-    el.innerHTML =
-      '<div class="seg-label"><b>S' + (idx + 1) + '</b> ' + fmtMS(seg.start) + "–" + fmtMS(seg.end) + "</div>" +
-      '<div class="seg-dur">' + len.toFixed(1) + "s</div>" +
-      '<div class="handle left" data-edge="left"></div><div class="handle right" data-edge="right"></div>';
+    el.innerHTML = seg.blank
+      ? '<div class="seg-label"><b>GAP</b> ' + len.toFixed(1) + "s</div>"
+      : '<div class="seg-label"><b>S' + (idx + 1) + '</b> ' + fmtMS(seg.start) + "–" + fmtMS(seg.end) + "</div>" +
+        '<div class="seg-dur">' + len.toFixed(1) + "s</div>" +
+        '<div class="handle left" data-edge="left"></div><div class="handle right" data-edge="right"></div>';
     track.appendChild(el);
     acc += len;
   });
@@ -1443,7 +1462,21 @@ function seekTimeline(t, force){
 }
 function syncVideo(force){
   if (state.mode !== "video") return;
-  var src = mapTime(state.t).source;
+  var m = mapTime(state.t);
+  if (m.seg.blank){ if (!video.paused) video.pause(); return; }
+  var src = m.source;
+  if (shuttleRate < 0){
+    /* Browsers cannot play backwards: pause and step the frame by
+       seeking, throttled so the decoder can keep up. */
+    if (!video.paused) video.pause();
+    var now = (typeof performance !== "undefined" ? performance.now() : Date.now());
+    if (force || now - lastReverseSeek > 90){
+      lastReverseSeek = now;
+      try { video.currentTime = src; } catch (e) {}
+    }
+    return;
+  }
+  try { video.playbackRate = shuttleRate > 0 ? shuttleRate : 1; } catch (e) {}
   if (force || Math.abs(video.currentTime - src) > 0.35){
     try { video.currentTime = src; } catch (e) {}
   }
@@ -1459,6 +1492,11 @@ track.addEventListener("pointerdown", function(e){
   var handle = e.target.closest ? e.target.closest(".handle") : null;
   var segEl = e.target.closest ? e.target.closest(".segment") : null;
   track.setPointerCapture(e.pointerId);
+  if (tool === "razor"){
+    var frac = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    splitAt(frac * total);
+    return;
+  }
   if (handle && segEl){
     var seg = state.segments.filter(function(s){ return s.id == segEl.dataset.id; })[0];
     if (!seg) return;
@@ -1509,20 +1547,51 @@ function scrubTo(e){
 }
 
 /* ================= EDIT OPS ================= */
-function splitAtPlayhead(){
-  var m = mapTime(state.t);
+function setTool(name){
+  tool = name;
+  track.classList.toggle("razor", name === "razor");
+  if (name === "razor"){
+    toast("Razor tool (C) — click the timeline to cut there");
+    lcdParam("TOOL", "Razor  [C]", "Click timeline to cut · Ctrl/⌘K cuts at playhead · V = selection");
+  } else {
+    toast("Selection tool (V)");
+    lcdParam("TOOL", "Selection  [V]", "Click / drag timeline to select and scrub · C = razor");
+  }
+}
+function splitAt(t){
+  var m = mapTime(t);
   if (m.offset < 0.15 || (m.seg.end - m.seg.start) - m.offset < 0.15){
-    toast("Move the playhead inside a segment to split"); return;
+    toast("Move inside a segment to split"); return;
   }
   pushUndo();
   var right = { id: state.nextId++, start: m.source, end: m.seg.end };
+  if (m.seg.blank) right.blank = true;
   m.seg.end = m.source;
   state.segments.splice(m.index + 1, 0, right);
   state.selectedId = right.id;
   refreshTimeline();
   toast("Split — now " + state.segments.length + " segments");
-  lcdParam("SPLIT", "S" + (m.index + 1) + "  |  S" + (m.index + 2), "at " + fmtTC(state.t));
+  lcdParam("SPLIT", "S" + (m.index + 1) + "  |  S" + (m.index + 2), "at " + fmtTC(t));
 }
+function splitAtPlayhead(){ splitAt(state.t); }
+/* Delete / Backspace: lift — segment goes, a gap of the same length
+   stays so everything after it keeps its place. */
+function liftSelected(){
+  var idx = selectedIndex();
+  var seg = state.segments[idx];
+  if (!seg) return;
+  if (seg.blank){ toast("That is already a gap — Shift+Delete ripple deletes it"); return; }
+  if (state.segments.length <= 1){ toast("Split the clip first — keep at least one segment"); return; }
+  pushUndo();
+  var len = seg.end - seg.start;
+  state.segments[idx] = { id: seg.id, start: 0, end: len, blank: true };
+  state.selectedId = seg.id;
+  refreshTimeline(); syncVideo(true);
+  toast("Lifted — " + len.toFixed(1) + "s gap left (Shift+Delete closes it)");
+  lcdParam("LIFT", "Gap " + len.toFixed(1) + "s", "Shift+Delete ripple deletes · Ctrl/⌘Z undo");
+}
+/* Shift+Delete (and the DELETE buttons): ripple delete — segment
+   goes and everything after it shifts earlier to close the gap. */
 function deleteSelected(){
   if (state.segments.length <= 1){ toast("Keep at least one segment"); return; }
   pushUndo();
@@ -1531,42 +1600,90 @@ function deleteSelected(){
   state.selectedId = state.segments[Math.min(idx, state.segments.length - 1)].id;
   state.t = clamp(state.t, 0, totalDur());
   refreshTimeline(); syncVideo(true);
-  toast("Segment deleted (" + (removed.end - removed.start).toFixed(1) + "s removed)");
+  toast("Ripple deleted (" + (removed.end - removed.start).toFixed(1) + "s removed, gap closed)");
 }
-function trimIn(){
+/* I / Q: trim (ripple trim) segment start to the playhead. Segments
+   sit back to back, so trimming the start pulls everything after it
+   earlier — the playhead stays on the same frame. */
+function trimIn(ripple){
   var m = mapTime(state.t);
+  if (m.offset < 0.04){ toast("Playhead is already at the segment start"); return; }
   if (m.seg.end - m.source < 0.2){ toast("Too close to segment end"); return; }
   pushUndo();
   m.seg.start = m.source;
   state.selectedId = m.seg.id;
   state.t = m.segStartT;
   refreshTimeline(); syncVideo(true);
-  lcdParam("TRIM IN", fmtTC(m.source), "Segment S" + (m.index + 1) + " now starts here");
-  toast("In point set at " + fmtMS(m.source));
+  lcdParam(ripple ? "RIPPLE TRIM START [Q]" : "TRIM IN", fmtTC(m.source),
+           "Segment S" + (m.index + 1) + " now starts here");
+  toast((ripple ? "Ripple trimmed start to " : "In point set at ") + fmtMS(m.source));
 }
-function trimOut(){
+/* O / W: trim (ripple trim) segment end to the playhead. */
+function trimOut(ripple){
   var m = mapTime(state.t);
+  if ((m.seg.end - m.seg.start) - m.offset < 0.04){ toast("Playhead is already at the segment end"); return; }
   if (m.source - m.seg.start < 0.2){ toast("Too close to segment start"); return; }
   pushUndo();
   m.seg.end = m.source;
   state.selectedId = m.seg.id;
   state.t = clamp(state.t, 0, totalDur());
   refreshTimeline(); syncVideo(true);
-  lcdParam("TRIM OUT", fmtTC(m.source), "Segment S" + (m.index + 1) + " now ends here");
-  toast("Out point set at " + fmtMS(m.source));
+  lcdParam(ripple ? "RIPPLE TRIM END [W]" : "TRIM OUT", fmtTC(m.source),
+           "Segment S" + (m.index + 1) + " now ends here");
+  toast((ripple ? "Ripple trimmed end to " : "Out point set at ") + fmtMS(m.source));
+}
+/* ↑ / ↓: jump between edit points (segment boundaries). */
+function goEditPoint(dir){
+  var bounds = [0], acc = 0;
+  state.segments.forEach(function(seg){ acc += seg.end - seg.start; bounds.push(acc); });
+  var target = null;
+  if (dir < 0){
+    for (var i = bounds.length - 1; i >= 0; i--)
+      if (bounds[i] < state.t - 0.001){ target = bounds[i]; break; }
+    if (target === null) target = 0;
+  } else {
+    for (var j = 0; j < bounds.length; j++)
+      if (bounds[j] > state.t + 0.001){ target = bounds[j]; break; }
+    if (target === null) target = totalDur();
+  }
+  seekTimeline(target, true);
+  state.selectedId = mapTime(state.t).seg.id;
+  refreshTimeline();
 }
 
 /* ================= TRANSPORT ================= */
-function setPlaying(on){
-  if (on && state.t >= totalDur() - 0.02) state.t = 0;
+function applyPlaying(on, rate){
+  if (on && rate > 0 && state.t >= totalDur() - 0.02) state.t = 0;
+  if (on && rate < 0 && state.t <= 0.02) state.t = totalDur();
   state.playing = on;
+  shuttleRate = on ? rate : 0;
   $("playIcon").innerHTML = on ? '<path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
   $("pPlay").textContent = on ? "STOP" : "PLAY";
   $("pPlay").classList.toggle("on", on);
-  $("lcdState").textContent = state.exporting ? "EXPORTING" : (on ? "PLAYING" : "PAUSED");
+  $("lcdState").textContent = state.exporting ? "EXPORTING" :
+    !on ? "PAUSED" :
+    rate < 0 ? "REV " + Math.abs(rate) + "×" :
+    rate > 1 ? "PLAY " + rate + "×" : "PLAYING";
   syncVideo(true);
 }
+function setPlaying(on){ applyPlaying(on, 1); }
 function togglePlay(){ setPlaying(!state.playing); }
+/* J / K / L shuttle, Premiere style: L forward, J reverse, K stop.
+   Tapping J or L again doubles the speed, up to 8×. */
+function shuttle(dir){
+  if (state.exporting){ toast("Export is running — shuttle is locked"); return; }
+  if (dir === 0){
+    if (state.playing){ setPlaying(false); lcdParam("SHUTTLE [K]", "Stop", fmtTC(state.t)); }
+    return;
+  }
+  var rate;
+  if (dir > 0) rate = shuttleRate > 0 ? Math.min(shuttleRate * 2, 8) : 1;
+  else rate = shuttleRate < 0 ? Math.max(shuttleRate * 2, -8) : -1;
+  applyPlaying(true, rate);
+  lcdParam(dir > 0 ? "SHUTTLE [L]" : "SHUTTLE [J]",
+           (rate < 0 ? "Reverse " : "Forward ") + Math.abs(rate) + "×",
+           "Tap again for faster · K stops");
+}
 function setLoop(on){
   state.loop = on;
   $("loopBtn").classList.toggle("toggled", on);
@@ -2047,16 +2164,16 @@ $("volSlider").addEventListener("input", function(e){ video.volume = e.target.va
 $("importBtnTop").addEventListener("click", openImport);
 $("exportBtnTop").addEventListener("click", startExport);
 $("cancelExportBtn").addEventListener("click", function(){ stopExport(true); });
-$("trimInBtn").addEventListener("click", trimIn);
-$("trimOutBtn").addEventListener("click", trimOut);
+$("trimInBtn").addEventListener("click", function(){ trimIn(false); });
+$("trimOutBtn").addEventListener("click", function(){ trimOut(false); });
 $("splitBtn").addEventListener("click", splitAtPlayhead);
 $("deleteBtn").addEventListener("click", deleteSelected);
 
 $("pImport").addEventListener("click", openImport);
 $("pPlay").addEventListener("click", togglePlay);
 $("pLoop").addEventListener("click", function(){ setLoop(!state.loop); });
-$("pIn").addEventListener("click", trimIn);
-$("pOut").addEventListener("click", trimOut);
+$("pIn").addEventListener("click", function(){ trimIn(false); });
+$("pOut").addEventListener("click", function(){ trimOut(false); });
 $("pSplit").addEventListener("click", splitAtPlayhead);
 $("pUndo").addEventListener("click", undo);
 $("pTitle").addEventListener("click", function(){
@@ -2123,8 +2240,8 @@ document.addEventListener("keydown", function(e){
      edit keys still work while it is focused. */
   if (tag === "INPUT" && e.target.type === "range" &&
       (e.key.indexOf("Arrow") === 0 || e.key === "Home" || e.key === "End")) return;
-  /* ⌘ on Mac, Ctrl on Windows — undo / redo only; every other ⌘/Ctrl
-     combination (⌘S, ⌘I, …) stays with the browser. */
+  /* ⌘ on Mac, Ctrl on Windows — undo / redo / split only; every other
+     ⌘/Ctrl combination (⌘S, ⌘I, …) stays with the browser. */
   if ((e.metaKey || e.ctrlKey) && !e.altKey){
     var k = (e.key || "").toLowerCase();
     if (k === "z"){
@@ -2132,27 +2249,39 @@ document.addEventListener("keydown", function(e){
       if (e.shiftKey) redo(); else undo();
     } else if (k === "y" && e.ctrlKey && !e.metaKey){
       e.preventDefault(); redo();
+    } else if (k === "k"){
+      e.preventDefault();
+      if (!e.repeat) splitAtPlayhead();
     }
     return;
   }
   if (e.altKey) return;
+  /* Premiere Pro-style edit keys */
   switch (e.key){
     case " ": case "Spacebar":
       e.preventDefault();
       if (!e.repeat) togglePlay();
       break;
-    case "i": case "I": if (!e.repeat) trimIn(); break;
-    case "o": case "O": if (!e.repeat) trimOut(); break;
+    case "c": case "C": if (!e.repeat) setTool("razor"); break;
+    case "v": case "V": if (!e.repeat) setTool("selection"); break;
+    case "j": case "J": if (!e.repeat) shuttle(-1); break;
+    case "k": case "K": if (!e.repeat) shuttle(0); break;
+    case "l": case "L": if (!e.repeat) shuttle(1); break;
+    case "i": case "I": if (!e.repeat) trimIn(false); break;
+    case "o": case "O": if (!e.repeat) trimOut(false); break;
+    case "q": case "Q": if (!e.repeat) trimIn(true); break;
+    case "w": case "W": if (!e.repeat) trimOut(true); break;
     case "s": case "S": if (!e.repeat) splitAtPlayhead(); break;
     case "Delete": case "Backspace":
       e.preventDefault();
-      if (!e.repeat) deleteSelected();
+      if (!e.repeat){ if (e.shiftKey) deleteSelected(); else liftSelected(); }
       break;
-    case "ArrowLeft": e.preventDefault(); seekTimeline(state.t - (e.shiftKey ? 1 : 1 / 25), true); break;
-    case "ArrowRight": e.preventDefault(); seekTimeline(state.t + (e.shiftKey ? 1 : 1 / 25), true); break;
+    case "ArrowLeft": e.preventDefault(); seekTimeline(state.t - (e.shiftKey ? 5 : 1) / 25, true); break;
+    case "ArrowRight": e.preventDefault(); seekTimeline(state.t + (e.shiftKey ? 5 : 1) / 25, true); break;
+    case "ArrowUp": e.preventDefault(); if (!e.repeat) goEditPoint(-1); break;
+    case "ArrowDown": e.preventDefault(); if (!e.repeat) goEditPoint(1); break;
     case "Home": e.preventDefault(); seekTimeline(0, true); break;
     case "End": e.preventDefault(); seekTimeline(totalDur(), true); break;
-    case "l": case "L": if (!e.repeat) setLoop(!state.loop); break;
     case "?": if (!e.repeat) $("keysVeil").classList.toggle("on"); break;
     case "Escape": $("keysVeil").classList.remove("on"); closeSheet(); break;
   }
@@ -2214,9 +2343,9 @@ function frame(ts){
   var dt = Math.min((ts - lastTs) / 1000, 0.1);
   lastTs = ts;
   if (state.playing){
-    state.t += dt;
+    state.t += dt * (shuttleRate || 1);
     var total = totalDur();
-    if (state.t >= total){
+    if (state.t >= total && shuttleRate > 0){
       if (state.exporting){
         state.t = total;
         positionPlayhead();
@@ -2227,6 +2356,9 @@ function frame(ts){
       }
       if (state.loop){ state.t = state.t % total; syncVideo(true); }
       else { state.t = total; setPlaying(false); }
+    } else if (state.t <= 0 && shuttleRate < 0){
+      if (state.loop){ state.t = total + state.t; syncVideo(true); }
+      else { state.t = 0; setPlaying(false); }
     }
     positionPlayhead();
     syncVideo(false);
@@ -2245,7 +2377,17 @@ function frame(ts){
   }
 }
 function drawCurrent(){
-  var src = mapTime(state.t).source;
+  var m = mapTime(state.t);
+  if (m.seg.blank){
+    /* lifted gap: plain black, no grade on nothing */
+    if (glOK){
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+    return;
+  }
+  var src = m.source;
   if (state.mode === "video"){
     if (video.readyState >= 2) drawGL(video);
   } else {
