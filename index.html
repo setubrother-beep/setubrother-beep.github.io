@@ -3347,18 +3347,18 @@
     function buildFxChain(ctx, t, impulse) {
       var input = ctx.createGain();
       var low = ctx.createBiquadFilter();
-      low.type = "lowshelf"; low.frequency.value = 200; low.gain.value = t.eqLow;
+      low.type = "lowshelf"; low.frequency.value = 200; low.gain.value = isFinite(t.eqLow) ? t.eqLow : 0;
       var mid = ctx.createBiquadFilter();
-      mid.type = "peaking"; mid.frequency.value = 1000; mid.Q.value = 0.9; mid.gain.value = t.eqMid;
+      mid.type = "peaking"; mid.frequency.value = 1000; mid.Q.value = 0.9; mid.gain.value = isFinite(t.eqMid) ? t.eqMid : 0;
       var high = ctx.createBiquadFilter();
-      high.type = "highshelf"; high.frequency.value = 4000; high.gain.value = t.eqHigh;
+      high.type = "highshelf"; high.frequency.value = 4000; high.gain.value = isFinite(t.eqHigh) ? t.eqHigh : 0;
       var comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = t.compEnabled ? t.compThreshold : 0;
-      comp.ratio.value = t.compEnabled ? t.compRatio : 1;
+      comp.threshold.value = t.compEnabled && isFinite(t.compThreshold) ? t.compThreshold : 0;
+      comp.ratio.value = t.compEnabled && isFinite(t.compRatio) ? t.compRatio : 1;
       comp.knee.value = 18; comp.attack.value = 0.004; comp.release.value = 0.24;
       var dry = ctx.createGain(); dry.gain.value = 1;
       var conv = ctx.createConvolver(); conv.buffer = impulse;
-      var wet = ctx.createGain(); wet.gain.value = t.reverbMix * 0.85;
+      var wet = ctx.createGain(); wet.gain.value = (isFinite(t.reverbMix) ? t.reverbMix : 0) * 0.85;
       var output = ctx.createGain();
       input.connect(low); low.connect(mid); mid.connect(high); high.connect(comp);
       comp.connect(dry); dry.connect(output);
@@ -4075,6 +4075,50 @@
     }
 
     /* ---------------- offline render + export ---------------- */
+    function finiteOr(v, fallback) { return (typeof v === "number" && isFinite(v)) ? v : fallback; }
+    function bufferPeak(buf) {
+      var peak = 0;
+      for (var ch = 0; ch < buf.numberOfChannels; ch++) {
+        var data = buf.getChannelData(ch);
+        for (var i = 0; i < data.length; i += 7) {
+          var a = Math.abs(data[i]);
+          if (a > peak) peak = a;
+        }
+      }
+      return peak;
+    }
+    /* Dry manual mixdown, used only if the offline graph renders silence
+       (seen on some Android WebViews) while the takes themselves have
+       audio — an export must never come out as a silent file. */
+    function manualMix(included, dur, sr, masterGain) {
+      var ctx = ensureCtx();
+      var frames = Math.ceil((dur + 2.2) * sr);
+      var out = ctx.createBuffer(2, frames, sr);
+      var outL = out.getChannelData(0), outR = out.getChannelData(1);
+      included.forEach(function (item) {
+        var t = item.track, buffer = item.buffer;
+        var vol = finiteOr(t.volume, 0.8) * masterGain;
+        var pan = clamp(finiteOr(t.pan, 0), -1, 1);
+        var gL = vol * Math.cos((pan + 1) * Math.PI / 4);
+        var gR = vol * Math.sin((pan + 1) * Math.PI / 4);
+        var ratio = buffer.sampleRate / sr;
+        var n = Math.min(frames, Math.floor(buffer.length / ratio));
+        var srcL = buffer.getChannelData(0);
+        var srcR = buffer.getChannelData(Math.min(1, buffer.numberOfChannels - 1));
+        for (var i = 0; i < n; i++) {
+          var pos = i * ratio, j = Math.floor(pos), frac = pos - j;
+          var l0 = srcL[j] || 0, l1 = srcL[j + 1] || 0;
+          var r0 = srcR[j] || 0, r1 = srcR[j + 1] || 0;
+          outL[i] += (l0 + (l1 - l0) * frac) * gL;
+          outR[i] += (r0 + (r1 - r0) * frac) * gR;
+        }
+      });
+      for (var k = 0; k < frames; k++) {
+        outL[k] = clamp(outL[k], -1, 1);
+        outR[k] = clamp(outR[k], -1, 1);
+      }
+      return out;
+    }
     function renderMix(onlyIdx) {
       var p = state.project;
       var dur = onlyIdx != null
@@ -4084,8 +4128,12 @@
       var sr = 44100;
       var off = new OfflineAudioContext(2, Math.ceil((dur + 2.2) * sr), sr);
       var impulse = makeImpulse(off);
+      /* Monitor mute / master turned right down must not silence the
+         exported file: fall back to the default master level. */
+      var masterGain = finiteOr(p.masterVolume, 0.9);
+      if (masterGain <= 0) masterGain = 0.9;
       var master = off.createGain();
-      master.gain.value = p.masterVolume;
+      master.gain.value = masterGain;
       var solo = anySolo();
       var jobs = [];
       p.tracks.forEach(function (t, idx) {
@@ -4093,26 +4141,38 @@
         if (include && t.hasAudio) jobs.push(loadBuffer(idx));
       });
       return Promise.all(jobs).then(function () {
+        var included = [];
         p.tracks.forEach(function (t, idx) {
           var include = onlyIdx != null ? idx === onlyIdx : isAudible(t, solo);
           if (!include) return;
           var buffer = buffers[idx];
           if (!buffer) return;
+          included.push({ track: t, buffer: buffer });
           var src = off.createBufferSource();
           src.buffer = buffer;
           var fx = buildFxChain(off, t, impulse);
-          var gain = off.createGain(); gain.gain.value = t.volume;
-          var pan = off.createStereoPanner(); pan.pan.value = t.pan;
+          var gain = off.createGain(); gain.gain.value = finiteOr(t.volume, 0.8);
+          var pan = off.createStereoPanner(); pan.pan.value = clamp(finiteOr(t.pan, 0), -1, 1);
           src.connect(fx.input); fx.output.connect(gain); gain.connect(pan); pan.connect(master);
           src.start(0);
         });
+        if (!included.length) {
+          throw new Error(onlyIdx != null
+            ? "That track's audio couldn't be loaded for export."
+            : "No audible track to export — check mute/solo on the tracks.");
+        }
         if (onlyIdx == null && p.limiterOn) {
-          var limiter = buildLimiter(off, true, p.limiterThreshold);
+          var limiter = buildLimiter(off, true, finiteOr(p.limiterThreshold, -1));
           master.connect(limiter); limiter.connect(off.destination);
         } else {
           master.connect(off.destination);
         }
-        return off.startRendering();
+        return off.startRendering().then(function (rendered) {
+          if (bufferPeak(rendered) > 0) return rendered;
+          var takesHaveAudio = included.some(function (item) { return bufferPeak(item.buffer) > 0; });
+          if (!takesHaveAudio) return rendered;
+          return manualMix(included, dur, sr, masterGain);
+        });
       });
     }
 
