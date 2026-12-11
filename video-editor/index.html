@@ -1528,6 +1528,86 @@
     body.deck-open .knob{ width:min(38px,9dvh); height:min(38px,9dvh); }
     body.deck-open .wheel{ width:min(84px,20dvh); }
   }
+
+  /* ============ FULL VIDEO: NO PANEL OVER THE MONITOR ============
+     Inspector (TEXT / CLIP / KEYS) and the grading deck never float
+     over the picture. They are collapsible in-flow panels: opening
+     one takes its own space (beside the monitor on PC, in the
+     timeline area on phone) and the monitor shrinks, so fitScreen()
+     re-fits the whole frame — a 9:16 clip stays fully visible,
+     contain-fit, top to bottom. Closing restores the big monitor. */
+  #sheetBackdrop{ display:none !important; }
+  .screen canvas{ object-fit:contain; }
+  .panel-toggles{ z-index:auto; }
+  .side{ transition:none; }
+
+  /* PC / Mac: inspector is a column beside the monitor */
+  @media (min-width:901px){
+    .stage{ display:flex; gap:10px; align-items:stretch; min-height:0; }
+    .monitor{ flex:1 1 auto; min-width:0; min-height:0; height:auto; }
+    .side{
+      position:static; transform:none; visibility:visible;
+      display:none; flex:0 0 min(348px,32vw); width:auto;
+      max-height:none; min-height:0; overflow-y:auto;
+    }
+    body.sheet-open .side{ display:flex; }
+    /* grading deck opens in flow under the timeline; the timeline
+       compresses a step so the monitor keeps real height */
+    body.deck-open .deck{
+      position:static; flex:0 1 auto; min-height:0;
+      max-height:min(38dvh,520px); margin-top:7px;
+    }
+    body.deck-open .h-T1{ height:19px; }
+    body.deck-open .h-V2{ height:23px; }
+    body.deck-open .h-V1{ height:28px; }
+    body.deck-open .h-A1, body.deck-open .h-A2{ height:21px; }
+    body.deck-open .th-btn{ width:19px; height:19px; }
+  }
+
+  /* Phone: inspector opens in the timeline area, under the monitor */
+  @media (max-width:900px){
+    .stage{ display:flex; flex-direction:column; gap:6px; min-height:0; }
+    .monitor{ flex:1 1 0; min-height:150px; height:auto; }
+    .side{
+      position:static; transform:none; visibility:visible;
+      display:none; flex:0 1 auto; min-height:0;
+      width:auto; max-width:none; margin:0;
+      max-height:28dvh; overflow-y:auto;
+    }
+    body.sheet-open .side{ display:flex; }
+    body.deck-open .deck{
+      position:static; flex:0 1 auto; min-height:0;
+      max-height:31dvh; margin-top:6px;
+    }
+    /* while a panel is open the timeline compresses, so the panel
+       shares the timeline's height instead of eating the picture */
+    body.sheet-open .h-T1, body.deck-open .h-T1{ height:25px; }
+    body.sheet-open .h-V2, body.deck-open .h-V2{ height:29px; }
+    body.sheet-open .h-V1, body.deck-open .h-V1{ height:33px; }
+    body.sheet-open .h-A1, body.sheet-open .h-A2,
+    body.deck-open .h-A1, body.deck-open .h-A2{ height:27px; }
+    body.sheet-open .track-head, body.deck-open .track-head{
+      grid-template-rows:19px 8px;
+    }
+    body.sheet-open .th-btn, body.deck-open .th-btn{ height:19px; }
+    body.sheet-open .track-head .th-vol,
+    body.deck-open .track-head .th-vol{ height:8px; }
+  }
+
+  /* Landscape phones: transport back in flow under the picture
+     (no floating bar over the video), inspector beside it */
+  @media (max-width:900px) and (orientation:landscape) and (max-height:560px){
+    .stage{ flex-direction:row; gap:6px; }
+    .monitor{ min-height:0; min-width:0; }
+    .transport{
+      position:static; transform:none; padding:5px 0 0;
+      background:none; border:none;
+      backdrop-filter:none; -webkit-backdrop-filter:none;
+      justify-content:center;
+    }
+    .side{ flex:0 0 min(300px,42vw); max-height:none; }
+    body.deck-open .deck{ max-height:40dvh; }
+  }
 </style>
 </head>
 <body class="deck-compact">
@@ -4251,6 +4331,7 @@ function openSheet(name){
     btn.classList.toggle("on", on);
     btn.setAttribute("aria-expanded", on ? "true" : "false");
   });
+  requestAnimationFrame(fitScreen);
 }
 function closeSheet(){
   openPanel = null;
@@ -4259,6 +4340,7 @@ function closeSheet(){
     btn.classList.remove("on");
     btn.setAttribute("aria-expanded", "false");
   });
+  requestAnimationFrame(fitScreen);
 }
 document.querySelectorAll(".sheet-toggle[data-sheet]").forEach(function(btn){
   btn.addEventListener("click", function(){
