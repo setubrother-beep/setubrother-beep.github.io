@@ -19,12 +19,17 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" /></noscript>
     <style>
+      /* First frame: plain silver, exactly the Android splash colour
+         (#b4bdc5), so the system splash hands over to this page with
+         no colour jump. The metallic gradient and the logo fade in
+         gently from this silver (see the opening animation below). */
+      html { background-color: #b4bdc5; }
       :root {
         color-scheme: dark;
         /* UA Opal hardware palette: light silver brushed-metal panels with
            walnut wood cheeks on a metallic silver backdrop, black knobs with
            blue indicator dots, dark blue display screens, dark ink labels */
-        --bg: #a9b2ba;
+        --bg: #b4bdc5;
         --surface: #c6ccd1;
         --surface-2: #aeb6bd;
         --panel: #bfc6cc;
@@ -962,24 +967,61 @@
       .boot-logo { box-shadow: 0 18px 42px rgba(18,26,34,0.5), inset 0 1px 0 rgba(255,255,255,0.18); }
 
       /* ---------- logo opening animation ----------
-         One continuous opening motion, about 1.5s end to end: the
-         SETUBRO PRO logo eases in big at the centre of the silver
-         splash (fade + gentle scale settle, ease-out only — no
-         bounce), the metallic glint sweeps across the nameplate, then
-         the splash dissolves and lifts while the console rises in
-         underneath it in the same flow — header, transport, master
-         panel, then the track lanes with a soft stagger. The boot
-         script adds .boot-leaving to the splash and .boot-enter to
-         the app in the same frame, so there is no cut between the
-         logo and the interface. */
+         One continuous opening motion with no pop anywhere. The very
+         first frame is plain silver (#b4bdc5, the Android splash
+         colour): the splash starts as that flat colour with every
+         element invisible, the metallic sheen fades in over it, and
+         after a short silver beat the SETUBRO PRO logo fades and
+         settles in gently at the centre (ease-out only — no bounce),
+         the glint sweeps across the nameplate, and only then — a
+         minimum of about 1.2s from first paint, held by the boot
+         script however fast the page loaded from cache — the splash
+         dissolves and lifts while the console rises in underneath it
+         in the same flow: header, transport, master panel, then the
+         track lanes with a soft stagger. The inline script under the
+         splash adds .boot-live after the first paint is presented, so
+         the sequence cannot run unseen behind the system splash; the
+         boot script adds .boot-leaving to the splash, drops
+         .boot-wait from the app and adds .boot-enter in the same
+         frame, so no interface element flashes before the dissolve
+         and there is no cut between the logo and the interface. */
       .boot-splash {
+        background-color: #b4bdc5; background-image: none;
+        isolation: isolate;
         transition: opacity 0.55s cubic-bezier(0.4,0,0.2,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
         will-change: opacity, transform;
       }
+      /* The metallic gradient fades in over the plain silver, so by
+         dissolve time the splash matches the console backdrop behind
+         it and the crossfade is seamless. */
+      .boot-splash::before {
+        content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background-image: var(--metal-bg);
+        opacity: 0; animation: boot-fade 0.9s ease-out 0.08s both;
+      }
+      .boot-splash > * { position: relative; z-index: 1; }
+      /* Hold every opening animation at its invisible first frame
+         until .boot-live confirms the plain silver has painted. */
+      .boot-splash:not(.boot-live)::before,
+      .boot-splash:not(.boot-live) .boot-logo,
+      .boot-splash:not(.boot-live) .boot-logo::after,
+      .boot-splash:not(.boot-live) .boot-logo svg > path,
+      .boot-splash:not(.boot-live) .boot-logo svg > line,
+      .boot-splash:not(.boot-live) .boot-logo svg > rect,
+      .boot-splash:not(.boot-live) .boot-logo svg > g,
+      .boot-splash:not(.boot-live) .boot-sub,
+      .boot-splash:not(.boot-live) .boot-status,
+      .boot-splash:not(.boot-live) .boot-bars,
+      .boot-splash:not(.boot-live) .boot-bar,
+      .boot-splash:not(.boot-live) .boot-track,
+      .boot-splash:not(.boot-live) .boot-line { animation-play-state: paused; }
+      /* The console keeps its layout (so waveforms size correctly)
+         but stays unpainted until the dissolve frame. */
+      #app.boot-wait { visibility: hidden; }
       .boot-logo {
         position: relative; overflow: hidden;
         padding: 22px 28px; border-radius: 22px;
-        animation: boot-logo-in 0.8s cubic-bezier(0.22,1,0.36,1) both;
+        animation: boot-logo-in 0.8s cubic-bezier(0.22,1,0.36,1) 0.12s both;
       }
       .boot-logo svg { width: min(440px, calc(100vw - 96px)); }
       @keyframes boot-logo-in {
@@ -990,21 +1032,21 @@
       .boot-logo svg > path, .boot-logo svg > line,
       .boot-logo svg > rect:nth-of-type(1) {
         transform-box: fill-box; transform-origin: center;
-        animation: boot-diamond-in 0.7s cubic-bezier(0.22,1,0.36,1) both;
+        animation: boot-diamond-in 0.7s cubic-bezier(0.22,1,0.36,1) 0.12s both;
       }
       @keyframes boot-diamond-in {
         from { opacity: 0; transform: scale(0.82); }
         to { opacity: 1; transform: scale(1); }
       }
       .boot-logo svg > g:nth-of-type(1) {
-        animation: boot-letters-in 0.8s cubic-bezier(0.22,1,0.36,1) 0.12s both;
+        animation: boot-letters-in 0.8s cubic-bezier(0.22,1,0.36,1) 0.24s both;
       }
       @keyframes boot-letters-in {
         from { opacity: 0; transform: translateX(7px); }
         to { opacity: 1; transform: translateX(0); }
       }
       .boot-logo svg > rect:nth-of-type(2), .boot-logo svg > g:nth-of-type(2) {
-        animation: boot-fade 0.5s ease-out 0.45s both;
+        animation: boot-fade 0.5s ease-out 0.57s both;
       }
       @keyframes boot-fade { from { opacity: 0; } to { opacity: 1; } }
       /* Metallic glint: one soft light band sweeping across the plate,
@@ -1014,7 +1056,7 @@
         border-radius: inherit; pointer-events: none;
         background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 42%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0.16) 58%, rgba(255,255,255,0) 100%);
         transform: translateX(-190%) skewX(-18deg);
-        animation: boot-glint 0.65s cubic-bezier(0.4,0,0.2,1) 0.45s both;
+        animation: boot-glint 0.65s cubic-bezier(0.4,0,0.2,1) 0.57s both;
       }
       @keyframes boot-glint {
         from { transform: translateX(-190%) skewX(-18deg); }
@@ -1023,20 +1065,24 @@
       /* Supporting lines arrive quietly after the logo; the track bars
          stay small under it so they never fight the reveal. The
          progress line completes just as the dissolve begins. */
-      .boot-sub { animation: boot-rise 0.55s cubic-bezier(0.22,1,0.36,1) 0.5s both; }
-      .boot-status { animation: boot-fade 0.55s ease-out 0.65s both; }
+      .boot-sub { animation: boot-rise 0.55s cubic-bezier(0.22,1,0.36,1) 0.62s both; }
+      .boot-status { animation: boot-fade 0.55s ease-out 0.77s both; }
       @keyframes boot-rise {
         from { opacity: 0; transform: translateY(6px); }
         to { opacity: 1; transform: translateY(0); }
       }
       .boot-bars {
         height: 28px; transform: scale(0.75); transform-origin: center bottom;
-        animation: boot-fade 0.55s ease-out 0.55s both;
+        animation: boot-fade 0.55s ease-out 0.67s both;
       }
       .boot-bar { width: 6px; }
-      .boot-line { animation-duration: 0.85s; animation-timing-function: cubic-bezier(0.22,1,0.36,1); }
-      /* Splash dissolves and lifts away in one motion... */
-      .boot-leaving { opacity: 0; transform: translateY(-16px) scale(0.992); pointer-events: none; }
+      /* The progress track itself fades in too — nothing is visible
+         on the plain-silver first frame. */
+      .boot-track { animation: boot-fade 0.45s ease-out 0.5s both; }
+      .boot-line { animation-duration: 0.7s; animation-delay: 0.5s; animation-timing-function: cubic-bezier(0.22,1,0.36,1); }
+      /* Splash dissolves and lifts away in one motion (no scale, so
+         its edges never reveal a frame line against the console)... */
+      .boot-leaving { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 
       /* ...while the console rises in underneath it: header first,
          then transport, master panel and the lanes in a soft stagger,
@@ -1081,8 +1127,10 @@
         #app.boot-enter .lane,
         #app.boot-enter .strip,
         #app.boot-enter .footer-note { animation: none; }
-        /* Reduced motion: a plain fade, no lift, no stagger. */
-        .boot-logo { animation: boot-fade 0.4s ease-out both; }
+        /* Reduced motion: a plain fade from the silver, no lift, no
+           stagger, no glint. */
+        .boot-logo, .boot-sub, .boot-status, .boot-bars, .boot-track,
+        .boot-splash::before { animation: boot-fade 0.4s ease-out both; }
         .boot-splash { transition: opacity 0.4s ease; }
         .boot-leaving { transform: none; }
         .knob-pointer { transition: none; }
@@ -1090,11 +1138,13 @@
     </style>
   </head>
   <body>
-    <!-- Boot splash: the SETUBRO PRO logo reveals big at the centre — diamond
-         and wordmark fade and scale in, a metallic glint sweeps across the
-         nameplate, small track-coloured bars rise under it — then the splash
-         dissolves and lifts while the console rises in beneath it, one
-         continuous opening motion. -->
+    <!-- Boot splash: the first frame is plain silver (#b4bdc5, matching
+         the Android splash) with nothing on it; the metallic sheen fades
+         in, the SETUBRO PRO logo fades and settles in big at the centre,
+         a glint sweeps across the nameplate, small track-coloured bars
+         rise under it — then, at least about 1.2s after first paint, the
+         splash dissolves and lifts while the console rises in beneath
+         it, one continuous opening motion with no pop. -->
     <div id="boot" class="boot-splash" role="status" aria-label="Loading SetuBro studio">
       <div class="boot-logo">
         <svg viewBox="0 0 435.8 72" role="img" aria-label="SetuBro PRO logo"><path d="M36 11 L61 36 L36 61 L11 36 Z" fill="#26292d" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><line x1="36" y1="24" x2="36" y2="48" stroke="#93a7b5" stroke-width="3" stroke-linecap="round"/><rect x="27" y="32.5" width="18" height="7" rx="3" fill="#ffffff"/><line x1="30.5" y1="36" x2="41.5" y2="36" stroke="#0b0c0e" stroke-width="1.3"/><g fill="#ffffff" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M84.5 43.4 82.2 44.8Q83.0 47.2 84.6 49.3Q86.2 51.4 88.5 52.7Q90.8 54.0 93.8 54.0Q95.9 54.0 97.8 53.3Q99.6 52.6 101.0 51.3Q102.4 50.1 103.2 48.3Q103.9 46.5 103.9 44.4Q103.9 42.1 103.1 40.4Q102.3 38.7 101.1 37.5Q99.8 36.3 98.2 35.5Q96.7 34.7 95.2 34.2Q92.4 33.2 90.5 32.1Q88.6 31.0 87.7 29.5Q86.7 28.1 86.7 26.2Q86.7 23.8 88.4 22.3Q90.0 20.7 93.1 20.7Q95.4 20.7 96.9 21.6Q98.5 22.4 99.5 23.7Q100.5 25.0 101.1 26.4L103.5 25.0Q102.8 23.4 101.5 21.8Q100.1 20.1 98.1 19.1Q96.0 18.0 93.3 18.0Q90.5 18.0 88.4 19.1Q86.3 20.2 85.1 22.1Q83.9 24.0 83.9 26.5Q83.9 28.8 84.7 30.4Q85.6 32.0 87.0 33.1Q88.4 34.2 90.0 35.0Q91.6 35.8 93.1 36.4Q95.1 37.1 97.0 38.1Q98.8 39.0 99.9 40.6Q101.1 42.2 101.1 44.7Q101.1 47.6 99.2 49.5Q97.2 51.3 93.9 51.3Q91.3 51.3 89.5 50.3Q87.7 49.2 86.5 47.4Q85.3 45.6 84.5 43.4Z"/><path d="M123.8 53.5H141.2V50.9H123.8ZM123.8 21.1H141.2V18.5H123.8ZM123.8 35.6H140.2V33.0H123.8ZM122.4 18.5V53.5H125.2V18.5Z"/><path d="M157.6 21.1H166.8V53.5H169.6V21.1H178.8V18.5H157.6Z"/><path d="M195.4 18.5V42.2Q195.4 44.8 196.1 47.0Q196.9 49.1 198.3 50.7Q199.8 52.3 201.9 53.1Q204.0 54.0 206.6 54.0Q209.2 54.0 211.3 53.1Q213.4 52.3 214.9 50.7Q216.3 49.1 217.1 47.0Q217.8 44.8 217.8 42.2V18.5H215.0V42.2Q215.0 46.4 212.8 48.9Q210.6 51.4 206.6 51.4Q202.5 51.4 200.4 48.9Q198.2 46.4 198.2 42.2V18.5Z"/><path d="M240.1 34.7H245.7Q248.7 34.7 250.9 33.8Q253.2 33.0 254.5 31.2Q255.7 29.5 255.7 26.9Q255.7 24.1 254.5 22.3Q253.2 20.4 251.0 19.5Q248.7 18.5 245.5 18.5H238.0V53.5H246.0Q249.4 53.5 252.1 52.4Q254.7 51.3 256.2 49.1Q257.7 46.8 257.7 43.4Q257.7 41.0 256.7 39.2Q255.8 37.4 254.1 36.3Q252.5 35.1 250.4 34.5Q248.4 34.0 246.2 34.0H240.1V35.5H246.0Q247.8 35.5 249.4 36.0Q251.0 36.5 252.3 37.5Q253.5 38.5 254.2 39.9Q254.9 41.4 254.9 43.2Q254.9 45.8 253.8 47.5Q252.7 49.3 250.7 50.2Q248.7 51.0 246.0 51.0H240.7V21.0H245.5Q248.9 21.0 251.0 22.6Q253.0 24.2 253.0 27.1Q253.0 29.1 252.0 30.5Q251.0 31.8 249.3 32.5Q247.6 33.1 245.5 33.1H240.1Z"/><path d="M282.5 36.8 294.1 53.5H297.6L285.6 36.8ZM276.6 18.5V53.5H279.4V18.5ZM278.0 21.0H284.6Q287.3 21.0 289.3 21.8Q291.4 22.7 292.5 24.4Q293.7 26.1 293.7 28.7Q293.7 31.2 292.5 32.9Q291.4 34.6 289.3 35.5Q287.3 36.4 284.6 36.4H278.0V38.8H284.6Q288.0 38.8 290.7 37.6Q293.3 36.4 294.9 34.1Q296.5 31.9 296.5 28.7Q296.5 25.4 294.9 23.1Q293.3 20.9 290.7 19.7Q288.0 18.5 284.6 18.5H278.0Z"/><path d="M315.7 36.0Q315.7 31.6 317.5 28.2Q319.4 24.8 322.7 22.8Q326.0 20.8 330.1 20.8Q334.4 20.8 337.6 22.8Q340.9 24.8 342.7 28.2Q344.6 31.6 344.6 36.0Q344.6 40.4 342.7 43.8Q340.9 47.2 337.6 49.2Q334.4 51.2 330.1 51.2Q326.0 51.2 322.7 49.2Q319.4 47.2 317.5 43.8Q315.7 40.4 315.7 36.0ZM312.8 36.0Q312.8 39.8 314.0 43.1Q315.3 46.4 317.7 48.8Q320.0 51.2 323.2 52.6Q326.4 54.0 330.1 54.0Q333.9 54.0 337.1 52.6Q340.2 51.2 342.6 48.8Q344.9 46.4 346.2 43.1Q347.5 39.8 347.5 36.0Q347.5 32.1 346.2 28.9Q344.9 25.6 342.6 23.2Q340.2 20.8 337.1 19.4Q333.9 18.0 330.1 18.0Q326.4 18.0 323.2 19.4Q320.0 20.8 317.7 23.2Q315.3 25.6 314.0 28.9Q312.8 32.1 312.8 36.0Z"/></g><rect x="362.8" y="20.0" width="72.0" height="32.0" rx="9" fill="#ffffff"/><g fill="#0b0c0e"><path d="M375.4 28.3V43.7H379.1V28.3ZM377.7 31.4H380.7Q381.8 31.4 382.5 31.9Q383.1 32.4 383.1 33.3Q383.1 34.3 382.5 34.8Q381.8 35.3 380.7 35.3H377.7V38.4H380.7Q382.7 38.4 384.0 37.8Q385.3 37.1 386.0 36.0Q386.7 34.9 386.7 33.3Q386.7 31.8 386.0 30.6Q385.3 29.5 384.0 28.9Q382.7 28.3 380.7 28.3H377.7Z"/><path d="M394.9 36.7 399.2 43.7H403.6L398.8 36.7ZM391.1 28.3V43.7H394.8V28.3ZM393.4 31.5H396.4Q397.2 31.5 397.7 31.7Q398.2 31.9 398.5 32.4Q398.8 32.8 398.8 33.5Q398.8 34.1 398.5 34.6Q398.2 35.0 397.7 35.2Q397.2 35.5 396.4 35.5H393.4V38.4H396.7Q398.7 38.4 400.0 37.7Q401.3 37.1 402.0 35.9Q402.7 34.8 402.7 33.3Q402.7 31.8 402.0 30.7Q401.3 29.6 400.0 28.9Q398.7 28.3 396.7 28.3H393.4Z"/><path d="M410.4 36.0Q410.4 34.6 410.9 33.6Q411.5 32.5 412.4 32.0Q413.4 31.4 414.7 31.4Q416.1 31.4 417.0 32.0Q418.0 32.5 418.5 33.6Q419.1 34.6 419.1 36.0Q419.1 37.4 418.5 38.4Q418.0 39.5 417.0 40.0Q416.0 40.6 414.7 40.6Q413.4 40.6 412.4 40.0Q411.5 39.5 410.9 38.4Q410.4 37.4 410.4 36.0ZM406.4 36.0Q406.4 37.8 407.0 39.3Q407.7 40.8 408.8 41.9Q409.9 43.0 411.4 43.6Q412.9 44.2 414.7 44.2Q416.5 44.2 418.1 43.6Q419.6 43.0 420.7 41.9Q421.8 40.8 422.4 39.3Q423.0 37.8 423.0 36.0Q423.0 34.2 422.4 32.7Q421.8 31.3 420.7 30.2Q419.5 29.1 418.0 28.5Q416.5 27.9 414.7 27.9Q413.0 27.9 411.5 28.5Q409.9 29.1 408.8 30.2Q407.7 31.3 407.1 32.7Q406.4 34.2 406.4 36.0Z"/></g></svg>
@@ -1117,12 +1167,23 @@
     </div>
 
     <script>
-      /* Stamp the splash's first paint so the boot script can join the
-         logo animation and the console entrance on one timeline. */
-      requestAnimationFrame(function () { window.__bootPaint = performance.now(); });
+      /* Wait until the plain-silver first frame has actually been
+         presented (double rAF), then stamp it and release the opening
+         animations (.boot-live). This guarantees the logo sequence is
+         seen in full — it cannot run unseen behind the Android system
+         splash or during parsing — and the boot script holds the
+         dissolve until about 1.2s after this stamp, however fast the
+         page loaded from cache. */
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          window.__bootPaint = performance.now();
+          var b = document.getElementById("boot");
+          if (b) b.classList.add("boot-live");
+        });
+      });
     </script>
 
-    <div id="app" hidden>
+    <div id="app" class="boot-wait" hidden>
       <!-- Session header -->
       <header class="session wrap">
         <div class="session-row" id="session-view-row">
@@ -3407,14 +3468,22 @@
         // Pre-decode takes so the first play press is instant.
         project.tracks.forEach(function (t, idx) { if (t.hasAudio) loadBuffer(idx); });
         // Opening choreography, anchored to the splash's first paint
-        // (stamped by the inline script under the splash) so the logo
-        // reveal, glint, dissolve and console stagger run as one
-        // continuous ~1.5s motion however fast storage answered. If
-        // storage was slower than the reveal, the splash dissolves as
-        // soon as the session is ready instead of cutting the logo.
-        var paintAt = window.__bootPaint || 0;
-        var leaveIn = Math.max(0, paintAt + 800 - performance.now());
+        // (stamped by the inline script under the splash when it adds
+        // .boot-live) so the logo reveal, glint, dissolve and console
+        // stagger run as one continuous motion however fast storage
+        // answered. The dissolve never begins before about 1.2s from
+        // first paint, so the logo animation is always seen in full
+        // even on an instant cache load; if the stamp has not landed
+        // yet, anchor to now so the hold still applies. If storage was
+        // slower than the reveal, the splash dissolves as soon as the
+        // session is ready instead of cutting the logo. The app stays
+        // .boot-wait (laid out but unpainted, under the opaque splash)
+        // until this frame, so nothing flashes before the dissolve.
+        var nowMs = performance.now();
+        var paintAt = window.__bootPaint || nowMs;
+        var leaveIn = Math.max(0, paintAt + 1200 - nowMs);
         setTimeout(function () {
+          $("app").classList.remove("boot-wait");
           $("app").classList.add("boot-enter");
           var b = $("boot");
           if (b) b.classList.add("boot-leaving");
