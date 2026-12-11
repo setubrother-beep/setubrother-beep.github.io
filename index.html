@@ -2581,7 +2581,7 @@
         </div>
 
         <div class="limiter-row">
-          <button type="button" class="limiter-btn" id="btn-limiter" aria-label="Toggle master limiter" aria-pressed="false">
+          <button type="button" class="limiter-btn" id="btn-limiter" aria-label="Toggle master limiter (fast compressor, mix only — stems exclude it)" aria-pressed="false">
             <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
             <span id="limiter-label">LIMITER OFF</span>
           </button>
@@ -2589,7 +2589,7 @@
             <span class="fader-wrap"><input type="range" class="fader" id="limiter-fader" min="-24" max="0" step="0.5" value="-1" aria-label="Limiter threshold in decibels" /><span class="fader-brand" aria-hidden="true"><svg viewBox="0 0 72 72" aria-hidden="true" focusable="false"><path d="M36 7 L65 36 L36 65 L7 36 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><line x1="36" y1="23" x2="36" y2="49" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.75"/><rect x="23" y="32" width="26" height="8" rx="4" fill="currentColor"/></svg></span></span>
             <span class="fader-val led" id="limiter-val">-1.0</span>
           </div>
-          <span class="ceil-label">dB CEIL</span>
+          <span class="ceil-label">dB THR</span>
         </div>
         <div class="gr-row">
           <span class="row-label">GR</span>
@@ -2614,7 +2614,7 @@
             <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             <span>MIX WAV</span>
           </button>
-          <button type="button" class="export-btn" id="btn-export-mp3" aria-label="Export mix as MP3">
+          <button type="button" class="export-btn" id="btn-export-mp3" aria-label="Export mix as MP3 (needs internet first time)" title="MP3 encoder loads online the first time">
             <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             <span>MIX MP3</span>
           </button>
@@ -2638,7 +2638,7 @@
             </p>
             <p>
               <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m15 13-3 3-3-3"/></svg>
-              <span><strong>Exports</strong> — MIX WAV, MIX MP3 and stems download as files to your phone's <strong>Downloads</strong> folder: <span id="save-filenames">setubro-session-mix.wav, setubro-session-mix.mp3, setubro-session-&lt;track&gt;-stem.wav</span>.</span>
+              <span><strong>Exports</strong> — MIX WAV, MIX MP3 and stems download as files to your <strong>downloads</strong>: <span id="save-filenames">setubro-session-mix.wav, setubro-session-mix.mp3, setubro-session-&lt;track&gt;-stem.wav</span>.</span>
             </p>
           </div>
         </div>
@@ -2658,7 +2658,7 @@
         <div class="lane-list" id="lane-list"></div>
         <div class="strip-grid" id="strip-grid" hidden></div>
         <div id="fx-slot"></div>
-        <p class="footer-note">Arm a track and record, import audio onto any track, shape it with the FX inserts, then export the mix or stems. Punch-in replaces just the marked region of a take; loop and click live in the transport bar up top. Takes and settings auto-save in this session as you work; exported files land in your Downloads folder.</p>
+        <p class="footer-note">Arm a track and record, import audio onto any track, shape it with the FX inserts, then export the mix or stems. Punch-in replaces just the marked region of a take; loop and click live in the transport bar up top. Takes and settings auto-save in this session as you work; exported files land in your downloads. MP3 needs internet the first time (encoder loads online).</p>
       </main>
 
       <!-- PC DAW layout (wide screens only; phone layout above is untouched) -->
@@ -2673,7 +2673,7 @@
               <button type="button" class="daw-hbtn" data-daw-act="help-close" aria-label="Close shortcuts help">×</button>
             </div>
             <div class="daw-keys">
-              <div class="daw-key-row"><span>Play / stop</span><kbd>Space</kbd></div>
+              <div class="daw-key-row"><span>Play / pause</span><kbd>Space</kbd></div>
               <div class="daw-key-row"><span>Play</span><kbd>Enter</kbd></div>
               <div class="daw-key-row"><span>Return to zero</span><kbd>0</kbd> <kbd>Home</kbd></div>
               <div class="daw-key-row"><span>Record on/off</span><kbd>R</kbd> <kbd>F12</kbd> <kbd>Ctrl</kbd>+<kbd>Space</kbd></div>
@@ -2744,7 +2744,7 @@
             <button type="button" class="daw-tbtn" id="daw-prev" aria-label="Previous bar" title="Previous bar (←)">⏮</button>
             <button type="button" class="daw-tbtn" id="daw-next" aria-label="Next bar" title="Next bar (→)">⏭</button>
             <button type="button" class="daw-tbtn" id="daw-stop" aria-label="Stop and return to start" title="Stop / return to zero (0)">■</button>
-            <button type="button" class="daw-tbtn play" id="daw-play" aria-label="Play mix" title="Play / stop (Space)">▶</button>
+            <button type="button" class="daw-tbtn play" id="daw-play" aria-label="Play mix" title="Play / pause (Space)">▶</button>
             <button type="button" class="daw-tbtn rec" id="daw-rec" aria-label="Record" aria-pressed="false" title="Record (R)">●</button>
             <button type="button" class="daw-tbtn loop" id="daw-loop" aria-label="Toggle loop playback" aria-pressed="false" title="Loop on/off (L)">↻</button>
           </div>
@@ -2792,15 +2792,15 @@
               </div>
             </div>
             <span class="daw-label">Show</span>
-            <button type="button" class="daw-mini" id="daw-control-room" data-daw-act="control-room" aria-label="Toggle control room section" aria-pressed="true">CONTROL ROOM</button>
-            <button type="button" class="daw-mini" data-daw-act="cue" aria-label="Cue outputs — choose the monitor output device">CUE OUTPUTS</button>
+            <button type="button" class="daw-mini" id="daw-control-room" data-daw-act="control-room" aria-label="Toggle limiter section" aria-pressed="true">LIMITER</button>
+            <button type="button" class="daw-mini" data-daw-act="cue" aria-label="Input and output devices — choose the monitor output">INPUT / OUTPUT</button>
             <span class="daw-label">Output</span>
             <div class="daw-strip-row">
               <button type="button" class="daw-mini" id="daw-mono" data-daw-act="mono" aria-label="Toggle mono output" aria-pressed="false">MONO</button>
               <button type="button" class="daw-mini" id="daw-output-mute" data-daw-act="output-mute" aria-label="Mute monitor output" aria-pressed="false">MUTE</button>
             </div>
             <div id="daw-control-section" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:7px">
-              <button type="button" class="daw-mini" id="daw-limiter" aria-label="Toggle master limiter" aria-pressed="false">LIMITER OFF</button>
+              <button type="button" class="daw-mini" id="daw-limiter" aria-label="Toggle master limiter (fast compressor, mix only — stems exclude it)" aria-pressed="false">LIMITER OFF</button>
               <span class="daw-label">Ceiling <span id="daw-limiter-val">-1.0</span> dB</span>
               <input type="range" class="daw-range" id="daw-limiter-fader" min="-24" max="0" step="0.5" value="-1" style="--fill:#e5322d;width:100%" aria-label="Limiter threshold in decibels" />
               <span class="daw-label">GR</span>
@@ -2838,7 +2838,7 @@
           <span class="daw-save" role="status"><span class="save-dot" aria-hidden="true"></span><span id="daw-save-text">All changes saved</span></span>
           <span class="sep" aria-hidden="true"></span>
           <button type="button" class="daw-mini" id="daw-export-wav" aria-label="Export mix as WAV">MIX WAV</button>
-          <button type="button" class="daw-mini" id="daw-export-mp3" aria-label="Export mix as MP3">MIX MP3</button>
+          <button type="button" class="daw-mini" id="daw-export-mp3" aria-label="Export mix as MP3 (needs internet first time)" title="MP3 encoder loads online the first time">MIX MP3</button>
           <button type="button" class="daw-mini" id="daw-export-stems" aria-label="Export all tracks as stem WAV files">ALL STEMS</button>
           <span class="sep" aria-hidden="true"></span>
           <button type="button" class="daw-mini" data-daw-act="help" aria-label="Keyboard shortcuts help" title="Keyboard shortcuts (?)">⌨ ?</button>
@@ -3167,6 +3167,8 @@
       view: "timeline",
       playing: false,
       recording: false,
+      recPending: false,   // mic request in flight (double-tap guard)
+      monitorPending: false,
       recPunch: false,
       savingTake: false,
       position: 0,
@@ -3374,7 +3376,7 @@
       chain.wet.gain.value = t.reverbMix * 0.85;
     }
 
-    /* Master bus limiter: brick-wall compressor after the master fader */
+    /* Master bus limiter: fast compressor after the master fader (mix only) */
     function buildLimiter(ctx, on, thresholdDb) {
       var lim = ctx.createDynamicsCompressor();
       lim.threshold.value = on ? thresholdDb : 0;
@@ -3453,6 +3455,33 @@
       engine.sources = {};
     }
 
+    /* Live mix state: mute/solo/volume on running sources + master
+       output-mute + limiter. Sources are created for every track with
+       audio (gain 0 when inaudible) so unmute/unsolo works mid-play. */
+    function applyLiveMixState() {
+      if (!state.project) return;
+      var solo = anySolo();
+      state.project.tracks.forEach(function (t, idx) {
+        var chain = engine.sources[idx];
+        if (chain && engine.ctx) {
+          chain.gain.gain.setTargetAtTime(
+            isAudible(t, solo) ? t.volume : 0, engine.ctx.currentTime, 0.02);
+        }
+      });
+      if (engine.master && engine.ctx) {
+        var muted = typeof dawState !== "undefined" && dawState.outputMuted;
+        engine.master.gain.setTargetAtTime(
+          muted ? 0 : state.project.masterVolume, engine.ctx.currentTime, 0.02);
+      }
+      applyLimiter();
+    }
+    function currentPos() {
+      if (state.playing && engine.ctx) {
+        return Math.max(0, engine.playStartPos + (engine.ctx.currentTime - engine.playStartCtx));
+      }
+      return state.position;
+    }
+
     function startPlayback(fromPos, opts) {
       opts = opts || {};
       var ctx = ensureCtx();
@@ -3466,20 +3495,20 @@
         var startAt = clamp(fromPos, 0, Math.max(0, dur - 0.05));
         var jobs = [];
         p.tracks.forEach(function (t, idx) {
-          if (isAudible(t, solo) && idx !== opts.excludeTrackId) jobs.push(loadBuffer(idx));
+          if (t.hasAudio && idx !== opts.excludeTrackId) jobs.push(loadBuffer(idx));
         });
         return Promise.all(jobs).then(function () {
           // State may have changed while decoding (stop pressed, project switched).
-          if (engine.rec && engine.rec.mode !== "punch") return;
+          if (engine.rec && engine.rec.mode !== "punch" && !opts.overdub) return;
           var when = ctx.currentTime + 0.06;
           state.project.tracks.forEach(function (t, idx) {
-            if (!isAudible(t, solo) || idx === opts.excludeTrackId) return;
+            if (!t.hasAudio || idx === opts.excludeTrackId) return;
             var buffer = buffers[idx];
             if (!buffer) return;
             var src = ctx.createBufferSource();
             src.buffer = buffer;
             var fx = buildFxChain(ctx, t, engine.impulse);
-            var gain = ctx.createGain(); gain.gain.value = t.volume;
+            var gain = ctx.createGain(); gain.gain.value = isAudible(t, solo) ? t.volume : 0;
             var pan = ctx.createStereoPanner(); pan.pan.value = t.pan;
             var analyser = ctx.createAnalyser(); analyser.fftSize = 512;
             src.connect(fx.input); fx.output.connect(gain); gain.connect(pan);
@@ -3491,6 +3520,8 @@
           engine.playStartPos = startAt;
           state.playing = true;
           state.position = startAt;
+          applyLiveMixState();
+          syncMetronome(startAt, when);
           syncTransport();
           drawAllWaveforms();
           engine.raf = requestAnimationFrame(playTick);
@@ -3553,6 +3584,7 @@
         state.masterLevel = 0;
         setMeter($("master-meter-fill"), $("master-meter"), 0);
         state.limiterGr = 0; drawGrMeter();
+        syncMetronome();
         syncTransport();
         drawAllWaveforms();
         return;
@@ -3579,6 +3611,7 @@
       state.masterLevel = 0;
       setMeter($("master-meter-fill"), $("master-meter"), 0);
       state.limiterGr = 0; drawGrMeter();
+      syncMetronome();
       syncTransport();
       drawAllWaveforms();
     }
@@ -3589,6 +3622,7 @@
       state.masterLevel = 0;
       setMeter($("master-meter-fill"), $("master-meter"), 0);
       state.limiterGr = 0; drawGrMeter();
+      syncMetronome();
       syncTransport();
       drawAllWaveforms();
     }
@@ -3612,10 +3646,19 @@
       osc.connect(g); g.connect(engine.master);
       osc.start(time); osc.stop(time + 0.07);
     }
-    function startMetronome() {
-      if (engine.metro) return;
+    function startMetronome(fromPos, whenCtx) {
+      stopMetronome();
       var ctx = ensureCtx();
-      var m = { timer: 0, nextTime: ctx.currentTime + 0.06, beat: 0 };
+      var spb0 = 60 / clamp(state.project.bpm, 30, 300);
+      var pos = Math.max(0, fromPos || 0);
+      var beat = Math.floor(pos / spb0);
+      var intoBeat = pos - beat * spb0;
+      var startCtx = whenCtx || (ctx.currentTime + 0.06);
+      /* Click on the beat the playhead is on (or the next one if we are
+         already past it), so the click stays in phase with the take. */
+      var firstAt = intoBeat < 0.03 ? startCtx : startCtx + (spb0 - intoBeat);
+      if (intoBeat >= 0.03) beat += 1;
+      var m = { timer: 0, nextTime: firstAt, beat: beat };
       m.timer = setInterval(function () {
         var spb = 60 / clamp(state.project.bpm, 30, 300);
         while (m.nextTime < ctx.currentTime + 0.12) {
@@ -3629,9 +3672,12 @@
     function stopMetronome() {
       if (engine.metro) { clearInterval(engine.metro.timer); engine.metro = null; }
     }
-    function syncMetronome() {
-      if (state.project && state.project.metronomeOn && (state.playing || state.recording)) startMetronome();
-      else stopMetronome();
+    function syncMetronome(fromPos, whenCtx) {
+      if (state.project && state.project.metronomeOn && (state.playing || state.recording)) {
+        if (fromPos != null || !engine.metro) {
+          startMetronome(fromPos != null ? fromPos : currentPos(), whenCtx);
+        }
+      } else stopMetronome();
     }
     var tapTimes = [];
     function handleTapTempo() {
@@ -3765,6 +3811,9 @@
        falling back to the global IN / system default if that device is
        gone. With no track index, the global IN selector applies. */
     function getMicStream(trackIdx) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return Promise.reject(new Error("Microphone access isn't available in this browser."));
+      }
       var t = (typeof trackIdx === "number" && state.project) ? state.project.tracks[trackIdx] : null;
       var id = (t && t.inputDeviceId) ? t.inputDeviceId : devicePrefs.inputId;
       var channel = t ? (t.inputChannel || 0) : 0;
@@ -3797,9 +3846,15 @@
         devicePrefs.inputId = inSel.value;
         saveDevicePrefs();
         var label = inSel.options[inSel.selectedIndex].textContent;
-        showNotice(state.recording
-          ? "Input set to " + label + " — applies from the next take."
-          : "Recording input: " + label);
+        var armed = armedTrack();
+        if (armed && armed.inputDeviceId && armed.inputDeviceId !== devicePrefs.inputId) {
+          showNotice("Default input: " + label + " — note " + armed.name +
+            " has its own routed input (" + trackInputLabel(armed) + "), which wins when recording.");
+        } else {
+          showNotice(state.recording
+            ? "Input set to " + label + " — applies from the next take."
+            : "Recording input: " + label);
+        }
       });
       outSel.addEventListener("change", function () {
         devicePrefs.outputId = outSel.value;
@@ -3820,6 +3875,7 @@
 
     /* ---------------- recording ---------------- */
     function startRecording() {
+      if (state.recording || state.recPending) return;
       var target = -1;
       state.project.tracks.forEach(function (t, i) { if (t.armed && target < 0) target = i; });
       if (target < 0) {
@@ -3831,13 +3887,32 @@
         return;
       }
       var p = state.project;
+      if (p.punchEnabled && !(p.punchOut > p.punchIn)) {
+        showNotice("Punch region isn't set — set Set in / Set out before recording, or turn Punch off.");
+        return;
+      }
       var punch = !!(p.punchEnabled && p.punchOut > p.punchIn);
+      if (punch) p.punchOut = Math.min(p.punchOut, p.punchIn + 600);
+      var routed = p.tracks[target];
+      if (routed.inputDeviceId && devicePrefs.inputId && routed.inputDeviceId !== devicePrefs.inputId) {
+        showNotice(routed.name + " records from its routed input (" + trackInputLabel(routed) +
+          "), overriding the global IN selector.");
+      }
       if (!punch) { stopPlayback(); state.position = 0; }
 
+      state.recPending = true;
+      syncTransport();
       stopMonitor();
       if (state.project.tracks[target].monitor) state.project.tracks[target].monitor = false;
       getMicStream(target).then(function (stream) {
+        state.recPending = false;
         clearMicError();
+        var wantCh = state.project.tracks[target].inputChannel || 0;
+        var micTrack = stream.getAudioTracks()[0];
+        var gotCh = micTrack && micTrack.getSettings ? (micTrack.getSettings().channelCount || 0) : 0;
+        if (wantCh > 0 && gotCh > 0 && wantCh > gotCh) {
+          showNotice("That input only has " + gotCh + " channel(s) — recording channel 1 instead of CH " + wantCh + ".");
+        }
         // Permission is granted now: real device names become available,
         // and a remembered output can be applied if it was waiting on it.
         refreshDevices();
@@ -3871,7 +3946,7 @@
           state.recording = true;
           state.recPunch = punch;
           syncTransport();
-          syncMetronome();
+          syncMetronome(punch ? p.punchIn : 0);
           renderTracks();
 
           var recBuf = new Float32Array(analyser.fftSize);
@@ -3906,18 +3981,31 @@
               trackId: target, punchIn: p.punchIn, punchOut: p.punchOut, offsetSec: 0
             };
             startPlayback(p.punchIn, { excludeTrackId: target }).then(function () {
+              if (engine.rec !== rec) return;
               recorder.start(250);
               var startedCtx = ctx.currentTime;
               rec.startedCtxTime = startedCtx;
               if (rec.punchJob) {
                 rec.punchJob.offsetSec = Math.max(0, engine.playStartCtx - startedCtx);
               }
+              /* Independent auto-stop: fires even if playback ends first
+                 (punch-out past the last take, or no other audio). */
+              rec.punchTimer = setTimeout(function () {
+                if (engine.rec === rec) stopRecording();
+              }, Math.max(150, (p.punchOut - p.punchIn) * 1000 + 150));
             });
           } else {
-            recorder.start(250);
+            /* Overdub: play the other audible tracks while recording. */
+            startPlayback(0, { excludeTrackId: target, overdub: true }).then(function () {
+              if (engine.rec !== rec) return;
+              rec.startedAt = performance.now();
+              recorder.start(250);
+            });
           }
         });
       }).catch(function () {
+        state.recPending = false;
+        syncTransport();
         showMicError("Microphone access was blocked. Allow microphone permission for this page in your browser settings, then tap record again.");
       });
     }
@@ -3926,10 +4014,11 @@
       var rec = engine.rec;
       if (!rec) return;
       engine.rec = null;
+      if (rec.punchTimer) { clearTimeout(rec.punchTimer); rec.punchTimer = null; }
       cancelAnimationFrame(rec.raf);
       try { rec.recorder.stop(); } catch (e) { /* noop */ }
       rec.stream.getTracks().forEach(function (t) { t.stop(); });
-      if (rec.mode === "punch") {
+      if (rec.mode === "punch" || state.playing) {
         stopSources();
         state.playing = false;
         state.masterLevel = 0;
@@ -3977,6 +4066,9 @@
               var regionFrames = Math.round((job.punchOut - job.punchIn) * sr);
               var frames = Math.min(regionFrames, recCh.length - recStart, totalFrames - startFrame);
               for (var i = 0; i < frames; i++) outCh[startFrame + i] = recCh[recStart + i] || 0;
+              for (var j = Math.max(0, frames); j < regionFrames && startFrame + j < totalFrames; j++) {
+                outCh[startFrame + j] = 0;
+              }
             }
             buffers[trackId] = out;
             var wav = encodeWav(out);
@@ -4032,6 +4124,10 @@
       var idx = importTarget;
       importTarget = -1;
       if (!file || idx < 0) return;
+      if (state.recording || state.recPending) {
+        showNotice("Stop recording before importing.");
+        return;
+      }
       state.importing = idx;
       dawPushUndo("Import audio", idx);
       renderTracks();
@@ -4060,6 +4156,10 @@
     }
 
     function clearTrack(idx) {
+      if (state.recording || state.recPending) {
+        showNotice("Stop recording before deleting a take.");
+        return;
+      }
       dawPushUndo("Delete take", idx);
       var p = state.project, t = p.tracks[idx];
       delete buffers[idx];
@@ -4090,9 +4190,9 @@
     /* Dry manual mixdown, used only if the offline graph renders silence
        (seen on some Android WebViews) while the takes themselves have
        audio — an export must never come out as a silent file. */
-    function manualMix(included, dur, sr, masterGain) {
+    function manualMix(included, dur, sr, masterGain, tail) {
       var ctx = ensureCtx();
-      var frames = Math.ceil((dur + 2.2) * sr);
+      var frames = Math.ceil((dur + (tail || 0)) * sr);
       var out = ctx.createBuffer(2, frames, sr);
       var outL = out.getChannelData(0), outR = out.getChannelData(1);
       included.forEach(function (item) {
@@ -4126,7 +4226,16 @@
         : globalDuration();
       if (dur <= 0) return Promise.reject(new Error("nothing to render"));
       var sr = 44100;
-      var off = new OfflineAudioContext(2, Math.ceil((dur + 2.2) * sr), sr);
+      /* Reverb tail only on the mix, only when a rendered track actually
+         has reverb; stems end exactly at the take length. */
+      var solo0 = anySolo();
+      var tail = 0;
+      if (onlyIdx == null) {
+        p.tracks.forEach(function (t) {
+          if (isAudible(t, solo0) && t.reverbMix > 0) tail = 2.2;
+        });
+      }
+      var off = new OfflineAudioContext(2, Math.ceil((dur + tail) * sr), sr);
       var impulse = makeImpulse(off);
       /* Monitor mute / master turned right down must not silence the
          exported file: fall back to the default master level. */
@@ -4168,25 +4277,38 @@
           master.connect(off.destination);
         }
         return off.startRendering().then(function (rendered) {
-          if (bufferPeak(rendered) > 0) return rendered;
+          if (bufferPeak(rendered) > 0) return { buffer: rendered, dryFallback: false };
           var takesHaveAudio = included.some(function (item) { return bufferPeak(item.buffer) > 0; });
-          if (!takesHaveAudio) return rendered;
-          return manualMix(included, dur, sr, masterGain);
+          if (!takesHaveAudio) return { buffer: rendered, dryFallback: false };
+          /* Dry fallback: no FX/limiter — callers must say so honestly. */
+          return { buffer: manualMix(included, dur, sr, masterGain, tail), dryFallback: true };
         });
       });
     }
 
+    function anyAudibleAudio() {
+      var solo = anySolo();
+      return state.project.tracks.some(function (t) {
+        return isAudible(t, solo) && (t.durationSec || 0) > 0;
+      });
+    }
     function exportMix(format) {
-      if (!anyAudio() || state.recording || state.exporting) return;
+      if (state.recording || state.exporting) return;
+      if (!anyAudibleAudio()) {
+        showNotice("Nothing audible to export — unmute a track with a take (or clear solo) first.");
+        return;
+      }
       state.exporting = format.toUpperCase();
       syncExportButtons();
       var ready = format === "mp3" ? loadLame() : Promise.resolve();
       Promise.all([renderMix(null), ready]).then(function (res) {
-        var rendered = res[0];
+        var rendered = res[0].buffer;
         var blob = format === "wav" ? encodeWav(rendered) : encodeMp3(rendered);
         var filename = slugify(state.project.name) + "-mix." + format;
         downloadBlob(blob, filename);
-        showNotice("Saved " + filename + " — find it in your Downloads folder. Effects included.");
+        showNotice(res[0].dryFallback
+          ? "Saved " + filename + " — check your downloads. Note: this device rendered dry (no effects/limiter)."
+          : "Saved " + filename + " — check your downloads. Effects included.");
       }).catch(function (e) {
         showNotice(e && e.message ? e.message : "Export failed on this device.");
       }).then(function () {
@@ -4200,10 +4322,12 @@
       if (!t.hasAudio || state.recording || state.stemming >= 0) return;
       state.stemming = idx;
       renderTracks();
-      renderMix(idx).then(function (rendered) {
+      renderMix(idx).then(function (res) {
         var filename = slugify(state.project.name) + "-" + slugify(t.name) + "-stem.wav";
-        downloadBlob(encodeWav(rendered), filename);
-        showNotice("Saved " + filename + " — find it in your Downloads folder.");
+        downloadBlob(encodeWav(res.buffer), filename);
+        showNotice(res.dryFallback
+          ? "Saved " + filename + " — check your downloads. Dry render on this device (no effects; limiter never applies to stems)."
+          : "Saved " + filename + " — check your downloads. Limiter not applied to stems.");
       }).catch(function () {
         showNotice("Stem export failed on this device.");
       }).then(function () {
@@ -4213,7 +4337,11 @@
     }
 
     function exportAllStems() {
-      if (!anyAudio() || state.recording || state.exporting) return;
+      if (state.recording || state.exporting) return;
+      if (!anyAudio()) {
+        showNotice("No takes yet — record or import audio before exporting stems.");
+        return;
+      }
       var withAudio = [];
       state.project.tracks.forEach(function (t, idx) { if (t.hasAudio) withAudio.push(idx); });
       if (!withAudio.length) return;
@@ -4222,15 +4350,15 @@
       var chain = Promise.resolve(), done = 0;
       withAudio.forEach(function (idx) {
         chain = chain.then(function () {
-          return renderMix(idx).then(function (rendered) {
+          return renderMix(idx).then(function (res) {
             var t = state.project.tracks[idx];
-            downloadBlob(encodeWav(rendered), slugify(state.project.name) + "-" + slugify(t.name) + "-stem.wav");
+            downloadBlob(encodeWav(res.buffer), slugify(state.project.name) + "-" + slugify(t.name) + "-stem.wav");
             done++;
           });
         });
       });
       chain.then(function () {
-        showNotice("All stems saved to your Downloads folder — one WAV per track.");
+        showNotice(done + " stem(s) rendered — check your downloads (the browser may block multiple files; limiter not applied to stems).");
       }).catch(function () {
         showNotice("Stem export failed on this device.");
       }).then(function () {
@@ -4575,8 +4703,8 @@
         '<span class="fader-val led" data-val-for="vol-' + idx + '">' + Math.round(t.volume * 100) + '</span></div></div>';
       h += '<div class="strip-btns">';
       h += '<button type="button" class="lane-btn grow' + (state.fxTrack === idx || fxIsActive(t) ? " fx-on" : "") + '" data-act="fx" data-idx="' + idx + '" aria-label="Effects for ' + esc(t.name) + '" aria-pressed="' + (state.fxTrack === idx) + '">' + IC.sliders + ' FX</button>';
-      h += '<button type="button" class="lane-btn sq" data-act="import" data-idx="' + idx + '" aria-label="Import audio file into ' + esc(t.name) + '"' + (state.importing === idx ? " disabled" : "") + '>' + IC.upload + '</button>';
-      h += '<button type="button" class="lane-btn sq" data-act="stem" data-idx="' + idx + '" aria-label="Export ' + esc(t.name) + ' as a stem WAV"' + (!t.hasAudio || state.stemming === idx ? " disabled" : "") + '>' + IC.fileDown + '</button>';
+      h += '<button type="button" class="lane-btn sq" data-act="import" data-idx="' + idx + '" aria-label="Import audio file into ' + esc(t.name) + '"' + (state.importing === idx || state.recording ? " disabled" : "") + '>' + IC.upload + '</button>';
+      h += '<button type="button" class="lane-btn sq" data-act="stem" data-idx="' + idx + '" aria-label="Export ' + esc(t.name) + ' as a stem WAV"' + (!t.hasAudio || state.stemming === idx || state.recording ? " disabled" : "") + '>' + IC.fileDown + '</button>';
       h += '</div>';
       h += '</section>';
       return h;
@@ -4705,6 +4833,7 @@
       $("btn-play").setAttribute("aria-label", state.playing ? "Pause playback" : "Play mix");
       $("btn-play").disabled = !anyAudio() || state.recording;
       $("btn-stop").disabled = state.recording;
+      $("btn-rec").disabled = state.recPending;
       $("btn-rec").classList.toggle("recording", state.recording);
       $("btn-rec").setAttribute("aria-pressed", String(state.recording));
       $("btn-rec").setAttribute("aria-label", state.recording ? "Stop recording" : "Record");
@@ -4760,8 +4889,10 @@
       pb.setAttribute("aria-pressed", String(p.punchEnabled));
       $("loop-row").hidden = !p.loopEnabled;
       $("punch-row").hidden = !p.punchEnabled;
-      $("loop-range").textContent = fmtTime(p.loopStart) + " → " + fmtTime(p.loopEnd);
-      $("punch-range").textContent = fmtTime(p.punchIn) + " → " + fmtTime(p.punchOut);
+      $("loop-range").textContent = p.loopEnd > p.loopStart
+        ? fmtTime(p.loopStart) + " → " + fmtTime(p.loopEnd) : "not set";
+      $("punch-range").textContent = p.punchOut > p.punchIn
+        ? fmtTime(p.punchIn) + " → " + fmtTime(p.punchOut) : "not set";
       $("view-timeline").classList.toggle("active", state.view === "timeline");
       $("view-timeline").setAttribute("aria-pressed", String(state.view === "timeline"));
       $("view-mixer").classList.toggle("active", state.view === "mixer");
@@ -4811,6 +4942,12 @@
     /* ---------------- track actions ---------------- */
     function trackAction(act, idx) {
       var p = state.project, t = p.tracks[idx];
+      if ((state.recording || state.recPending) &&
+          (act === "arm" || act === "ask-clear" || act === "confirm-clear" ||
+           act === "import" || act === "stem")) {
+        showNotice("Stop recording first — that would disturb the take in progress.");
+        return;
+      }
       if (act === "arm") {
         dawPushUndo(t.armed ? "Disarm " + t.name : "Arm " + t.name);
         state.selectedTrack = idx;
@@ -4820,10 +4957,10 @@
         persist(); renderTracks();
       } else if (act === "mute") {
         dawPushUndo((t.muted ? "Unmute " : "Mute ") + t.name);
-        t.muted = !t.muted; persist(); renderTracks();
+        t.muted = !t.muted; persist(); applyLiveMixState(); renderTracks();
       } else if (act === "solo") {
         dawPushUndo((t.solo ? "Unsolo " : "Solo ") + t.name);
-        t.solo = !t.solo; persist(); renderTracks();
+        t.solo = !t.solo; persist(); applyLiveMixState(); renderTracks();
       } else if (act === "edit-name") {
         state.editingTrack = idx; renderTracks();
       } else if (act === "cancel-name") {
@@ -4995,6 +5132,7 @@
         if (state.selectedTrack >= state.project.tracks.length) state.selectedTrack = 0;
         if (state.routingTrack >= state.project.tracks.length) state.routingTrack = state.selectedTrack;
         state.confirmingClear = -1;
+        applyLiveMixState();
         syncAll();
         renderTracks();
         drawAllWaveforms();
@@ -5067,7 +5205,7 @@
       h += '<div style="display:flex;gap:4px;align-items:center">';
       h += '<button type="button" class="daw-head-in" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + ': ' + esc(trackInputLabel(t)) + '. Click to change.">IN&nbsp; ' + esc(trackInputLabel(t, true)) + '</button>';
       h += '<span class="daw-label" style="white-space:nowrap">OUT <b style="color:var(--d-dim)">MAIN</b></span>';
-      h += '<button type="button" class="daw-mini" data-daw-act="fx" data-idx="' + idx + '" aria-label="Inserts for ' + esc(t.name) + '">FX</button>';
+      h += '<button type="button" class="daw-mini" data-daw-act="fx" data-idx="' + idx + '" aria-label="Select track ' + esc(t.name) + '">TRACK</button>';
       h += '</div></div></div></div>';
       return h;
     }
@@ -5132,7 +5270,7 @@
           mh += '<button type="button" class="ls-slot' + lOn(t.compEnabled) + '" data-daw-act="fx-comp-toggle" data-idx="' + idx + '" aria-pressed="' + t.compEnabled + '" aria-label="Compressor on ' + esc(t.name) + '">COMP ' + (t.compEnabled ? "ON" : "OFF") + '</button>';
           mh += '<div class="ls-sec">SENDS</div>';
           mh += '<div class="ls-sends">' + lunaKnob("reverbMix", idx, 0, 1, 0.01, t.reverbMix, 0, "VERB") +
-            '<button type="button" class="ls-slot" data-daw-act="fx" data-idx="' + idx + '" aria-label="All inserts for ' + esc(t.name) + '">FX</button></div>';
+            '<button type="button" class="ls-slot" data-daw-act="fx" data-idx="' + idx + '" aria-label="Select track ' + esc(t.name) + '">TRACK</button></div>';
           mh += '<div class="ls-fader">';
           mh += '<button type="button" class="ls-read" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + '">IN · ' + esc(trackInputLabel(t, true)) + '</button>';
           mh += '<div class="ls-pan"><div class="luna-knob pan" style="--rot:' + Math.round(t.pan * 135) + 'deg"><input type="range" data-daw-pan="' + idx + '" data-def="0" min="-1" max="1" step="0.01" value="' + t.pan + '" aria-label="Pan for ' + esc(t.name) + '" /></div>' +
@@ -5258,7 +5396,7 @@
       h += '<button type="button" class="daw-input-btn" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + '">' + esc(trackInputLabel(t)) + '</button>';
       h += '<div class="daw-gr" style="margin-top:6px" role="meter" aria-label="Input level for ' + esc(t.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="daw-strip-in"><div class="daw-gr-fill" id="daw-strip-in-fill" style="background:linear-gradient(90deg,#2ea86a,#3ddc84,#ffb020,#e5322d)"></div></div>';
       h += '</div>';
-      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Unison</span></div>';
+      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Input Monitor</span></div>';
       h += '<button type="button" class="daw-slot' + (t.monitor ? " on" : "") + '" data-daw-act="monitor" data-idx="' + idx + '" aria-pressed="' + t.monitor + '" aria-label="Input monitor for ' + esc(t.name) + '">I MONITOR ' + (t.monitor ? "ON" : "OFF") + '</button></div>';
       h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Record FX</span></div>';
       h += '<button type="button" class="daw-slot' + (t.compEnabled ? " on" : "") + '" data-daw-act="fx-comp-toggle" data-idx="' + idx + '" aria-pressed="' + t.compEnabled + '" aria-label="Compressor insert on ' + esc(t.name) + '">COMPRESSOR ' + (t.compEnabled ? "ON" : "OFF") + '</button>';
@@ -5623,6 +5761,7 @@
       dawState.monitorLevel = 0;
     }
     function toggleMonitor(idx) {
+      if (state.monitorPending) return;
       var t = state.project.tracks[idx];
       if (t.monitor && engine.monitor && engine.monitor.trackId === idx) {
         t.monitor = false;
@@ -5634,9 +5773,15 @@
         showNotice("Input monitor is off while recording — the armed track's level shows in the strip.");
         return;
       }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showMicError("Microphone access isn't available in this browser, so input monitor can't start.");
+        return;
+      }
       state.project.tracks.forEach(function (x) { x.monitor = false; });
       stopMonitor();
+      state.monitorPending = true;
       getMicStream(idx).then(function (stream) {
+        state.monitorPending = false;
         clearMicError();
         refreshDevices();
         var ctx = ensureCtx();
@@ -5656,6 +5801,7 @@
           showNotice("Input monitor on for " + t.name + " (" + trackInputLabel(t) + ") — use headphones to avoid feedback.");
         });
       }).catch(function () {
+        state.monitorPending = false;
         showMicError("Microphone access was blocked. Allow microphone permission for this page in your browser settings, then try input monitor again.");
         renderTracks();
       });
@@ -5728,7 +5874,7 @@
       if (act === "cue") {
         var outSel = $("daw-device-output");
         if (outSel) outSel.focus();
-        showNotice("Cue / monitor output — pick the OUT device in the bottom bar.");
+        showNotice("Monitor output — pick the OUT device in the bottom bar.");
         return;
       }
       if (act === "mono") {
@@ -5998,8 +6144,7 @@
           document.querySelectorAll('[data-daw-vol="' + idx + '"]').forEach(function (n) {
             if (n !== el) { n.value = t.volume; paintDawRange(n); }
           });
-          var chain = engine.sources[idx];
-          if (chain && engine.ctx) chain.gain.gain.setTargetAtTime(t.volume, engine.ctx.currentTime, 0.02);
+          applyLiveMixState();
           if (engine.monitor && engine.monitor.trackId === idx && engine.ctx) {
             engine.monitor.gain.gain.setTargetAtTime(t.volume, engine.ctx.currentTime, 0.02);
           }
@@ -6180,10 +6325,26 @@
         return !!(t && t.closest && t.closest('input, select, textarea, [contenteditable="true"]'));
       }
       document.addEventListener("keydown", function (e) {
-        if (window.innerWidth < 1024 || !state.project) return;
+        if (!state.project) return;
+        /* Esc closes the top dialog at any width. */
+        if (e.key === "Escape") {
+          if (!$("install-dialog").hidden) { e.preventDefault(); $("install-dialog").hidden = true; return; }
+          if (!$("projects-dialog").hidden) { e.preventDefault(); closeProjectsDialog(); return; }
+          if (dawState.helpOpen) { e.preventDefault(); dawState.helpOpen = false; renderDaw(); return; }
+        }
+        if (window.innerWidth < 1024) return;
         if (dawTypingTarget(e)) return;
         var dialogOpen = !$("projects-dialog").hidden || !$("install-dialog").hidden;
         if (dialogOpen) return;
+        /* Don't hijack a focused button/slider/knob: Space/Enter/arrows
+           belong to that control. */
+        var ft = e.target;
+        if (ft && ft.closest) {
+          if (ft.closest("button") && (e.key === " " || e.code === "Space" || e.key === "Enter")) return;
+          if (ft.closest('input[type="range"], [role="slider"], .knob-ctl') &&
+              (e.key === " " || e.code === "Space" || e.key === "Enter" ||
+               e.key.indexOf("Arrow") === 0 || e.key === "Home" || e.key === "End")) return;
+        }
         if (dawState.helpOpen) {
           if (e.key === "Escape" || e.key === "?") { e.preventDefault(); dawState.helpOpen = false; renderDaw(); }
           return;
@@ -6260,7 +6421,7 @@
         } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
           e.preventDefault();
           dawSelectTrack(sel + (e.key === "ArrowDown" ? 1 : -1));
-        } else if (e.key === "Delete" || e.key === "Backspace") {
+        } else if (e.key === "Delete") {
           e.preventDefault();
           if (state.recording) return;
           if (state.project.tracks[sel].hasAudio) clearTrack(sel);
@@ -6277,7 +6438,8 @@
         }
       });
       document.addEventListener("keyup", function (e) {
-        if (window.innerWidth >= 1024 && (e.key === " " || e.code === "Space") && !dawTypingTarget(e)) {
+        if (window.innerWidth >= 1024 && (e.key === " " || e.code === "Space") && !dawTypingTarget(e) &&
+            !(e.target && e.target.closest && e.target.closest("button"))) {
           e.preventDefault();
         }
       });
@@ -6286,6 +6448,10 @@
 
     /* ---------------- projects ---------------- */
     function switchProject(project) {
+      if (state.recording || state.recPending) {
+        showNotice("Stop recording before switching projects — the take in progress would be lost.");
+        return;
+      }
       stopPlayback();
       stopMonitor();
       normalizeTracks(project);
@@ -6300,8 +6466,7 @@
       state.confirmingClear = -1;
       state.fxTrack = -1;
       state.levels = {};
-      if (engine.master) engine.master.gain.value = project.masterVolume;
-      applyLimiter();
+      applyLiveMixState();
       try { localStorage.setItem("setubro-last-project", project.id); } catch (e) { /* private mode */ }
       laneAnim = true;
       syncAll();
@@ -6311,6 +6476,7 @@
       var rec = engine.rec;
       if (!rec) { state.recording = false; state.recPunch = false; return; }
       engine.rec = null;
+      if (rec.punchTimer) { clearTimeout(rec.punchTimer); rec.punchTimer = null; }
       cancelAnimationFrame(rec.raf);
       rec.recorder.onstop = null;
       try { rec.recorder.stop(); } catch (e) { /* noop */ }
@@ -6393,8 +6559,12 @@
         else startRecording();
       });
       $("btn-loop").addEventListener("click", function () {
-        dawPushUndo(state.project.loopEnabled ? "Loop off" : "Loop on");
-        state.project.loopEnabled = !state.project.loopEnabled;
+        var p = state.project;
+        if (!p.loopEnabled && !(p.loopEnd > p.loopStart)) {
+          showNotice("Loop on, but the region isn't set yet — move the playhead and tap Set start, then Set end.");
+        }
+        dawPushUndo(p.loopEnabled ? "Loop off" : "Loop on");
+        p.loopEnabled = !p.loopEnabled;
         persist(); syncSessionUI(); drawAllWaveforms();
       });
       $("btn-click").addEventListener("click", function () {
@@ -6403,8 +6573,12 @@
         persist(); syncSessionUI(); syncMetronome();
       });
       $("btn-punch").addEventListener("click", function () {
-        dawPushUndo(state.project.punchEnabled ? "Punch off" : "Punch on");
-        state.project.punchEnabled = !state.project.punchEnabled;
+        var p = state.project;
+        if (!p.punchEnabled && !(p.punchOut > p.punchIn)) {
+          showNotice("Punch on, but the region isn't set yet — move the playhead and tap Set in, then Set out. Recording is blocked until then.");
+        }
+        dawPushUndo(p.punchEnabled ? "Punch off" : "Punch on");
+        p.punchEnabled = !p.punchEnabled;
         persist(); syncSessionUI(); drawAllWaveforms();
       });
       $("btn-tap").addEventListener("click", handleTapTempo);
@@ -6450,9 +6624,7 @@
         state.project.masterVolume = v;
         $("master-val").textContent = Math.round(v * 100);
         paintFader(mf);
-        if (engine.master && engine.ctx) {
-          engine.master.gain.setTargetAtTime(v, engine.ctx.currentTime, 0.02);
-        }
+        applyLiveMixState();
       });
       mf.addEventListener("change", persist);
 
@@ -6618,8 +6790,7 @@
           if (el.classList.contains("track-vol")) {
             t.volume = v;
             document.querySelectorAll('[data-val-for="vol-' + idx + '"]').forEach(function (n) { n.textContent = Math.round(v * 100); });
-            var chain = engine.sources[idx];
-            if (chain && engine.ctx) chain.gain.gain.setTargetAtTime(v, engine.ctx.currentTime, 0.02);
+            applyLiveMixState();
           } else {
             t.pan = v;
             document.querySelectorAll('[data-val-for="pan-' + idx + '"]').forEach(function (n) { n.textContent = fmtPan(v); });
@@ -6831,12 +7002,9 @@
     }
     </script>
     <script>
-      /* Offline support: register the app-shell service worker. */
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker.register("data:application/javascript;base64,LyogU2V0dUJybyDigJQgTXVsdGktVHJhY2sgc2VydmljZSB3b3JrZXIuCiAgIENhY2hlcyB0aGUgYXBwIHNoZWxsIHNvIHRoZSBpbnN0YWxsZWQgYXBwIG9wZW5zIGFuZCBydW5zIG9mZmxpbmUuCiAgIFByb2plY3RzIGFuZCByZWNvcmRpbmdzIGxpdmUgaW4gSW5kZXhlZERCIGFuZCBhcmUgbmV2ZXIgdG91Y2hlZCBoZXJlLiAqLwp2YXIgQ0FDSEUgPSAic2V0dWJyby1zaGVsbC12NSI7CgovKiBSZXNvbHZlZCBhZ2FpbnN0IHRoaXMgc2NyaXB0J3MgVVJMIChhc3NldHMvKSwgc28gIi4uLyIgaXMgdGhlIGFwcCByb290LiAqLwp2YXIgU0hFTEwgPSBbCiAgIi4uLyIsCiAgIi4uL2luZGV4Lmh0bWwiLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9pY29uLTE5Mi5wbmciLAogICIuL2ljb24tNTEyLnBuZyIsCiAgIi4vaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hcHBsZS10b3VjaC1pY29uLnBuZyIKXTsKCi8qIENyb3NzLW9yaWdpbiBhcHAgZGVwZW5kZW5jaWVzLCBjYWNoZWQgYmVzdC1lZmZvcnQgYXQgaW5zdGFsbCB0aW1lIGFuZAogICByZWZyZXNoZWQgYXQgcnVudGltZTogdGhlIE1QMyBlbmNvZGVyIGFuZCB0aGUgTEVEIHR5cGVmYWNlLiAqLwp2YXIgUlVOVElNRSA9IFsKICAiaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9sYW1lanNAMS4yLjEvbGFtZS5taW4uanMiLAogICJodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tL2NzczI/ZmFtaWx5PUpldEJyYWlucytNb25vOndnaHRANTAwOzcwMCZkaXNwbGF5PXN3YXAiCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgcmV0dXJuIGNhY2hlLmFkZEFsbChTSEVMTCkudGhlbihmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIFByb21pc2UuYWxsKFJVTlRJTUUubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICAgIHJldHVybiBmZXRjaCh1cmwsIHsgbW9kZTogIm5vLWNvcnMiIH0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgICAgICByZXR1cm4gY2FjaGUucHV0KHVybCwgcmVzKTsKICAgICAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgLyogb2ZmbGluZSBhdCBpbnN0YWxsOiBydW50aW1lIGZldGNoIHdpbGwgcmV0cnkgKi8gfSk7CiAgICAgICAgfSkpOwogICAgICB9KTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIGlmIChrZXkgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwoKICAvKiBOYXZpZ2F0aW9uczogbmV0d29yayBmaXJzdCBzbyBhIGZyZXNoIGJ1aWxkIHdpbnMsIGNhY2hlIGFzIG9mZmxpbmUgZmFsbGJhY2suICovCiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoIi4uL2luZGV4Lmh0bWwiLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBFdmVyeXRoaW5nIGVsc2U6IGNhY2hlIGZpcnN0LCB0aGVuIG5ldHdvcmsgKGFuZCBrZWVwIGEgY29weSkuICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgaWYgKGhpdCkgcmV0dXJuIGhpdDsKICAgICAgcmV0dXJuIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiAocmVzLnN0YXR1cyA9PT0gMjAwIHx8IHJlcy50eXBlID09PSAib3BhcXVlIikpIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==").catch(function () { /* offline support unavailable; app still runs online */ });
-        });
-      }
+      /* No service worker in this single-file build: a data-URL worker
+         always rejects. Offline install needs a real same-origin sw.js
+         shipped beside this file. */
     </script>
     <script>
       /* Phone track banks: four tracks on screen at a time (© Setu) */
