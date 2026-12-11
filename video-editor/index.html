@@ -854,7 +854,7 @@
   .clip-label b{ font-family:"Barlow Condensed",sans-serif; letter-spacing:.12em; font-size:12.5px; }
   .clip-dur{ position:absolute; right:26px; bottom:3px; pointer-events:none; font-family:"IBM Plex Mono",monospace;
     font-size:9.5px; color:rgba(255,255,255,.65); text-shadow:0 1px 2px #000; }
-  .trans-badge{ position:absolute; left:0; top:0; bottom:0; width:17px; z-index:3; cursor:pointer;
+  .trans-badge{ position:absolute; left:0; top:0; bottom:0; width:17px; z-index:3; pointer-events:none;
     display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl;
     background:linear-gradient(180deg,rgba(240,212,122,.95),rgba(195,154,38,.95)); color:#241a02;
     font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:9px; letter-spacing:.14em; }
@@ -1634,6 +1634,52 @@
     .panel-toggles #gradeToggle{ flex:1.5; }
     .panel-toggles .zoom-btn{ flex:.5; font-size:17px; }
   }
+
+  /* export bar: always visible while exporting/encoding */
+  .export-bar{ display:none; align-items:center; gap:10px; margin-top:6px;
+    padding:7px 10px; border-radius:10px; border:1px solid #8a6d18;
+    background:linear-gradient(180deg,#2a2410,#1c180a); }
+  .export-bar.on{ display:flex; }
+  .export-bar .eb-label{ font-size:11px; font-weight:700; letter-spacing:.08em;
+    color:#f0d47a; white-space:nowrap; }
+  .export-bar .eb-track{ flex:1 1 auto; height:8px; border-radius:99px;
+    background:rgba(255,255,255,.14); overflow:hidden; }
+  .export-bar .eb-track i{ display:block; height:100%; width:0%;
+    background:linear-gradient(90deg,#c39a26,#f0d47a); transition:width .2s; }
+  .export-bar .eb-cancel{ min-height:38px; padding:0 14px; }
+  /* tap targets: smallest controls raised where space allows */
+  .panel-toggles .zoom-btn{ min-width:38px; }
+  .arcbtn{ min-height:30px; }
+  @media (max-width:900px){
+    .tbtn{ width:36px; height:40px; }
+    .tbtn.play{ width:48px; }
+    .th-btn{ width:32px; height:28px; }
+    body.deck-open .pbtn{ min-height:38px; }
+    body.deck-open .arcbtn{ min-height:30px; }
+    .transport .tbtn.mute-btn{ width:40px; font-size:10px; font-weight:700; letter-spacing:.04em; }
+  }
+  .tbtn.mute-btn{ width:auto; padding:0 10px; font-size:11px; font-weight:700; letter-spacing:.05em; }
+  .tbtn.mute-btn.on{ color:#ffb3b5; border-color:#5a2b2e; }
+  /* short screens: shrink monitor floor + lanes, deck scrolls last */
+  @media (max-height:560px) and (orientation:portrait){
+    .monitor{ min-height:96px; }
+    .h-T1{ height:30px; } .h-V2{ height:34px; } .h-V1{ height:38px; }
+    .h-A1,.h-A2{ height:32px; }
+    .track-head{ grid-template-rows:19px 8px; }
+    .th-btn{ height:19px; }
+    body.deck-open .deck{ max-height:44dvh; overflow-y:auto; }
+    body.sheet-open .side{ max-height:36dvh; }
+    .tl-corner,.ruler{ height:12px; }
+    .transport{ padding-top:3px; }
+    .tbtn{ height:34px; }
+  }
+  @media (max-height:480px) and (orientation:portrait){
+    .monitor{ min-height:72px; }
+    .h-T1{ height:24px; } .h-V2{ height:27px; } .h-V1{ height:30px; }
+    .h-A1,.h-A2{ height:25px; }
+    body.deck-compact .deck{ padding:4px 8px 8px; }
+    .console{ overflow-y:auto; }
+  }
 </style>
 </head>
 <body class="deck-compact">
@@ -1693,7 +1739,8 @@
         <button class="tbtn play" id="playBtn" type="button" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4.5v15l13-7.5z"/></svg></button>
         <button class="tbtn" id="fwdBtn" type="button" aria-label="Forward one second"><svg viewBox="0 0 24 24"><path d="M13 5v14l8.5-7zM3 5v14l8.5-7z"/></svg></button>
         <button class="tbtn" id="toEndBtn" type="button" aria-label="Go to end"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5v14l10.5-7z"/></svg></button>
-        <button class="tbtn" id="loopBtn" type="button" aria-label="Loop playback"><svg viewBox="0 0 24 24"><path d="M17 2.5 21 6.5l-4 4V7.8H8a3.2 3.2 0 0 0-3.2 3.2v2H2.6V11A5.4 5.4 0 0 1 8 5.6h9zM7 21.5 3 17.5l4-4v2.7h9a3.2 3.2 0 0 0 3.2-3.2v-2h2.2v2A5.4 5.4 0 0 1 16 18.4H7z"/></svg></button>
+        <button class="tbtn" id="loopBtn" type="button" aria-pressed="false" aria-label="Loop playback"><svg viewBox="0 0 24 24"><path d="M17 2.5 21 6.5l-4 4V7.8H8a3.2 3.2 0 0 0-3.2 3.2v2H2.6V11A5.4 5.4 0 0 1 8 5.6h9zM7 21.5 3 17.5l4-4v2.7h9a3.2 3.2 0 0 0 3.2-3.2v-2h2.2v2A5.4 5.4 0 0 1 16 18.4H7z"/></svg></button>
+        <button class="tbtn mute-btn" id="transportMuteBtn" type="button" aria-pressed="false" aria-label="Mute preview">MUTE</button>
         <div class="tc-read"><span id="tcNow">00:00:00:00</span> <small>/ <span id="tcTotal">00:00:12:00</span></small></div>
         <label class="vol">VOL <input type="range" id="volSlider" min="0" max="100" value="90" aria-label="Preview volume"></label>
       </div>
@@ -1809,6 +1856,12 @@
     </div>
   </section>
 
+  <div class="export-bar" id="exportBar" role="status" aria-live="polite">
+    <span class="eb-label" id="exportBarLabel">EXPORTING</span>
+    <span class="eb-track"><i id="exportBarFill"></i></span>
+    <button class="smallbtn danger eb-cancel" id="exportBarCancel" type="button">CANCEL</button>
+  </div>
+
   <!-- PANEL DECK -->
   <section class="deck" aria-label="Color grading panel">
     <button class="smallbtn grade-close" id="gradeClose" type="button">DONE — BACK TO TIMELINE</button>
@@ -1816,9 +1869,9 @@
       <div class="btn-grid left">
         <button class="pbtn" id="pImport" type="button">IMPORT</button>
         <button class="pbtn" id="pPlay" type="button">PLAY</button>
-        <button class="pbtn" id="pLoop" type="button">LOOP</button>
-        <button class="pbtn" id="pIn" type="button">IN</button>
-        <button class="pbtn" id="pOut" type="button">OUT</button>
+        <button class="pbtn" id="pLoop" type="button" aria-pressed="false">LOOP</button>
+        <button class="pbtn" id="pIn" type="button">TRIM IN</button>
+        <button class="pbtn" id="pOut" type="button">TRIM OUT</button>
         <button class="pbtn" id="pSplit" type="button">SPLIT</button>
         <button class="pbtn" id="pUndo" type="button">UNDO</button>
         <button class="pbtn" id="pTitle" type="button">TEXT</button>
@@ -1853,11 +1906,11 @@
         <button class="pbtn warn" id="pDelete" type="button">DELETE</button>
         <button class="pbtn" id="pReset" type="button">RESET GRADE</button>
         <button class="pbtn" id="pExport" type="button">EXPORT</button>
-        <button class="pbtn" id="pMute" type="button">MUTE</button>
+        <button class="pbtn" id="pMute" type="button" aria-pressed="false">MUTE</button>
         <button class="pbtn" id="pFull" type="button">FULL SCR</button>
         <button class="pbtn" id="pDemo" type="button">DEMO</button>
-        <button class="pbtn" id="pSafe" type="button">SAFE</button>
-        <button class="pbtn" id="pGrid" type="button">GRID</button>
+        <button class="pbtn" id="pSafe" type="button" aria-pressed="false">SAFE</button>
+        <button class="pbtn" id="pGrid" type="button" aria-pressed="false">GRID</button>
         <button class="pbtn" id="pEnd" type="button">TO END</button>
       </div>
     </div>
@@ -2066,6 +2119,16 @@ var tool = "selection";   // "selection" (V) | "razor" (C)
 var shuttleRate = 0;      // J/K/L shuttle: 0 stopped, ±1, ±2, ±4, ±8
 var lastReverseSeek = 0;
 var pendingTargetTrack = null;
+var exportEncoding = false;   // MP3/WAV encode in flight (B3 lock)
+function exportLocked(){
+  if (state.exporting || exportEncoding){
+    toast(exportEncoding && !state.exporting
+      ? "Encoding the export — wait for it to finish"
+      : "Export is running — editing is locked, CANCEL to stop");
+    return true;
+  }
+  return false;
+}
 
 /* ================= HELPERS ================= */
 function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
@@ -2222,7 +2285,10 @@ function snapshot(){
   return JSON.stringify({
     clips: clips.map(stripClip),
     tracks: tracks.map(function(t){ return { id: t.id, muted: t.muted, vol: t.vol }; }),
-    selectedId: state.selectedId, targetTrackId: state.targetTrackId, t: state.t
+    selectedId: state.selectedId, targetTrackId: state.targetTrackId, t: state.t,
+    grade: JSON.parse(JSON.stringify(grade)),
+    clipName: state.clipName, vidW: state.vidW, vidH: state.vidH,
+    loop: state.loop, muted: state.muted
   });
 }
 function restoreSnapshot(json){
@@ -2236,6 +2302,20 @@ function restoreSnapshot(json){
   state.selectedId = s.selectedId;
   state.targetTrackId = s.targetTrackId || "V1";
   state.t = clamp(s.t, 0, scaleDur());
+  if (s.grade){
+    grade = s.grade;
+    if (typeof KNOBS !== "undefined") KNOBS.forEach(function(cfg){
+      if (knobEls[cfg.key]) knobEls[cfg.key].show();
+    });
+    if (typeof refreshWheels === "function") refreshWheels();
+    if (typeof refreshLCDValues === "function") refreshLCDValues();
+  }
+  if (s.clipName) state.clipName = s.clipName;
+  if (s.vidW && s.vidH && (s.vidW !== state.vidW || s.vidH !== state.vidH)){
+    state.vidW = s.vidW; state.vidH = s.vidH; setCanvasSize(s.vidW, s.vidH);
+  }
+  if (typeof s.loop === "boolean" && s.loop !== state.loop) setLoop(s.loop);
+  if (typeof s.muted === "boolean" && s.muted !== state.muted) setPreviewMute(s.muted);
   refreshTimeline(); syncMedia(true); syncPanels();
 }
 function pushUndo(){
@@ -2244,6 +2324,7 @@ function pushUndo(){
   redoStack = [];
 }
 function undo(){
+  if (exportLocked()) return;
   if (!undoStack.length){ toast("Nothing to undo"); return; }
   redoStack.push(snapshot());
   if (redoStack.length > 60) redoStack.shift();
@@ -2251,6 +2332,7 @@ function undo(){
   toast("Undone");
 }
 function redo(){
+  if (exportLocked()) return;
   if (!redoStack.length){ toast("Nothing to redo"); return; }
   undoStack.push(snapshot());
   if (undoStack.length > 60) undoStack.shift();
@@ -2648,6 +2730,13 @@ function buildTrackHeaders(){
       toast(tr.id + (tr.muted ? (tr.type === "audio" ? " muted" : " hidden / muted") : " on"));
     });
     var vol = head.querySelector(".th-vol");
+    vol.addEventListener("pointerdown", function(){ pushUndo(); });
+    vol.addEventListener("keydown", function(e){
+      if (e.key.indexOf("Arrow") === 0 && !vol.dataset.undoPushed){
+        vol.dataset.undoPushed = "1"; pushUndo();
+      }
+    });
+    vol.addEventListener("blur", function(){ delete vol.dataset.undoPushed; });
     vol.addEventListener("input", function(){
       tr.vol = vol.value / 100;
       lcdParam(tr.id + " VOLUME", vol.value + "%", tr.type === "text" ? "Text track opacity" : "Track volume");
@@ -2674,6 +2763,7 @@ function refreshHeaders(){
     head.classList.toggle("target", state.targetTrackId === tr.id);
     head.querySelector(".th-label").setAttribute("aria-pressed", state.targetTrackId === tr.id ? "true" : "false");
     head.querySelector(".th-mute").classList.toggle("mute-on", tr.muted);
+    head.querySelector(".th-mute").setAttribute("aria-pressed", tr.muted ? "true" : "false");
     var vol = head.querySelector(".th-vol");
     if (document.activeElement !== vol) vol.value = Math.round(tr.vol * 100);
   });
@@ -2764,7 +2854,8 @@ function positionPlayhead(){
       tlScroll.scrollLeft = Math.max(0, x - 60);
   }
 }
-function seekTimeline(t, force){
+function seekTimeline(t, force, internal){
+  if (!internal && exportLocked()) return;
   state.t = clamp(t, 0, scaleDur());
   positionPlayhead();
   syncMedia(force);
@@ -2847,8 +2938,18 @@ function cancelTlDragForPinch(){
   }
 }
 tlInner.addEventListener("pointerdown", function(e){
+  if (exportLocked()) return;
   try { tlInner.setPointerCapture(e.pointerId); } catch (err) {}
   tlPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (tlPointers.size > 2){
+    /* third finger: end the pinch cleanly; remaining fingers are
+       dead until all lift, so geometry never re-pairs on a stale
+       baseline and the zoom cannot jump */
+    tlPinch = null;
+    tlDrag = { kind: "dead" };
+    tlLastTap = null;
+    return;
+  }
   if (tlPointers.size === 2){
     cancelTlDragForPinch();
     tlLastTap = null;
@@ -3130,13 +3231,16 @@ function splitClipAt(c, t){
     trackId: c.trackId, kind: c.kind, name: c.name, mediaId: c.mediaId,
     start: t, "in": c["in"] + (t - c.start), out: c.out,
     opacity: c.opacity, scale: c.scale, vol: c.vol,
-    text: c.text, pos: c.pos, size: c.size, color: c.color
+    transType: "none", transDur: c.transDur,
+    text: c.text, pos: c.pos, size: c.size, color: c.color,
+    demoText: !!c.demoText
   });
   c.out = c["in"] + (t - c.start);
   state.selectedId = right.id;
   return true;
 }
 function splitAt(t){
+  if (exportLocked()) return;
   var crossing = clips.filter(function(c){ return t > c.start + 0.15 && t < clipEnd(c) - 0.15; });
   if (!crossing.length){ toast("No clip under the playhead to split"); return; }
   pushUndo();
@@ -3146,6 +3250,7 @@ function splitAt(t){
   lcdParam("SPLIT", fmtTC(t), crossing.length + " track(s) cut");
 }
 function splitAtPlayhead(){
+  if (exportLocked()) return;
   /* SPLIT cuts the selected clip at the playhead. If the playhead is
      not inside the selected clip, say exactly what to do instead of
      silently doing nothing (the old all-tracks behaviour is still
@@ -3169,6 +3274,7 @@ function splitAtPlayhead(){
   splitAt(t);
 }
 function deleteSelected(ripple){
+  if (exportLocked()) return;
   var c = selectedClip();
   if (!c){ toast("Select a clip first"); return; }
   pushUndo();
@@ -3190,6 +3296,7 @@ function clipForTrim(){
   return activeClip("V1", state.t) || activeClip("V2", state.t) || c;
 }
 function trimIn(ripple){
+  if (exportLocked()) return;
   var c = clipForTrim();
   if (!c || state.t <= c.start + 0.04){ toast("Put the playhead inside a clip to trim its start"); return; }
   if (clipEnd(c) - state.t < 0.2){ toast("Too close to clip end"); return; }
@@ -3210,6 +3317,7 @@ function trimIn(ripple){
   lcdParam(ripple ? "RIPPLE TRIM START [Q]" : "TRIM IN [I]", c.trackId + " · " + fmtMS(c.start), c.name);
 }
 function trimOut(ripple){
+  if (exportLocked()) return;
   var c = clipForTrim();
   if (!c || state.t >= clipEnd(c) - 0.04){ toast("Put the playhead inside a clip to trim its end"); return; }
   if (state.t - c.start < 0.2){ toast("Too close to clip start"); return; }
@@ -3245,6 +3353,7 @@ function goEditPoint(dir){
   refreshTimeline(); syncPanels();
 }
 function duplicateSelected(){
+  if (exportLocked()) return;
   var c = selectedClip();
   if (!c){ toast("Select a clip first"); return; }
   pushUndo();
@@ -3253,16 +3362,20 @@ function duplicateSelected(){
     trackId: c.trackId, kind: c.kind, name: c.name, mediaId: c.mediaId,
     start: start, "in": c["in"], out: c.out, opacity: c.opacity,
     scale: c.scale, vol: c.vol, transType: c.transType, transDur: c.transDur,
-    text: c.text, pos: c.pos, size: c.size, color: c.color
+    text: c.text, pos: c.pos, size: c.size, color: c.color,
+    demoText: !!c.demoText
   });
   state.selectedId = copy.id;
   refreshTimeline(); syncMedia(true); syncPanels();
   toast("Duplicated on " + c.trackId + " at " + fmtMS(start));
 }
 function addTextClip(at, focus){
+  if (exportLocked()) return;
   pushUndo();
   var dur = 4;
   var start = freeStart("T1", at, dur);
+  if (Math.abs(start - at) > 0.01)
+    toast("T1 busy there — text placed at " + fmtMS(start));
   var c = makeClip({
     trackId: "T1", kind: "text", name: "Text", start: start, "in": 0, out: dur,
     text: "YOUR TITLE", pos: "bottom", size: 6, color: "#ffffff"
@@ -3308,7 +3421,7 @@ function applyPlaying(on, rate){
   syncMedia(true);
 }
 function setPlaying(on){ applyPlaying(on, 1); }
-function togglePlay(){ setPlaying(!state.playing); }
+function togglePlay(){ if (exportLocked()) return; setPlaying(!state.playing); }
 function shuttle(dir){
   if (state.exporting){ toast("Export is running — shuttle is locked"); return; }
   if (dir === 0){
@@ -3326,7 +3439,9 @@ function shuttle(dir){
 function setLoop(on){
   state.loop = on;
   $("loopBtn").classList.toggle("toggled", on);
+  $("loopBtn").setAttribute("aria-pressed", on ? "true" : "false");
   $("pLoop").classList.toggle("on", on);
+  $("pLoop").setAttribute("aria-pressed", on ? "true" : "false");
   toast(on ? "Loop on" : "Loop off");
 }
 
@@ -3363,7 +3478,10 @@ function buildKnobs(){
       var frac = (v - cfg.min) / (cfg.max - cfg.min);
       knob.querySelector(".pointer").style.transform = "rotate(" + (-135 + frac * 270) + "deg)";
       valEl.textContent = cfg.fmt(v);
-      knob.setAttribute("aria-valuenow", Math.round(v));
+      knob.setAttribute("aria-valuemin", cfg.min);
+      knob.setAttribute("aria-valuemax", cfg.max);
+      knob.setAttribute("aria-valuenow", v.toFixed(2));
+      knob.setAttribute("aria-valuetext", cfg.fmt(v));
     }
     knobEls[cfg.key].show = show;
     function apply(v, announce){
@@ -3376,6 +3494,8 @@ function buildKnobs(){
     knobEls[cfg.key].apply = apply;
     var drag = null;
     knob.addEventListener("pointerdown", function(e){
+      if (exportLocked()) return;
+      pushUndo();
       knob.setPointerCapture(e.pointerId);
       drag = { y: e.clientY, x: e.clientX, v: grade[cfg.key] };
       apply(grade[cfg.key], true);
@@ -3392,11 +3512,14 @@ function buildKnobs(){
     knob.addEventListener("pointercancel", function(){ drag = null; });
     knob.addEventListener("wheel", function(e){
       e.preventDefault();
+      if (!knob.dataset.undoPushed){ knob.dataset.undoPushed = "1"; pushUndo();
+        setTimeout(function(){ delete knob.dataset.undoPushed; }, 800); }
       var step = (cfg.max - cfg.min) / 60 * (e.deltaY < 0 ? 1 : -1);
       apply(grade[cfg.key] + step, true);
     }, { passive: false });
-    knob.addEventListener("dblclick", function(){ apply(0, true); toast(cfg.label + " reset"); });
+    knob.addEventListener("dblclick", function(){ if (exportLocked()) return; pushUndo(); apply(0, true); toast(cfg.label + " reset"); });
     knob.addEventListener("keydown", function(e){
+      if (!knob.dataset.undoPushed){ knob.dataset.undoPushed = "1"; pushUndo(); }
       var step = (cfg.max - cfg.min) / 50;
       if (e.key === "ArrowUp" || e.key === "ArrowRight"){ apply(grade[cfg.key] + step, true); e.preventDefault(); e.stopPropagation(); }
       if (e.key === "ArrowDown" || e.key === "ArrowLeft"){ apply(grade[cfg.key] - step, true); e.preventDefault(); e.stopPropagation(); }
@@ -3471,6 +3594,8 @@ function buildWheels(){
     }
     var dragging = false;
     wheel.addEventListener("pointerdown", function(e){
+      if (exportLocked()) return;
+      pushUndo();
       dragging = true;
       wheel.setPointerCapture(e.pointerId);
       setFromEvent(e);
@@ -3480,6 +3605,7 @@ function buildWheels(){
     wheel.addEventListener("pointerup", function(){ dragging = false; });
     wheel.addEventListener("pointercancel", function(){ dragging = false; });
     wheel.addEventListener("dblclick", function(){
+      pushUndo();
       grade[def.key].x = 0; grade[def.key].y = 0;
       show(); announce(); toast(def.name + " colour reset");
     });
@@ -3488,12 +3614,14 @@ function buildWheels(){
       grade[def.key].level = clamp(grade[def.key].level + (e.deltaY < 0 ? 2 : -2), -50, 50);
       show(); announce(); refreshLCDValues();
     }, { passive: false });
+    slider.addEventListener("pointerdown", function(){ if (!exportLocked()) pushUndo(); });
     slider.addEventListener("input", function(){
       grade[def.key].level = +slider.value;
       show(); announce(); refreshLCDValues();
     });
     unit.querySelectorAll(".arcbtn").forEach(function(btn){
       btn.addEventListener("click", function(){
+        pushUndo();
         var act = btn.dataset.act;
         if (act === "reset"){
           grade[def.key] = { x: 0, y: 0, level: 0 };
@@ -3516,6 +3644,8 @@ function refreshKnobLabels(){
   });
 }
 function resetGrade(){
+  if (exportLocked()) return;
+  pushUndo();
   grade.lift = { x: 0, y: 0, level: 0 };
   grade.gamma = { x: 0, y: 0, level: 0 };
   grade.gain = { x: 0, y: 0, level: 0 };
@@ -3537,6 +3667,7 @@ function syncPanels(){
   if (document.activeElement !== input) input.value = tc ? tc.text : "";
   document.querySelectorAll("[data-pos]").forEach(function(btn){
     btn.classList.toggle("on", !!tc && btn.dataset.pos === tc.pos);
+    btn.setAttribute("aria-pressed", (!!tc && btn.dataset.pos === tc.pos) ? "true" : "false");
   });
   if (tc){
     $("titleSize").value = tc.size;
@@ -3544,10 +3675,12 @@ function syncPanels(){
   }
   document.querySelectorAll("[data-col]").forEach(function(btn){
     btn.classList.toggle("on", !!tc && SWATCH_HEX[btn.dataset.col] === tc.color.toLowerCase());
+    btn.setAttribute("aria-pressed", (!!tc && SWATCH_HEX[btn.dataset.col] === tc.color.toLowerCase()) ? "true" : "false");
   });
   var c = selectedClip();
   document.querySelectorAll("[data-trans]").forEach(function(btn){
     btn.classList.toggle("on", !!c && btn.dataset.trans === c.transType);
+    btn.setAttribute("aria-pressed", (!!c && btn.dataset.trans === c.transType) ? "true" : "false");
   });
   if (c){
     $("transDur").value = c.transDur;
@@ -3565,7 +3698,9 @@ function ensureTextClip(){
   if (tc) return tc;
   return addTextClip(state.t, false);
 }
+$("titleInput").addEventListener("focus", function(){ if (selectedTextClip()) pushUndo(); });
 $("titleInput").addEventListener("input", function(e){
+  if (exportLocked()){ syncPanels(); return; }
   var tc = selectedTextClip();
   if (!tc){
     if (!e.target.value.trim()) return;
@@ -3577,6 +3712,8 @@ $("titleInput").addEventListener("input", function(e){
 });
 document.querySelectorAll("[data-pos]").forEach(function(btn){
   btn.addEventListener("click", function(){
+    if (exportLocked()) return;
+    if (selectedTextClip()) pushUndo();
     var tc = ensureTextClip();
     tc.pos = btn.dataset.pos;
     syncPanels();
@@ -3584,31 +3721,37 @@ document.querySelectorAll("[data-pos]").forEach(function(btn){
 });
 $("titleSize").addEventListener("pointerdown", function(){ if (selectedTextClip()) pushUndo(); });
 $("titleSize").addEventListener("input", function(e){
+  if (exportLocked()){ syncPanels(); return; }
   var tc = ensureTextClip();
   tc.size = +e.target.value;
 });
 document.querySelectorAll("[data-col]").forEach(function(btn){
   btn.addEventListener("click", function(){
+    if (exportLocked()) return;
+    if (selectedTextClip()) pushUndo();
     var tc = ensureTextClip();
     tc.color = SWATCH_HEX[btn.dataset.col];
     syncPanels();
   });
 });
 $("titleColor").addEventListener("input", function(e){
+  if (exportLocked()){ syncPanels(); return; }
   var tc = ensureTextClip();
   tc.color = e.target.value;
   syncPanels();
 });
 $("titleClear").addEventListener("click", function(){
+  if (exportLocked()) return;
   var tc = selectedTextClip();
-  if (tc){ pushUndo(); tc.text = ""; }
+  if (tc){ pushUndo(); removeClip(tc); toast("Text clip deleted"); }
   $("titleInput").value = "";
-  refreshTimeline(); syncPanels();
+  refreshTimeline(); syncPanels(); syncMedia(true);
 });
 $("addTextBtn2").addEventListener("click", function(){ addTextClip(state.t, true); });
 
 document.querySelectorAll("[data-trans]").forEach(function(btn){
   btn.addEventListener("click", function(){
+    if (exportLocked()) return;
     var c = selectedClip();
     if (!c){ toast("Select a clip first, then set its transition"); return; }
     pushUndo();
@@ -3623,6 +3766,7 @@ function bindClipSlider(id, valId, apply, fmt){
   var el = $(id);
   el.addEventListener("pointerdown", function(){ if (selectedClip()) pushUndo(); });
   el.addEventListener("input", function(){
+    if (exportLocked()){ syncPanels(); return; }
     var c = selectedClip();
     if (!c){ toast("Select a clip first"); syncPanels(); return; }
     apply(c, +el.value);
@@ -3641,7 +3785,13 @@ bindClipSlider("clipVol", "clipVolVal", function(c, v){ c.vol = v / 100; },
 $("dupClipBtn").addEventListener("click", duplicateSelected);
 
 /* ================= DEMO / IMPORT ================= */
-function loadDemo(announce){
+function loadDemo(announce, force){
+  if (exportLocked()) return;
+  var hasWork = clips.some(function(c){ return c.kind !== "demo" && !c.demoText; });
+  if (announce && hasWork && !force){
+    if (!window.confirm("Load the demo? Your current edit will be replaced. (Undo can bring it back.)")) return;
+  }
+  if (announce) pushUndo();
   clips.forEach(disposeClipEl);
   clips = [];
   tracks.forEach(function(tr){ tr.muted = false; tr.vol = 1; });
@@ -3649,7 +3799,7 @@ function loadDemo(announce){
   state.clipName = "Demo project";
   state.vidW = 1280; state.vidH = 720;
   state.t = 0; state.zoom = 1;
-  undoStack = []; redoStack = [];
+  if (!announce){ undoStack = []; redoStack = []; }
   var main = makeClip({ trackId: "V1", kind: "demo", name: "Demo clip", mediaId: "demo",
                         start: 0, "in": 0, out: DEMO_DUR });
   makeClip({ trackId: "T1", kind: "text", name: "Text", start: 0.5, "in": 0, out: 4.5,
@@ -3664,6 +3814,9 @@ function loadDemo(announce){
 }
 function probeFile(file){
   return new Promise(function(resolve){
+    var settled = false;
+    function done(v){ if (!settled){ settled = true; resolve(v); } }
+    setTimeout(function(){ done(null); }, 12000);
     var type = file.type || "";
     var ext = (file.name.split(".").pop() || "").toLowerCase();
     var kind = type.indexOf("video") === 0 ? "video"
@@ -3672,7 +3825,7 @@ function probeFile(file){
              : /^(mp4|mov|webm|mkv|m4v)$/.test(ext) ? "video"
              : /^(mp3|wav|m4a|aac|ogg|flac)$/.test(ext) ? "audio"
              : /^(jpg|jpeg|png|webp|gif)$/.test(ext) ? "image" : null;
-    if (!kind){ resolve(null); return; }
+    if (!kind){ done(null); return; }
     var url = URL.createObjectURL(file);
     var media = { id: "m" + (state.nextMediaId++), kind: kind,
                   name: file.name.replace(/\.[^.]+$/, ""), dur: 0, w: 0, h: 0, url: url, peaks: null };
@@ -3680,9 +3833,9 @@ function probeFile(file){
       var img = new Image();
       img.onload = function(){
         media.w = img.naturalWidth; media.h = img.naturalHeight; media.dur = 60;
-        resolve(media);
+        done(media);
       };
-      img.onerror = function(){ resolve(null); };
+      img.onerror = function(){ done(null); };
       img.src = url;
       return;
     }
@@ -3692,9 +3845,9 @@ function probeFile(file){
       media.dur = el.duration;
       media.w = el.videoWidth || 0;
       media.h = el.videoHeight || 0;
-      resolve(isFinite(media.dur) && media.dur > 0 ? media : null);
+      done(isFinite(media.dur) && media.dur > 0 ? media : null);
     };
-    el.onerror = function(){ resolve(null); };
+    el.onerror = function(){ done(null); };
     el.src = url;
   });
 }
@@ -3757,6 +3910,7 @@ function placeMedia(media, file, targetTrack, atTime){
   return c;
 }
 function importFiles(fileList, targetTrack, atTime){
+  if (exportLocked()) return;
   var files = Array.prototype.slice.call(fileList || []);
   if (!files.length) return;
   ensureAudio();
@@ -3781,6 +3935,7 @@ $("fileInput").addEventListener("change", function(e){
   e.target.value = "";
 });
 function openImport(targetTrack){
+  if (exportLocked()) return;
   pendingTargetTrack = targetTrack || null;
   var input = $("fileInput");
   if (targetTrack && trackById(targetTrack).type === "audio") input.accept = "audio/*";
@@ -4087,7 +4242,7 @@ function refreshExportDialog(){
   $("expSummary").innerHTML = summary + warn;
 }
 function openExportDialog(){
-  if (state.exporting){ toast("Export is already running"); return; }
+  if (state.exporting || exportEncoding){ toast("Export is already running"); return; }
   if (contentDur() <= 0){ toast("Timeline is empty — add a clip before exporting"); return; }
   if (!exportOpts.filename){
     exportOpts.filename = sanitizeFilename(state.clipName);
@@ -4249,9 +4404,9 @@ function stopAudioTap(){
   audioTap.proc.onaudioprocess = null;
   audioTap = null;
 }
-function encodeWavBlob(){
+function encodeWavBlob(chunksL, chunksR, sampleRate){
   var total = 0, i;
-  for (i = 0; i < audioChunksL.length; i++) total += audioChunksL[i].length;
+  for (i = 0; i < chunksL.length; i++) total += chunksL[i].length;
   var buffer = new ArrayBuffer(44 + total * 4);
   var view = new DataView(buffer);
   function writeStr(off, s){
@@ -4260,13 +4415,13 @@ function encodeWavBlob(){
   writeStr(0, "RIFF"); view.setUint32(4, 36 + total * 4, true);
   writeStr(8, "WAVE"); writeStr(12, "fmt ");
   view.setUint32(16, 16, true); view.setUint16(20, 1, true);
-  view.setUint16(22, 2, true); view.setUint32(24, audioSampleRate, true);
-  view.setUint32(28, audioSampleRate * 4, true);
+  view.setUint16(22, 2, true); view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 4, true);
   view.setUint16(32, 4, true); view.setUint16(34, 16, true);
   writeStr(36, "data"); view.setUint32(40, total * 4, true);
   var off = 44;
-  for (i = 0; i < audioChunksL.length; i++){
-    var L = audioChunksL[i], R = audioChunksR[i];
+  for (i = 0; i < chunksL.length; i++){
+    var L = chunksL[i], R = chunksR[i];
     for (var k = 0; k < L.length; k++){
       view.setInt16(off, L[k], true);
       view.setInt16(off + 2, R[k], true);
@@ -4276,48 +4431,57 @@ function encodeWavBlob(){
   return new Blob([buffer], { type: "audio/wav" });
 }
 /* MP3 encoding runs in slices so a long mix does not freeze the page. */
-function encodeAudioExport(job){
+function encodeAudioExport(job, chunksL, chunksR, sampleRate){
+  exportEncoding = true;
+  $("exportBarCancel").disabled = true;
+  showExportBar("ENCODING " + job.audioFormat.toUpperCase(), 0);
   $("exportProgress").classList.add("on");
   $("exportProgress").querySelector("i").style.width = "0%";
   lcdParam("EXPORT", "Encoding " + job.audioFormat.toUpperCase() + "…",
            "Mix captured — encoding the audio file");
   if (job.audioFormat === "wav"){
-    var blob = encodeWavBlob();
-    audioChunksL = []; audioChunksR = [];
+    var blob = encodeWavBlob(chunksL, chunksR, sampleRate);
     deliverExport(job, blob);
     return;
   }
   var encoder;
   try {
-    encoder = new window.lamejs.Mp3Encoder(2, audioSampleRate, job.abitrate);
+    encoder = new window.lamejs.Mp3Encoder(2, sampleRate, job.abitrate);
   } catch (e) {
     toast("MP3 encoding failed at this sample rate — saving WAV instead");
     job.audioFormat = "wav"; job.ext = "wav";
     job.filename = job.filename.replace(/\.mp3$/i, ".wav");
-    var wavBlob = encodeWavBlob();
-    audioChunksL = []; audioChunksR = [];
+    var wavBlob = encodeWavBlob(chunksL, chunksR, sampleRate);
     deliverExport(job, wavBlob);
     return;
   }
-  var parts = [], idx = 0, totalChunks = audioChunksL.length;
+  var parts = [], idx = 0, totalChunks = chunksL.length;
   function step(){
     var end = Math.min(totalChunks, idx + 40);
     for (; idx < end; idx++){
-      var out = encoder.encodeBuffer(audioChunksL[idx], audioChunksR[idx]);
+      var out = encoder.encodeBuffer(chunksL[idx], chunksR[idx]);
       if (out.length) parts.push(new Uint8Array(out));
     }
     $("exportProgress").querySelector("i").style.width =
       (totalChunks ? idx / totalChunks * 100 : 100).toFixed(1) + "%";
+    showExportBar(null, totalChunks ? idx / totalChunks * 100 : 100);
     if (idx < totalChunks){ setTimeout(step, 0); return; }
     var tail = encoder.flush();
     if (tail.length) parts.push(new Uint8Array(tail));
-    audioChunksL = []; audioChunksR = [];
     deliverExport(job, new Blob(parts, { type: "audio/mpeg" }));
   }
   setTimeout(step, 30);
 }
 
+function showExportBar(label, pct){
+  var bar = $("exportBar");
+  bar.classList.add("on");
+  if (label) $("exportBarLabel").textContent = label;
+  if (pct != null) $("exportBarFill").style.width = pct.toFixed(1) + "%";
+}
+function hideExportBar(){ $("exportBar").classList.remove("on"); }
 function beginExport(job){
+  if (exportEncoding){ toast("Encoding the last export — wait for it to finish"); return; }
   ensureAudio();
   exportJob = job;
   exportChunks = [];
@@ -4390,7 +4554,9 @@ function beginExport(job){
   $("infoFormat").textContent = label;
   lcdParam("EXPORT", label + " recording…",
            "Playing the multi-track edit through — keep this tab in front");
-  seekTimeline(0, true);
+  $("exportBarCancel").disabled = false;
+  showExportBar("EXPORTING · " + label, 0);
+  seekTimeline(0, true, true);
   drawCurrent();
   if (recorder) recorder.start(250);
   setPlaying(true);
@@ -4423,6 +4589,7 @@ function finishExport(){
     stopAudioTap();
     audioChunksL = []; audioChunksR = [];
     restoreRenderSize();
+    hideExportBar();
     $("exportProgress").classList.remove("on");
     exportJob = null;
     lcdParam("EXPORT", "Cancelled", "Nothing was saved");
@@ -4431,29 +4598,49 @@ function finishExport(){
   }
   if (job.mode === "audio"){
     stopAudioTap();
-    if (!audioChunksL.length){
+    var capturedL = audioChunksL, capturedR = audioChunksR;
+    var capturedRate = audioSampleRate;
+    audioChunksL = []; audioChunksR = [];
+    if (!capturedL.length){
+      hideExportBar();
       $("exportProgress").classList.remove("on");
       exportJob = null;
       lcdParam("EXPORT", "No audio captured", "Nothing was saved");
       toast("Export failed — no audio was captured");
       return;
     }
-    encodeAudioExport(job);
+    encodeAudioExport(job, capturedL, capturedR, capturedRate);
     return;
   }
   restoreRenderSize();
   if (!exportChunks.length){
+    hideExportBar();
     $("exportProgress").classList.remove("on");
     exportJob = null;
     lcdParam("EXPORT", "No video captured", "Nothing was saved");
     toast("Export failed — nothing was recorded");
     return;
   }
-  var blob = new Blob(exportChunks, { type: exportMime || "video/webm" });
+  var actualMime = (recorder && recorder.mimeType) || exportMime || "video/webm";
+  var actualExt = actualMime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+  if (job.ext !== actualExt){
+    job.ext = actualExt;
+    job.filename = job.filename.replace(/\.(mp4|webm)$/i, "." + actualExt);
+    if (job.handle){
+      /* chosen file has the wrong extension for the actual recording:
+         do not write WebM bytes into an .mp4 name — use download */
+      job.handle = null;
+      toast("Recorder format changed — saving as ." + actualExt + " to Downloads");
+    }
+  }
+  var blob = new Blob(exportChunks, { type: actualMime });
   exportChunks = [];
   deliverExport(job, blob);
 }
 function deliverExport(job, blob){
+  exportEncoding = false;
+  $("exportBarCancel").disabled = false;
+  hideExportBar();
   $("exportProgress").classList.remove("on");
   exportJob = null;
   var url = URL.createObjectURL(blob);
@@ -4544,6 +4731,7 @@ $("importBtnTop").addEventListener("click", function(){ openImport(state.targetT
 $("exportBtnTop").addEventListener("click", openExportDialog);
 $("exportOptionsBtn").addEventListener("click", openExportDialog);
 $("cancelExportBtn").addEventListener("click", function(){ stopExport(true); });
+$("exportBarCancel").addEventListener("click", function(){ stopExport(true); });
 $("addTextBtn").addEventListener("click", function(){ addTextClip(state.t, true); });
 $("splitBtn").addEventListener("click", splitAtPlayhead);
 $("deleteBtn").addEventListener("click", function(){ deleteSelected(false); });
@@ -4622,11 +4810,23 @@ $("keysVeil").addEventListener("click", function(e){
 $("pDelete").addEventListener("click", function(){ deleteSelected(false); });
 $("pReset").addEventListener("click", resetGrade);
 $("pExport").addEventListener("click", openExportDialog);
-$("pMute").addEventListener("click", function(){
-  state.muted = !state.muted;
-  if (masterGain) masterGain.gain.value = state.muted ? 0 : masterVol();
+function setPreviewMute(on){
+  state.muted = on;
+  if (typeof masterGain !== "undefined" && masterGain)
+    masterGain.gain.value = on ? 0 : masterVol();
   syncMedia(true);
-  $("pMute").classList.toggle("on", state.muted);
+  $("pMute").classList.toggle("on", on);
+  $("pMute").setAttribute("aria-pressed", on ? "true" : "false");
+  var tb = $("transportMuteBtn");
+  if (tb){ tb.classList.toggle("on", on);
+    tb.setAttribute("aria-pressed", on ? "true" : "false"); }
+}
+$("pMute").addEventListener("click", function(){
+  setPreviewMute(!state.muted);
+  toast(state.muted ? "Preview muted" : "Preview sound on");
+});
+$("transportMuteBtn").addEventListener("click", function(){
+  setPreviewMute(!state.muted);
   toast(state.muted ? "Preview muted" : "Preview sound on");
 });
 $("pFull").addEventListener("click", function(){
@@ -4638,10 +4838,12 @@ $("pDemo").addEventListener("click", function(){ loadDemo(true); });
 $("pSafe").addEventListener("click", function(){
   var on = $("safeOverlay").classList.toggle("on");
   $("pSafe").classList.toggle("on", on);
+  $("pSafe").setAttribute("aria-pressed", on ? "true" : "false");
 });
 $("pGrid").addEventListener("click", function(){
   var on = $("gridOverlay").classList.toggle("on");
   $("pGrid").classList.toggle("on", on);
+  $("pGrid").setAttribute("aria-pressed", on ? "true" : "false");
 });
 $("pEnd").addEventListener("click", function(){ seekTimeline(contentDur(), true); });
 
@@ -4710,7 +4912,7 @@ document.addEventListener("keydown", function(e){
     case "-": case "_": setZoom(state.zoom / 1.5); break;
     case "Delete": case "Backspace":
       e.preventDefault();
-      if (!e.repeat){ if (e.shiftKey) deleteSelected(); else liftSelected(); }
+      if (!e.repeat) deleteSelected(e.shiftKey);
       break;
     case "ArrowLeft": e.preventDefault(); seekTimeline(state.t - (e.shiftKey ? 5 : 1) / 25, true); break;
     case "ArrowRight": e.preventDefault(); seekTimeline(state.t + (e.shiftKey ? 5 : 1) / 25, true); break;
@@ -4796,6 +4998,7 @@ function frame(ts){
   if (state.exporting){
     var pct = contentDur() > 0 ? (state.t / contentDur() * 100) : 0;
     $("exportProgress").querySelector("i").style.width = pct.toFixed(1) + "%";
+    showExportBar(null, pct);
   }
 }
 
