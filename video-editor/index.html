@@ -340,7 +340,7 @@
   .sheet h2{ font-family:"Barlow Condensed",sans-serif; letter-spacing:.3em; font-size:19px; margin:0 0 14px; }
   .sheet table{ width:100%; border-collapse:collapse; font-size:14.5px; }
   .sheet td{ padding:7px 4px; border-bottom:1px solid var(--line2); color:#d8d8e0; }
-  .sheet td:first-child{ width:130px; }
+  .sheet td:first-child{ width:172px; }
   .sheet .bigbtn{ width:100%; margin-top:16px; }
 
   .toast{ position:fixed; left:50%; bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
@@ -386,6 +386,124 @@
     .tc-read{ font-size:13px; padding:7px 9px; }
     .track{ height:56px; }
     .pbtn{ font-size:10px; letter-spacing:.03em; padding:3px 1px; }
+  }
+
+  /* ============ ONE-SCREEN FIT (PC / Mac) ============
+     Whole editor in 100vh, no page scrolling: preview shrinks to the
+     space left, timeline and grading deck stay fixed at the bottom.
+     Phone / narrow / short windows keep the scrolling layout above. */
+  @media (min-width:901px) and (min-height:641px){
+    html, body{ height:100%; }
+    body{ overflow:hidden; padding:6px; }
+    .console{
+      height:100%; max-width:1680px; margin:0 auto; overflow:hidden;
+      display:flex; flex-direction:column;
+      padding:8px 14px 6px; border-radius:16px;
+    }
+    /* top bar */
+    .topbar{ flex:none; gap:10px; padding:0 4px 7px; }
+    .brand{ flex-direction:row; align-items:center; gap:12px; }
+    .brand-logo{ height:23px; }
+    .brandsub{ font-size:11px; padding-left:0; }
+    .clipname{ font-size:11px; }
+    .bigbtn{ min-height:34px; padding:0 16px; font-size:14.5px; }
+
+    /* stage: preview + side modules */
+    .stage{
+      flex:1 1 0; min-height:0; gap:12px; align-items:stretch;
+      grid-template-columns:minmax(0,1fr) 276px;
+      grid-template-rows:minmax(0,1fr);
+    }
+    .monitor{
+      display:flex; flex-direction:column;
+      min-height:0; min-width:0; padding:8px; overflow:hidden;
+    }
+    /* fitScreen() in the script sizes .screen to the space left here,
+       keeping the clip's aspect ratio. */
+    .screen{ flex:none; margin:auto; max-width:100%; }
+    .screen canvas{ width:100%; height:100%; max-height:none; }
+    .screen:fullscreen{ width:100% !important; height:100% !important; margin:0; }
+    .transport{ flex:none; gap:6px; padding-top:7px; flex-wrap:nowrap; }
+    .tbtn{ width:42px; height:34px; }
+    .tbtn.play{ width:54px; }
+    .tc-read{ font-size:13.5px; padding:6px 10px; white-space:nowrap; }
+    .vol input{ width:86px; }
+
+    .side{
+      display:flex; flex-direction:column; gap:9px;
+      min-height:0; height:100%; overflow-y:scroll; padding-right:2px;
+      scrollbar-width:thin; scrollbar-color:#3a3a44 transparent;
+    }
+    .module{ padding:8px 12px; flex:none; }
+    .mod-title{ font-size:12px; margin-bottom:5px; }
+    .title-input{ min-height:33px; font-size:15px; padding:6px 10px; }
+    .seg-row{ margin-top:6px; gap:5px; }
+    .segbtn{ min-height:27px; font-size:12.5px; }
+    .ctl-row{ margin-top:6px; }
+    .swatch{ width:26px; height:26px; }
+    .info-grid{ gap:3px 12px; font-size:12.5px; }
+    .info-grid dd{ font-size:11.5px; }
+    .export-note{ font-size:11px; line-height:1.35; margin-top:6px; }
+    .dl-link{ min-height:40px; line-height:40px; font-size:15px; margin-top:9px; }
+    .keys-hint{ font-size:11.5px; line-height:1.75; }
+    .smallbtn{ min-height:30px; padding:0 11px; font-size:12.5px; }
+
+    /* timeline */
+    .timeline-mod{ flex:none; margin-top:9px; padding:8px 12px 9px; }
+    .tl-head{ margin-bottom:5px; gap:9px; }
+    .tl-meta{ font-size:11.5px; }
+    .ruler{ height:14px; font-size:10px; }
+    .track{ height:40px; }
+    .seg-label{ top:4px; font-size:10.5px; }
+    .seg-dur{ bottom:4px; }
+
+    /* grading deck, fixed at the bottom */
+    .deck{
+      flex:none; margin-top:8px; padding:8px 14px 2px;
+      display:grid; align-items:start;
+      grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;
+      grid-template-areas:
+        "btnL lcdL lcdR btnR"
+        "knobs knobs wheels wheels"
+        "foot foot foot foot";
+      column-gap:14px; row-gap:6px;
+    }
+    .deck-top{ display:contents; }
+    .btn-grid{ grid-template-columns:repeat(3,52px); gap:5px; }
+    .pbtn{ min-height:26px; font-size:10.5px; padding:2px 1px; }
+    .lcd{ min-height:0; padding:7px 12px 6px; }
+    .lcd-tag{ font-size:10px; }
+    .lcd-main{ font-size:clamp(18px,2.4vh,26px); margin:2px 0 1px; }
+    .lcd-sub{ font-size:11px; }
+    .lcd-values{ margin-top:6px; gap:8px; }
+    .lcd-values div{ font-size:13px; }
+    .lcd-values small{ font-size:9px; margin-top:2px; padding-top:3px; }
+
+    .knob-row{
+      grid-area:knobs; margin-top:0; height:100%;
+      grid-template-columns:repeat(4,1fr);
+      gap:6px 8px; align-content:center;
+    }
+    .knob{ width:min(46px,5.2vh); height:min(46px,5.2vh); }
+    .knob-label{ font-size:11px; letter-spacing:.18em; margin-top:3px; }
+    .knob-val{ font-size:10.5px; }
+
+    .wheels{ grid-area:wheels; margin-top:0; gap:10px; }
+    .wheel-arcbtns{ margin-bottom:6px; gap:5px; }
+    .arcbtn{ min-height:24px; min-width:46px; padding:0 9px; font-size:11px; }
+    .wheel{ width:min(190px,13vh,100%); }
+    .wheel-name{ font-size:14px; margin-top:5px; }
+    .wheel-sub{ font-size:10px; min-height:13px; }
+    .level-row{ margin-top:3px; width:min(200px,94%); }
+    .level-row input{ height:18px; }
+
+    .deck-foot{ grid-area:foot; padding:4px 2px 2px; flex-wrap:nowrap; }
+    .deck-foot .hint{
+      font-size:11.5px; max-width:none; flex:1 1 auto; min-width:0;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .maker{ font-size:13.5px; }
+    .maker-logo{ height:14px; }
   }
 </style>
 </head>
@@ -491,8 +609,8 @@
         <h2 class="mod-title"><span class="dot"></span>SHORTCUTS</h2>
         <p class="keys-hint">
           <kbd>Space</kbd> play / stop &nbsp; <kbd>I</kbd>/<kbd>O</kbd> trim in / out<br>
-          <kbd>S</kbd> split &nbsp; <kbd>Del</kbd> delete segment &nbsp; <kbd>←</kbd><kbd>→</kbd> step<br>
-          <kbd>Ctrl+Z</kbd> undo &nbsp; <kbd>?</kbd> all shortcuts
+          <kbd>S</kbd> split &nbsp; <kbd>⌫</kbd> delete segment &nbsp; <kbd>←</kbd><kbd>→</kbd> step<br>
+          <kbd>⌘Z</kbd> undo &nbsp; <kbd>⇧⌘Z</kbd> redo &nbsp; <kbd>?</kbd> all shortcuts
         </p>
       </section>
     </aside>
@@ -609,11 +727,12 @@
       <tr><td><kbd>Space</kbd></td><td>Play / stop</td></tr>
       <tr><td><kbd>I</kbd> / <kbd>O</kbd></td><td>Trim segment start / end to playhead</td></tr>
       <tr><td><kbd>S</kbd></td><td>Split segment at playhead</td></tr>
-      <tr><td><kbd>Delete</kbd></td><td>Delete selected segment</td></tr>
-      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Step 1 frame (Shift = 1 second)</td></tr>
+      <tr><td><kbd>⌫</kbd> / <kbd>Delete</kbd></td><td>Delete selected segment</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Step 1 frame (⇧ = 1 second)</td></tr>
       <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>Jump to start / end</td></tr>
       <tr><td><kbd>L</kbd></td><td>Loop on / off</td></tr>
-      <tr><td><kbd>Ctrl+Z</kbd></td><td>Undo edit</td></tr>
+      <tr><td><kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd></td><td>Undo edit</td></tr>
+      <tr><td><kbd>⇧⌘Z</kbd> / <kbd>Ctrl+Shift+Z</kbd></td><td>Redo edit</td></tr>
       <tr><td><kbd>?</kbd></td><td>This list</td></tr>
     </table>
     <button class="bigbtn gold" id="keysClose" type="button">CLOSE</button>
@@ -653,6 +772,7 @@ var grade = {
   tint: 0, highlights: 0, shadows: 0, sharpness: 0
 };
 var undoStack = [];
+var redoStack = [];
 var video = $("srcVideo");
 var objectUrl = null;
 
@@ -692,16 +812,33 @@ function mapTime(t){
   }
   return { seg: state.segments[0], index: 0, source: 0, offset: 0, segStartT: 0 };
 }
+function snapshot(){
+  return JSON.stringify({ segments: state.segments, selectedId: state.selectedId, t: state.t });
+}
+function restoreSnapshot(json){
+  var s = JSON.parse(json);
+  state.segments = s.segments; state.selectedId = s.selectedId;
+  state.t = clamp(s.t, 0, totalDur());
+  refreshTimeline(); syncVideo(true);
+}
 function pushUndo(){
-  undoStack.push(JSON.stringify({ segments: state.segments, selectedId: state.selectedId, t: state.t }));
+  undoStack.push(snapshot());
   if (undoStack.length > 60) undoStack.shift();
+  redoStack = [];
 }
 function undo(){
   if (!undoStack.length){ toast("Nothing to undo"); return; }
-  var s = JSON.parse(undoStack.pop());
-  state.segments = s.segments; state.selectedId = s.selectedId;
-  state.t = clamp(s.t, 0, totalDur());
-  refreshTimeline(); syncVideo(true); toast("Undone");
+  redoStack.push(snapshot());
+  if (redoStack.length > 60) redoStack.shift();
+  restoreSnapshot(undoStack.pop());
+  toast("Undone");
+}
+function redo(){
+  if (!redoStack.length){ toast("Nothing to redo"); return; }
+  undoStack.push(snapshot());
+  if (undoStack.length > 60) undoStack.shift();
+  restoreSnapshot(redoStack.pop());
+  toast("Redone");
 }
 
 /* ================= WEBGL GRADE ================= */
@@ -820,6 +957,7 @@ function setCanvasSize(w, h){
   var scale = Math.min(1, 1280 / w);
   glCanvas.width = Math.max(2, Math.round(w * scale / 2) * 2);
   glCanvas.height = Math.max(2, Math.round(h * scale / 2) * 2);
+  fitScreen();
 }
 
 /* ================= DEMO SCENE ================= */
@@ -1020,8 +1158,9 @@ track.addEventListener("pointerdown", function(e){
     var seg = state.segments.filter(function(s){ return s.id == segEl.dataset.id; })[0];
     if (!seg) return;
     state.selectedId = seg.id;
+    var redoBackup = redoStack;
     pushUndo();
-    tlDrag = { kind: "edge", seg: seg, edge: handle.dataset.edge,
+    tlDrag = { kind: "edge", seg: seg, edge: handle.dataset.edge, redoBackup: redoBackup,
                startX: e.clientX, origStart: seg.start, origEnd: seg.end,
                pxPerSec: rect.width / Math.max(total, 0.001), moved: false };
     refreshTimeline();
@@ -1048,7 +1187,10 @@ track.addEventListener("pointermove", function(e){
            "Length " + (tlDrag.seg.end - tlDrag.seg.start).toFixed(2) + "s");
 });
 function endTlDrag(){
-  if (tlDrag && tlDrag.kind === "edge" && !tlDrag.moved) undoStack.pop();
+  if (tlDrag && tlDrag.kind === "edge" && !tlDrag.moved){
+    undoStack.pop();
+    redoStack = tlDrag.redoBackup || [];
+  }
   tlDrag = null;
 }
 track.addEventListener("pointerup", endTlDrag);
@@ -1193,8 +1335,8 @@ function buildKnobs(){
     knob.addEventListener("dblclick", function(){ apply(0, true); toast(cfg.label + " reset"); });
     knob.addEventListener("keydown", function(e){
       var step = (cfg.max - cfg.min) / 50;
-      if (e.key === "ArrowUp" || e.key === "ArrowRight"){ apply(grade[cfg.key] + step, true); e.preventDefault(); }
-      if (e.key === "ArrowDown" || e.key === "ArrowLeft"){ apply(grade[cfg.key] - step, true); e.preventDefault(); }
+      if (e.key === "ArrowUp" || e.key === "ArrowRight"){ apply(grade[cfg.key] + step, true); e.preventDefault(); e.stopPropagation(); }
+      if (e.key === "ArrowDown" || e.key === "ArrowLeft"){ apply(grade[cfg.key] - step, true); e.preventDefault(); e.stopPropagation(); }
     });
     show();
   });
@@ -1346,7 +1488,7 @@ function loadDemo(announce){
   state.duration = DEMO_DUR; state.vidW = 1280; state.vidH = 720;
   state.segments = [{ id: state.nextId++, start: 0, end: DEMO_DUR }];
   state.selectedId = state.segments[0].id;
-  state.t = 0; undoStack = [];
+  state.t = 0; undoStack = []; redoStack = [];
   setCanvasSize(1280, 720);
   $("modeBadge").textContent = "DEMO CLIP";
   setPlaying(false);
@@ -1374,7 +1516,7 @@ function importFile(file){
     state.vidH = video.videoHeight || 720;
     state.segments = [{ id: state.nextId++, start: 0, end: state.duration }];
     state.selectedId = state.segments[0].id;
-    state.t = 0; undoStack = [];
+    state.t = 0; undoStack = []; redoStack = [];
     setCanvasSize(state.vidW, state.vidH);
     $("modeBadge").textContent = state.vidW + "×" + state.vidH;
     video.volume = $("volSlider").value / 100;
@@ -1529,6 +1671,7 @@ function finishExport(){
   link.download = "setubro-edit." + ext;
   link.textContent = "DOWNLOAD VIDEO · " + (blob.size / 1048576).toFixed(1) + " MB";
   link.classList.add("on");
+  try { link.scrollIntoView({ block: "nearest" }); } catch (e) {}
   lcdParam("EXPORT DONE", (blob.size / 1048576).toFixed(1) + " MB", ext.toUpperCase() + " ready — tap DOWNLOAD VIDEO");
   toast("Export finished — download is ready");
 }
@@ -1590,29 +1733,88 @@ $("pGrid").addEventListener("click", function(){
 });
 $("pEnd").addEventListener("click", function(){ seekTimeline(totalDur(), true); });
 
+/* After a mouse/touch click, drop focus from buttons and sliders so Space
+   and the arrow keys always drive the transport, not the last control used.
+   Keyboard activation (detail 0) keeps focus where it is. */
+document.addEventListener("click", function(e){
+  if (e.detail > 0 && e.target.closest){
+    var b = e.target.closest("button");
+    if (b) b.blur();
+  }
+});
+document.addEventListener("pointerup", function(e){
+  if (e.target && e.target.tagName === "INPUT" && e.target.type === "range") e.target.blur();
+});
+
 document.addEventListener("keydown", function(e){
   var tag = (e.target && e.target.tagName) || "";
-  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT"){
+  var typing = tag === "TEXTAREA" || tag === "SELECT" ||
+    (tag === "INPUT" && /^(text|search|url|email|password|number|tel)$/.test(e.target.type || "text"));
+  if (typing){
     if (e.key === "Escape") e.target.blur();
     return;
   }
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); undo(); return; }
+  /* A slider reached by keyboard keeps its arrow keys; Space and the
+     edit keys still work while it is focused. */
+  if (tag === "INPUT" && e.target.type === "range" &&
+      (e.key.indexOf("Arrow") === 0 || e.key === "Home" || e.key === "End")) return;
+  /* ⌘ on Mac, Ctrl on Windows — undo / redo only; every other ⌘/Ctrl
+     combination (⌘S, ⌘I, …) stays with the browser. */
+  if ((e.metaKey || e.ctrlKey) && !e.altKey){
+    var k = (e.key || "").toLowerCase();
+    if (k === "z"){
+      e.preventDefault();
+      if (e.shiftKey) redo(); else undo();
+    } else if (k === "y" && e.ctrlKey && !e.metaKey){
+      e.preventDefault(); redo();
+    }
+    return;
+  }
+  if (e.altKey) return;
   switch (e.key){
-    case " ": e.preventDefault(); togglePlay(); break;
-    case "i": case "I": trimIn(); break;
-    case "o": case "O": trimOut(); break;
-    case "s": case "S": splitAtPlayhead(); break;
-    case "Delete": case "Backspace": e.preventDefault(); deleteSelected(); break;
+    case " ": case "Spacebar":
+      e.preventDefault();
+      if (!e.repeat) togglePlay();
+      break;
+    case "i": case "I": if (!e.repeat) trimIn(); break;
+    case "o": case "O": if (!e.repeat) trimOut(); break;
+    case "s": case "S": if (!e.repeat) splitAtPlayhead(); break;
+    case "Delete": case "Backspace":
+      e.preventDefault();
+      if (!e.repeat) deleteSelected();
+      break;
     case "ArrowLeft": e.preventDefault(); seekTimeline(state.t - (e.shiftKey ? 1 : 1 / 25), true); break;
     case "ArrowRight": e.preventDefault(); seekTimeline(state.t + (e.shiftKey ? 1 : 1 / 25), true); break;
     case "Home": e.preventDefault(); seekTimeline(0, true); break;
     case "End": e.preventDefault(); seekTimeline(totalDur(), true); break;
-    case "l": case "L": setLoop(!state.loop); break;
-    case "?": $("keysVeil").classList.toggle("on"); break;
+    case "l": case "L": if (!e.repeat) setLoop(!state.loop); break;
+    case "?": if (!e.repeat) $("keysVeil").classList.toggle("on"); break;
     case "Escape": $("keysVeil").classList.remove("on"); break;
   }
 });
-window.addEventListener("resize", refreshWheels);
+/* One-screen fit (PC/Mac): size the preview to the monitor space left
+   after the transport, keeping the clip's aspect ratio. Outside fit
+   mode the inline size is cleared and the scrolling layout rules. */
+var fitMQ = window.matchMedia("(min-width:901px) and (min-height:641px)");
+function fitScreen(){
+  var scr = $("screen");
+  if (!fitMQ || !fitMQ.matches){
+    scr.style.width = ""; scr.style.height = "";
+    return;
+  }
+  var mon = document.querySelector(".monitor");
+  var tr = document.querySelector(".transport");
+  var ar = state.vidW / state.vidH;
+  var availW = mon.clientWidth - 16;
+  var availH = mon.clientHeight - 16 - tr.offsetHeight - 7;
+  if (availW < 60 || availH < 60) return;
+  var w = Math.min(availW, availH * ar);
+  scr.style.width = Math.floor(w) + "px";
+  scr.style.height = Math.floor(w / ar) + "px";
+}
+window.addEventListener("resize", function(){ fitScreen(); refreshWheels(); });
+if (fitMQ.addEventListener) fitMQ.addEventListener("change", fitScreen);
+document.addEventListener("fullscreenchange", fitScreen);
 
 /* ================= MAIN LOOP ================= */
 var lastTs = null, lastSegIndex = -1;
@@ -1672,7 +1874,8 @@ var mime0 = pickMime();
 $("infoFormat").textContent = mime0 === null ? "Not supported here" :
   ((mime0.indexOf("mp4") >= 0 ? "MP4" : "WebM") + " · up to 1280 wide");
 requestAnimationFrame(frame);
-setTimeout(refreshWheels, 60);
+fitScreen();
+setTimeout(function(){ fitScreen(); refreshWheels(); }, 60);
 })();
 </script>
 </body>
