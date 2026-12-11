@@ -1656,6 +1656,129 @@
         .daw-counter { font-size: 18px; }
         .daw-tbtn { width: 38px; }
       }
+
+      /* ---------- screenshot DAW structure + Cubase operation ---------- */
+      @media (min-width: 1024px) {
+        #daw { position: relative; }
+        .daw-top { flex-wrap: nowrap; gap: 6px; padding: 5px 8px; }
+        .daw-brand { flex-shrink: 0; }
+        .daw-brand svg { width: 30px; height: 30px; }
+        .daw-brand-name { font-size: 15px; }
+        .daw-pro-pill { display: inline-block; background: #e8eaec; color: #141517; border-radius: 3px; padding: 0 4px; font-size: 8px; font-weight: 800; letter-spacing: 0.18em; vertical-align: 2px; margin-left: 5px; }
+        .daw-cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 3px 8px; background: var(--d-well); border: 1px solid var(--d-line); border-radius: 4px; min-width: 0; flex-shrink: 0; box-shadow: inset 0 1px 4px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.06); }
+        .daw-cell > .daw-label { text-align: center; }
+        .daw-cell-row { display: flex; align-items: center; gap: 4px; justify-content: center; }
+        .daw-session { min-width: 0; max-width: 150px; }
+        .daw-tbtn { width: 36px; height: 36px; flex-shrink: 0; }
+        .daw-counter { font-size: 19px; }
+        .daw-bpm { font-size: 17px; min-width: 46px; }
+        .daw-sel { font-family: var(--led); font-size: 10px; line-height: 1.55; color: var(--d-dim); white-space: nowrap; }
+        .daw-sel b { color: var(--d-text); font-weight: 600; }
+        .daw-routing { width: 232px; }
+        .daw-strip { width: 158px; }
+        .daw-route-search { width: 100%; height: 27px; background: var(--d-well); border: 1px solid var(--d-line); border-radius: 3px; color: var(--d-text); padding: 0 8px; font-size: 12px; outline: none; }
+        .daw-route-search:focus { border-color: var(--d-accent); }
+        .daw-apply-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 8px; background: var(--d-well); border: 1px solid var(--d-line); border-radius: 3px; margin-top: 4px; font-size: 10px; }
+        .daw-apply-row b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .daw-route-devlabel { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: var(--d-faint); margin: 11px 0 3px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .daw-route-chan { width: 100%; text-align: left; padding: 6px 8px; border-radius: 2px; font-size: 11.5px; color: var(--d-text); display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: inherit; }
+        .daw-route-chan:hover { background: rgba(255,255,255,0.06); color: var(--d-text); }
+        .daw-route-chan.sel { background: #3d434b; color: var(--d-amber); font-weight: 700; }
+        .daw-slot { width: 100%; min-height: 30px; border-radius: 3px; background: #26282b; border: 1px solid var(--d-line); box-shadow: inset 0 1px 4px rgba(0,0,0,0.5); color: var(--d-dim); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 4px 6px; text-align: center; }
+        .daw-slot:hover { color: var(--d-text); }
+        .daw-slot.on { color: var(--d-amber); border-color: #8a6d1c; }
+        .daw-slot.on-green { color: var(--d-green); border-color: #1f6b45; }
+        .daw-strip-tab { margin-top: auto; width: 100%; background: var(--d-well); border: 1px solid var(--d-line); border-top: 3px solid var(--d-accent); border-radius: 3px; padding: 6px 4px; text-align: center; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--d-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .daw-knob { width: 44px; height: 44px; border-radius: 50%; margin: 2px auto; position: relative; background: radial-gradient(circle at 35% 30%, #565c63, #26282b 72%); border: 1px solid #101112; flex-shrink: 0; cursor: ns-resize; touch-action: none; box-shadow: 0 2px 6px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.25); }
+        .daw-knob::after { content: ""; position: absolute; left: 50%; top: 3px; width: 3px; height: 12px; margin-left: -1.5px; border-radius: 2px; background: #e8eaec; transform-origin: 50% 19px; transform: rotate(var(--rot, 0deg)); }
+        .daw-knob.big { width: 58px; height: 58px; }
+        .daw-knob.big::after { height: 15px; transform-origin: 50% 26px; }
+        .daw-ruler-labels { height: 108px; flex-shrink: 0; border-bottom: 1px solid var(--d-line); display: flex; flex-direction: column; background: var(--d-panel); }
+        .daw-ruler-labels > div { display: flex; align-items: center; gap: 6px; padding: 0 10px; flex-shrink: 0; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: var(--d-dim); border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .daw-ruler { height: 108px; display: flex; flex-direction: column; }
+        .daw-ruler-row { position: relative; flex-shrink: 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .daw-ruler-row.loop { height: 20px; background: #26282b; cursor: ew-resize; }
+        .daw-ruler-row.bars { height: 20px; }
+        .daw-ruler-row.minsec { height: 18px; }
+        .daw-ruler-row.tempo { height: 18px; }
+        .daw-ruler-row.sig { height: 16px; }
+        .daw-ruler-row.markers { height: 16px; }
+        .daw-ruler-bar { top: 4px; }
+        .daw-ruler-time { top: 3px; }
+        .daw-ruler-tempo { top: 3px; }
+        .daw-loop-region { position: absolute; top: 2px; bottom: 2px; border-radius: 2px; pointer-events: none; background: rgba(232,185,60,0.32); border: 1px solid rgba(232,185,60,0.85); }
+        .daw-punch-region { position: absolute; top: 2px; bottom: 2px; border-radius: 2px; pointer-events: none; background: rgba(229,50,45,0.28); border: 1px solid rgba(229,50,45,0.85); }
+        .daw-locator-drag { position: absolute; top: 0; bottom: 0; z-index: 4; pointer-events: none; background: rgba(232,185,60,0.18); border-left: 1px solid var(--d-amber); border-right: 1px solid var(--d-amber); }
+        .daw-tracks-bar { height: 20px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #2b2d30; border-bottom: 1px solid var(--d-line); font-size: 9px; font-weight: 800; letter-spacing: 0.14em; color: var(--d-dim); }
+        .daw-inst-head, .daw-main-head { height: 30px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; border-bottom: 1px solid var(--d-line); white-space: nowrap; overflow: hidden; }
+        .daw-inst-head { background: linear-gradient(180deg, #f2c94c, #d9a91f); color: #17181a; }
+        .daw-main-head { background: linear-gradient(180deg, #f2994a, #d97706); color: #1d1206; }
+        .daw-inst-lane, .daw-main-lane { height: 30px; position: relative; border-bottom: 1px solid #141517; }
+        .daw-inst-lane { background-color: #242628; }
+        .daw-main-lane { background-color: rgba(242,153,74,0.13); }
+        .daw-head, .daw-lane { height: clamp(52px, calc((100dvh - 292px) / 8), 82px); }
+        .daw-head { padding: 0; justify-content: flex-start; overflow: hidden; }
+        .daw-head::before { z-index: 2; }
+        .daw-head-title { display: flex; align-items: center; gap: 5px; padding: 3px 8px 3px 12px; flex-shrink: 0; background: linear-gradient(180deg, #3a3e44, #303338); border-bottom: 1px solid var(--d-line); }
+        .daw-head.sel .daw-head-title { background: linear-gradient(180deg, #2f5875, #274b63); }
+        .daw-head-body { display: flex; gap: 8px; padding: 4px 8px 4px 12px; flex: 1; min-height: 0; }
+        .daw-head-meta { width: 80px; flex-shrink: 0; font-size: 9px; line-height: 1.75; color: var(--d-faint); letter-spacing: 0.06em; white-space: nowrap; }
+        .daw-head-meta b { color: var(--d-dim); font-weight: 700; }
+        .daw-head-meta .read { color: var(--d-green); font-weight: 700; }
+        .daw-head-right { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; justify-content: center; }
+        .daw-head-fader .daw-fx-val { width: 40px; }
+        .daw-clip { background: linear-gradient(180deg, #6fc3ec, #4aa8e0); }
+        .daw-clip.live { background: linear-gradient(180deg, #a8322c, #7a1d1a); }
+        .daw-master { width: 96px; }
+        .daw-master .daw-vmeter, .daw-master .daw-scale { height: min(42dvh, 400px); min-height: 170px; }
+        .daw-master .daw-mini { height: auto; min-height: 26px; padding: 4px 2px; white-space: normal; line-height: 1.25; }
+        .daw-master .daw-strip-row { width: 100%; }
+        .daw-copy { font-size: 11px; color: var(--d-dim); white-space: nowrap; }
+        .daw-help { position: absolute; inset: 0; z-index: 60; background: rgba(10,11,12,0.72); display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .daw-help[hidden] { display: none; }
+        .daw-help-panel { width: min(700px, 94vw); max-height: 88dvh; overflow-y: auto; background: #2e3033; border: 1px solid var(--d-line2); border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); padding: 18px 20px; }
+        .daw-help-panel h2 { margin: 0; font-size: 15px; letter-spacing: 0.06em; }
+        .daw-help-panel .sub { margin: 4px 0 0; font-size: 12px; color: var(--d-dim); line-height: 1.55; }
+        .daw-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 28px; margin-top: 12px; }
+        .daw-key-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px; color: var(--d-dim); }
+        .daw-key-row kbd { font-family: var(--led); background: var(--d-well); border: 1px solid var(--d-line2); border-bottom-width: 2px; border-radius: 4px; padding: 1px 7px; color: var(--d-text); font-size: 11px; white-space: nowrap; }
+      }
+      @media (min-width: 1024px) and (max-width: 1399px) {
+        .daw-session { display: none; }
+        .daw-headers { width: 262px; }
+        .daw-routing { width: 212px; }
+        .daw-strip { width: 148px; }
+        .daw-tbtn { width: 33px; }
+        .daw-counter { font-size: 17px; }
+      }
+
+      @media (min-width: 1024px) {
+        .daw-master > * { flex-shrink: 0; }
+        .daw-master .daw-vmeter, .daw-master .daw-scale { height: min(34dvh, 330px); min-height: 140px; }
+        .daw-strip { gap: 5px; padding: 6px 8px 8px; }
+        .daw-strip .daw-sec { padding-top: 4px; }
+        .daw-strip .daw-fx-row { margin-top: 2px; }
+        .daw-strip .daw-slot { min-height: 24px; }
+        .daw-strip .daw-knob { width: 34px; height: 34px; }
+        .daw-strip .daw-knob::after { height: 9px; transform-origin: 50% 14px; }
+        .daw-strip .daw-vfader-wrap, .daw-strip .daw-vmeter, .daw-strip .daw-scale { height: 104px; }
+        .daw-strip input[type="range"].daw-vfader { width: 104px; }
+      }
+      @media (min-width: 1024px) and (max-width: 1599px) {
+        .daw-session { display: none; }
+      }
+      @media (min-width: 1024px) and (max-width: 1279px) {
+        .daw-cell { padding: 3px 5px; }
+        .daw-brand-sub { display: none; }
+        .daw-brand-name { font-size: 13px; }
+        .daw-counter-time { display: none; }
+        .daw-status { display: none; }
+        .daw-step { width: 16px; }
+        .daw-bpm { min-width: 40px; font-size: 15px; }
+        .daw-sel { font-size: 9px; }
+        #daw-install { display: none; }
+        #daw-tap { display: none; }
+      }
     </style>
   </head>
   <body>
@@ -1918,61 +2041,115 @@
 
       <!-- PC DAW layout (wide screens only; phone layout above is untouched) -->
       <div id="daw" aria-label="SetuBro DAW">
+        <div class="daw-help" id="daw-help" hidden role="dialog" aria-modal="true" aria-label="Cubase keyboard shortcuts">
+          <div class="daw-help-panel">
+            <div style="display:flex;align-items:flex-start;gap:12px">
+              <div style="flex:1">
+                <h2>Cubase shortcuts</h2>
+                <p class="sub">Select a track, set its input in TRACK: INPUT, arm it (●), then press R to record. Drag on the LOOP ruler row to set the loop locators; click the ruler or a lane to move the playhead.</p>
+              </div>
+              <button type="button" class="daw-hbtn" data-daw-act="help-close" aria-label="Close shortcuts help">×</button>
+            </div>
+            <div class="daw-keys">
+              <div class="daw-key-row"><span>Play / stop</span><kbd>Space</kbd></div>
+              <div class="daw-key-row"><span>Play</span><kbd>Enter</kbd></div>
+              <div class="daw-key-row"><span>Return to zero</span><kbd>0</kbd> <kbd>Home</kbd></div>
+              <div class="daw-key-row"><span>Record on/off</span><kbd>R</kbd></div>
+              <div class="daw-key-row"><span>Click on/off</span><kbd>C</kbd></div>
+              <div class="daw-key-row"><span>Loop on/off</span><kbd>L</kbd> <kbd>/</kbd></div>
+              <div class="daw-key-row"><span>Zoom in / out</span><kbd>G</kbd> <kbd>H</kbd></div>
+              <div class="daw-key-row"><span>Follow playhead</span><kbd>F</kbd></div>
+              <div class="daw-key-row"><span>Mute selected track</span><kbd>M</kbd></div>
+              <div class="daw-key-row"><span>Solo selected track</span><kbd>S</kbd></div>
+              <div class="daw-key-row"><span>Input monitor selected</span><kbd>I</kbd></div>
+              <div class="daw-key-row"><span>Playhead by bar</span><kbd>←</kbd> <kbd>→</kbd></div>
+              <div class="daw-key-row"><span>Playhead by beat</span><kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></div>
+              <div class="daw-key-row"><span>Select track</span><kbd>↑</kbd> <kbd>↓</kbd> <kbd>1–8</kbd></div>
+              <div class="daw-key-row"><span>Undo</span><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd></div>
+              <div class="daw-key-row"><span>Redo</span><kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></div>
+              <div class="daw-key-row"><span>Save session</span><kbd>Ctrl/⌘</kbd>+<kbd>S</kbd></div>
+              <div class="daw-key-row"><span>Delete selected take</span><kbd>Delete</kbd></div>
+              <div class="daw-key-row"><span>This help</span><kbd>?</kbd></div>
+              <div class="daw-key-row"><span>Close panel / help</span><kbd>Esc</kbd></div>
+            </div>
+          </div>
+        </div>
         <div class="daw-top">
           <div class="daw-brand">
             <svg viewBox="0 0 72 72" aria-hidden="true" focusable="false"><path d="M36 7 L65 36 L36 65 L7 36 Z" fill="#26292d" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/><line x1="36" y1="23" x2="36" y2="49" stroke="#93a7b5" stroke-width="4" stroke-linecap="round"/><rect x="24" y="32" width="24" height="8" rx="4" fill="#ffffff"/></svg>
             <div>
-              <div class="daw-brand-name">SETUBRO</div>
-              <div class="daw-brand-sub">PRO · MULTI-TRACK</div>
+              <div class="daw-brand-name">SETUBRO<span class="daw-pro-pill">PRO</span></div>
+              <div class="daw-brand-sub">MULTI-TRACK STUDIO</div>
             </div>
           </div>
-          <div class="daw-session">
+          <div class="daw-cell daw-session">
             <span class="daw-label">Session</span>
             <div class="daw-session-row">
               <button type="button" class="daw-session-name" id="daw-session-name" aria-label="Rename session">Untitled Session</button>
               <button type="button" class="daw-mini" id="daw-projects" aria-label="Open saved projects">Projects</button>
             </div>
           </div>
-          <div class="daw-group" role="group" aria-label="View">
-            <button type="button" class="daw-mini" id="daw-view-timeline" aria-label="Timeline view">Timeline</button>
-            <button type="button" class="daw-mini" id="daw-view-mixer" aria-label="Mixer view">Mixer</button>
+          <div class="daw-top-spacer"></div>
+          <div class="daw-cell" role="group" aria-label="View">
+            <span class="daw-label">View</span>
+            <div class="daw-cell-row">
+              <button type="button" class="daw-mini" id="daw-view-timeline" aria-label="Timeline view" title="Timeline view">▦</button>
+              <button type="button" class="daw-mini" id="daw-view-mixer" aria-label="Mixer view" title="Mixer view">▥</button>
+            </div>
           </div>
-          <div class="daw-group daw-group-col" aria-label="Tempo">
-            <span class="daw-label">BPM · 4/4</span>
-            <div style="display:flex;align-items:center;gap:4px">
+          <div class="daw-cell" aria-label="Tempo">
+            <span class="daw-label">BPM</span>
+            <div class="daw-cell-row">
               <button type="button" class="daw-step" id="daw-bpm-down" aria-label="Decrease tempo by 1 BPM">−</button>
               <span class="daw-bpm" id="daw-bpm">120.0</span>
               <button type="button" class="daw-step" id="daw-bpm-up" aria-label="Increase tempo by 1 BPM">+</button>
             </div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:4px;justify-content:center">
-            <button type="button" class="daw-mini" id="daw-click" aria-label="Toggle metronome click" aria-pressed="false">CLICK</button>
-            <button type="button" class="daw-mini" id="daw-tap" aria-label="Tap tempo">TAP</button>
+          <div class="daw-cell" aria-label="Click">
+            <span class="daw-label">Click</span>
+            <div class="daw-cell-row">
+              <button type="button" class="daw-mini" id="daw-click" aria-label="Toggle metronome click" aria-pressed="false" title="Click on/off (C)">CLICK</button>
+              <button type="button" class="daw-mini" id="daw-tap" aria-label="Tap tempo" title="Tap tempo">TAP</button>
+            </div>
           </div>
-          <div class="daw-group daw-group-col" aria-label="Counter">
-            <span class="daw-label">Counter · Bars | Beats</span>
+          <div class="daw-cell" aria-label="Counter">
+            <span class="daw-label">Counter</span>
             <span class="daw-counter" id="daw-counter">1 | 1 | 000</span>
             <span class="daw-counter-time" id="daw-counter-time">0:00.0 / 0:00.0</span>
           </div>
           <div class="daw-transport" role="group" aria-label="Transport">
-            <button type="button" class="daw-tbtn" id="daw-stop" aria-label="Stop and return to start">■</button>
-            <button type="button" class="daw-tbtn play" id="daw-play" aria-label="Play mix">▶</button>
-            <button type="button" class="daw-tbtn rec" id="daw-rec" aria-label="Record" aria-pressed="false">●</button>
-            <button type="button" class="daw-tbtn loop" id="daw-loop" aria-label="Toggle loop playback" aria-pressed="false">↻</button>
+            <button type="button" class="daw-tbtn" id="daw-prev" aria-label="Previous bar" title="Previous bar (←)">⏮</button>
+            <button type="button" class="daw-tbtn" id="daw-next" aria-label="Next bar" title="Next bar (→)">⏭</button>
+            <button type="button" class="daw-tbtn" id="daw-stop" aria-label="Stop and return to start" title="Stop / return to zero (0)">■</button>
+            <button type="button" class="daw-tbtn play" id="daw-play" aria-label="Play mix" title="Play / stop (Space)">▶</button>
+            <button type="button" class="daw-tbtn rec" id="daw-rec" aria-label="Record" aria-pressed="false" title="Record (R)">●</button>
+            <button type="button" class="daw-tbtn loop" id="daw-loop" aria-label="Toggle loop playback" aria-pressed="false" title="Loop on/off (L)">↻</button>
           </div>
-          <div class="daw-loopinfo" aria-label="Loop and punch ranges">
-            <div>LOOP&nbsp; <b id="daw-loop-range">—</b></div>
-            <div>PUNCH <b id="daw-punch-range">—</b></div>
+          <div class="daw-cell" aria-label="Loop locators">
+            <div class="daw-sel">START&nbsp; <b id="daw-start">1 | 1 | 000</b></div>
+            <div class="daw-sel">END&nbsp;&nbsp;&nbsp; <b id="daw-end">—</b></div>
+            <div class="daw-sel">LENGTH <b id="daw-length">—</b></div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:4px;justify-content:center">
-            <button type="button" class="daw-mini" id="daw-punch" aria-label="Toggle punch-in recording" aria-pressed="false">PUNCH</button>
+          <div class="daw-cell" aria-label="Global">
+            <span class="daw-label">Global</span>
+            <div class="daw-cell-row">
+              <button type="button" class="daw-mini" id="daw-punch" aria-label="Toggle punch-in recording" aria-pressed="false" title="Punch-in on/off">PUNCH</button>
+            </div>
             <span class="daw-status" id="daw-status">NO TAKES YET</span>
           </div>
-          <div class="daw-top-spacer"></div>
-          <div style="display:flex;flex-direction:column;gap:4px;justify-content:center">
-            <button type="button" class="daw-mini" id="daw-install" aria-label="Install SetuBro as an app">Install App</button>
-            <span class="daw-label" style="text-align:right">Monitor · <span id="daw-monitor-db">-0.9 dB</span></span>
+          <div class="daw-cell" aria-label="Monitor level">
+            <span class="daw-label">Monitor</span>
+            <span class="daw-bpm" id="daw-monitor-db" style="font-size:14px;min-width:0">-0.9 dB</span>
+            <span class="daw-label">Main out</span>
           </div>
+          <div class="daw-cell" aria-label="Workflow">
+            <span class="daw-label">Workflow</span>
+            <div class="daw-cell-row">
+              <button type="button" class="daw-mini" id="daw-install" aria-label="Install SetuBro as an app">Install</button>
+              <button type="button" class="daw-mini" data-daw-act="help" aria-label="Keyboard shortcuts help" title="Cubase shortcuts (?)">⌨ Keys</button>
+            </div>
+          </div>
+          <div class="daw-top-spacer"></div>
         </div>
 
         <div class="daw-main">
@@ -1991,21 +2168,31 @@
                 <div class="daw-lr" aria-hidden="true"><span>L</span><span>R</span></div>
               </div>
             </div>
-            <span class="daw-label">Monitor</span>
-            <div class="daw-vfader-wrap">
-              <input type="range" class="daw-vfader" id="daw-master-fader" min="0" max="1" step="0.01" value="0.9" style="--fill:#e8eaec" aria-label="Monitor level (master volume)" />
+            <span class="daw-label">Show</span>
+            <button type="button" class="daw-mini" id="daw-control-room" data-daw-act="control-room" aria-label="Toggle control room section" aria-pressed="true">CONTROL ROOM</button>
+            <button type="button" class="daw-mini" data-daw-act="cue" aria-label="Cue outputs — choose the monitor output device">CUE OUTPUTS</button>
+            <span class="daw-label">Output</span>
+            <div class="daw-strip-row">
+              <button type="button" class="daw-mini" id="daw-mono" data-daw-act="mono" aria-label="Toggle mono output" aria-pressed="false">MONO</button>
+              <button type="button" class="daw-mini" id="daw-output-mute" data-daw-act="output-mute" aria-label="Mute monitor output" aria-pressed="false">MUTE</button>
             </div>
+            <div id="daw-control-section" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:7px">
+              <button type="button" class="daw-mini" id="daw-limiter" aria-label="Toggle master limiter" aria-pressed="false">LIMITER OFF</button>
+              <span class="daw-label">Ceiling <span id="daw-limiter-val">-1.0</span> dB</span>
+              <input type="range" class="daw-range" id="daw-limiter-fader" min="-24" max="0" step="0.5" value="-1" style="--fill:#e5322d;width:100%" aria-label="Limiter threshold in decibels" />
+              <span class="daw-label">GR</span>
+              <div class="daw-gr" role="meter" aria-label="Limiter gain reduction" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="daw-gr"><div class="daw-gr-fill" id="daw-gr-fill"></div></div>
+            </div>
+            <span class="daw-label">Monitor</span>
+            <div class="daw-knob big" id="daw-monitor-knob" role="slider" tabindex="0" aria-label="Monitor level knob. Drag up or down, or use the slider below." aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" title="Monitor level — drag"></div>
+            <input type="range" class="daw-range" id="daw-master-fader" min="0" max="1" step="0.01" value="0.9" style="--fill:#e8eaec;width:100%" aria-label="Monitor level (master volume)" />
             <span class="daw-strip-vol" id="daw-master-val">90</span>
-            <button type="button" class="daw-mini" id="daw-limiter" aria-label="Toggle master limiter" aria-pressed="false">LIMITER OFF</button>
-            <span class="daw-label">Ceiling <span id="daw-limiter-val">-1.0</span> dB</span>
-            <input type="range" class="daw-range" id="daw-limiter-fader" min="-24" max="0" step="0.5" value="-1" style="--fill:#e5322d;width:100%" aria-label="Limiter threshold in decibels" />
-            <span class="daw-label">GR</span>
-            <div class="daw-gr" role="meter" aria-label="Limiter gain reduction" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="daw-gr"><div class="daw-gr-fill" id="daw-gr-fill"></div></div>
           </aside>
         </div>
 
         <div class="daw-bottom">
-          <span class="daw-rate" id="daw-rate">— kHz</span>
+          <span class="daw-rate" id="daw-rate">RATE — kHz</span>
+          <span class="daw-label">Clock&nbsp; <b style="color:var(--d-text)">INTERNAL</b></span>
           <span class="sep" aria-hidden="true"></span>
           <div class="daw-dev">
             <label class="daw-label" for="daw-device-input">IN</label>
@@ -2030,6 +2217,9 @@
           <button type="button" class="daw-mini" id="daw-export-wav" aria-label="Export mix as WAV">MIX WAV</button>
           <button type="button" class="daw-mini" id="daw-export-mp3" aria-label="Export mix as MP3">MIX MP3</button>
           <button type="button" class="daw-mini" id="daw-export-stems" aria-label="Export all tracks as stem WAV files">ALL STEMS</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" class="daw-mini" data-daw-act="help" aria-label="Keyboard shortcuts help" title="Cubase shortcuts (?)">⌨ ?</button>
+          <span class="daw-copy">© Setu</span>
         </div>
       </div>
 
@@ -2270,7 +2460,7 @@
       fxTrack: -1,          // track index with FX panel open
       importing: -1,
       selectedTrack: 0,   // DAW channel strip track
-      routingTrack: -1,   // DAW input-routing panel track, -1 = closed
+      routingTrack: 0,    // DAW input-routing panel track, -1 = closed
       stemming: -1,
       exporting: null,      // "WAV" | "MP3" | "STEMS" | null
       lastSavedAt: null     // ms timestamp of the last successful save
@@ -2625,6 +2815,10 @@
       }
       var rec = engine.rec;
       if (!rec && p.loopEnabled && p.loopEnd > p.loopStart && pos >= p.loopEnd) {
+        startPlayback(p.loopStart);
+        return;
+      }
+      if (!rec && p.loopEnabled && p.loopEnd > p.loopStart && pos >= dur && p.loopStart < dur) {
         startPlayback(p.loopStart);
         return;
       }
@@ -3034,6 +3228,7 @@
       var rec = engine.rec; // already null by now; punch job stashed below
       var job = finishRecording._job;
       finishRecording._job = null;
+      dawPushUndo(job && job.trackId === trackId ? "Punch-in take" : "Record take", trackId);
       var ctx = ensureCtx();
       state.savingTake = true;
       syncTransport();
@@ -3114,6 +3309,7 @@
       importTarget = -1;
       if (!file || idx < 0) return;
       state.importing = idx;
+      dawPushUndo("Import audio", idx);
       renderTracks();
       var ctx = ensureCtx();
       file.arrayBuffer().then(function (ab) {
@@ -3140,6 +3336,7 @@
     }
 
     function clearTrack(idx) {
+      dawPushUndo("Delete take", idx);
       var p = state.project, t = p.tracks[idx];
       delete buffers[idx];
       t.hasAudio = false; t.mimeType = null; t.durationSec = 0; t.peaks = [];
@@ -3822,14 +4019,17 @@
     function trackAction(act, idx) {
       var p = state.project, t = p.tracks[idx];
       if (act === "arm") {
+        dawPushUndo(t.armed ? "Disarm " + t.name : "Arm " + t.name);
         state.selectedTrack = idx;
         var wasArmed = t.armed;
         p.tracks.forEach(function (x) { x.armed = false; });
         t.armed = !wasArmed;
         persist(); renderTracks();
       } else if (act === "mute") {
+        dawPushUndo((t.muted ? "Unmute " : "Mute ") + t.name);
         t.muted = !t.muted; persist(); renderTracks();
       } else if (act === "solo") {
+        dawPushUndo((t.solo ? "Unsolo " : "Solo ") + t.name);
         t.solo = !t.solo; persist(); renderTracks();
       } else if (act === "edit-name") {
         state.editingTrack = idx; renderTracks();
@@ -3841,7 +4041,7 @@
         inputs.forEach(function (n) { if (n.offsetParent !== null) input = n; });
         if (!input) input = inputs[0] || null;
         var name = input ? input.value.trim() : "";
-        if (name) { t.name = name; persist(); }
+        if (name && name !== t.name) { dawPushUndo("Rename track"); t.name = name; persist(); }
         state.editingTrack = -1; renderTracks(); syncTransport();
       } else if (act === "ask-clear") {
         state.confirmingClear = idx; renderTracks();
@@ -3855,9 +4055,11 @@
       } else if (act === "fx-close") {
         state.fxTrack = -1; renderTracks();
       } else if (act === "fx-reset") {
+        dawPushUndo("Reset inserts on " + t.name);
         liveFx(idx, { eqLow: 0, eqMid: 0, eqHigh: 0, reverbMix: 0, compEnabled: false, compThreshold: -24, compRatio: 4 });
         persist(); renderTracks();
       } else if (act === "fx-comp-toggle") {
+        dawPushUndo("Compressor on " + t.name);
         liveFx(idx, { compEnabled: !t.compEnabled });
         persist(); renderTracks();
       } else if (act === "import") {
@@ -3878,7 +4080,10 @@
     var dawState = {
       pxPerSec: 20, viewDur: 32, zoom: 1,
       inputs: [], outputs: [], chanCounts: {}, probing: {},
-      routingExpanded: null, monitorLevel: 0, lastLiveDraw: 0
+      routingExpanded: null, monitorLevel: 0, lastLiveDraw: 0,
+      follow: true, snap: true, routeQuery: "",
+      outputMono: false, outputMuted: false, showControlRoom: true,
+      helpOpen: false, undoStack: [], redoStack: [], pendingUndo: null
     };
     function normalizeTracks(p) {
       if (!p || !p.tracks) return;
@@ -3924,6 +4129,114 @@
       if (!on || !(b > a)) return "—";
       return fmtTime(a) + " → " + fmtTime(b);
     }
+    function dawVolText(v) {
+      return v > 0 ? (20 * Math.log10(v)).toFixed(1) + "dB" : "-∞dB";
+    }
+    function dawBarDur() { return 240 / clamp(state.project ? state.project.bpm : 120, 30, 300); }
+    function dawLengthText(sec) {
+      var bpm = clamp(state.project ? state.project.bpm : 120, 30, 300);
+      var beats = Math.max(0, sec) / (60 / bpm);
+      var bars = Math.floor(beats / 4), beat = Math.floor(beats % 4);
+      var tick = Math.min(999, Math.floor((beats % 1) * 1000));
+      return bars + " | " + beat + " | " + String(tick).padStart(3, "0");
+    }
+    function dawSnapSec(sec, unit) {
+      if (!dawState.snap) return sec;
+      var u = unit === "beat" ? dawBarDur() / 4 : dawBarDur();
+      return Math.round(sec / u) * u;
+    }
+    /* Cubase-style cursor: the playhead can sit past the last take. */
+    function dawSeek(sec) {
+      if (!state.project || state.recording) return;
+      sec = clamp(sec, 0, Math.max(globalDuration(), dawState.viewDur));
+      if (state.playing) {
+        if (sec < globalDuration()) { startPlayback(sec); return; }
+        pausePlayback();
+      }
+      state.position = sec;
+      syncTransport();
+      drawAllWaveforms();
+    }
+    function dawSelectTrack(idx) {
+      idx = clamp(idx, 0, state.project.tracks.length - 1);
+      state.selectedTrack = idx;
+      if (state.routingTrack >= 0) state.routingTrack = idx;
+      renderDaw();
+    }
+    /* Undo/redo: snapshot the project (and the affected take's audio
+       blob) before a change, Cubase Ctrl+Z style. */
+    function dawCaptureEntry(label, audioIdx) {
+      var e = {
+        label: label,
+        project: JSON.parse(JSON.stringify(state.project)),
+        audioIdx: typeof audioIdx === "number" ? audioIdx : -1,
+        blob: null, blobPromise: null
+      };
+      if (e.audioIdx >= 0) {
+        var pid = state.project.id;
+        e.blobPromise = dbGetAudio(pid, e.audioIdx).then(function (b) {
+          e.blob = b || null;
+        }).catch(function () { e.blob = null; });
+      }
+      return e;
+    }
+    function dawPushUndo(label, audioIdx) {
+      if (!state.project) return;
+      dawState.undoStack.push(dawCaptureEntry(label, audioIdx));
+      if (dawState.undoStack.length > 30) dawState.undoStack.shift();
+      dawState.redoStack.length = 0;
+    }
+    function dawApplyEntry(e) {
+      return Promise.resolve(e.blobPromise).then(function () {
+        if (state.playing) pausePlayback();
+        state.project = JSON.parse(JSON.stringify(e.project));
+        normalizeTracks(state.project);
+        if (e.audioIdx >= 0) {
+          delete buffers[e.audioIdx];
+          var pid = state.project.id;
+          var op = e.blob ? dbPutAudio(pid, e.audioIdx, e.blob) : dbDeleteAudio(pid, e.audioIdx);
+          return op.then(function () { return persistNow(); });
+        }
+        return persistNow();
+      }).then(function () {
+        if (state.selectedTrack >= state.project.tracks.length) state.selectedTrack = 0;
+        if (state.routingTrack >= state.project.tracks.length) state.routingTrack = state.selectedTrack;
+        state.confirmingClear = -1;
+        syncAll();
+        renderTracks();
+        drawAllWaveforms();
+      });
+    }
+    function dawUndo() {
+      var e = dawState.undoStack.pop();
+      if (!e) { showNotice("Nothing to undo."); return; }
+      dawState.redoStack.push(dawCaptureEntry(e.label, e.audioIdx));
+      dawApplyEntry(e).then(function () { showNotice("Undo: " + e.label); });
+    }
+    function dawRedo() {
+      var e = dawState.redoStack.pop();
+      if (!e) { showNotice("Nothing to redo."); return; }
+      dawState.undoStack.push(dawCaptureEntry(e.label, e.audioIdx));
+      dawApplyEntry(e).then(function () { showNotice("Redo: " + e.label); });
+    }
+    /* Slider undo: capture on grab/focus, commit only if it moved. */
+    function dawBeginPendingUndo(el) {
+      if (!state.project || !el) return;
+      if (dawState.pendingUndo && dawState.pendingUndo.el === el) return;
+      dawState.pendingUndo = {
+        el: el, value: el.value,
+        entry: dawCaptureEntry(el.getAttribute("aria-label") || "Adjust")
+      };
+    }
+    function dawCommitPendingUndo(el) {
+      var pend = dawState.pendingUndo;
+      if (!pend || (el && pend.el !== el)) return;
+      dawState.pendingUndo = null;
+      if (pend.el.value === pend.value) return;
+      dawState.undoStack.push(pend.entry);
+      if (dawState.undoStack.length > 30) dawState.undoStack.shift();
+      dawState.redoStack.length = 0;
+    }
     function paintDawRange(el) {
       var min = parseFloat(el.min), max = parseFloat(el.max), v = parseFloat(el.value);
       el.style.setProperty("--pct", ((max > min ? (v - min) / (max - min) : 0) * 100) + "%");
@@ -3934,7 +4247,7 @@
     function dawHeadHTML(t, idx) {
       var sel = state.selectedTrack === idx;
       var h = '<div class="daw-head' + (sel ? " sel" : "") + (t.armed ? " armed" : "") + '" style="--tc:' + t.color + '" data-daw-head="' + idx + '">';
-      h += '<div class="daw-head-row1">';
+      h += '<div class="daw-head-title">';
       if (state.editingTrack === idx) {
         h += '<input class="daw-name-input" data-name-input="' + idx + '" aria-label="Rename ' + esc(t.name) + '" value="' + esc(t.name) + '" maxlength="40" />';
         h += '<button type="button" class="daw-hbtn" data-daw-act="save-name" data-idx="' + idx + '" aria-label="Save track name">✓</button>';
@@ -3947,21 +4260,22 @@
         h += '<button type="button" class="daw-hbtn solo' + (t.solo ? " on" : "") + '" data-daw-act="solo" data-idx="' + idx + '" aria-label="Solo ' + esc(t.name) + '" aria-pressed="' + t.solo + '">S</button>';
         h += '<button type="button" class="daw-hbtn mute' + (t.muted ? " on" : "") + '" data-daw-act="mute" data-idx="' + idx + '" aria-label="Mute ' + esc(t.name) + '" aria-pressed="' + t.muted + '">M</button>';
       }
-      h += '</div>';
-      h += '<div class="daw-head-row2">';
-      h += '<button type="button" class="daw-head-in" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + ': ' + esc(trackInputLabel(t)) + '. Click to change.">IN&nbsp; ' + esc(trackInputLabel(t, true)) + '</button>';
-      h += '<button type="button" class="daw-mini" data-daw-act="fx" data-idx="' + idx + '" aria-label="Inserts for ' + esc(t.name) + '">FX</button>';
-      h += '<button type="button" class="daw-mini" data-daw-act="import" data-idx="' + idx + '" aria-label="Import audio into ' + esc(t.name) + '"' + (state.importing === idx || state.recording ? " disabled" : "") + '>Import</button>';
-      h += '<button type="button" class="daw-mini" data-daw-act="stem" data-idx="' + idx + '" aria-label="Export ' + esc(t.name) + ' as stem WAV"' + (!t.hasAudio || state.stemming === idx || state.recording ? " disabled" : "") + '>Stem</button>';
-      h += '</div>';
-      h += '<div class="daw-head-row3">';
+      h += '</div><div class="daw-head-body">';
+      h += '<div class="daw-head-meta">VIEW&nbsp; <b>CLIPS</b><br>AUTO&nbsp; <span class="read">READ</span><br>MODE&nbsp; <b>TEMPO</b></div>';
+      h += '<div class="daw-head-right">';
+      h += '<div style="display:flex;gap:6px">';
       h += '<div class="daw-head-fader"><span class="daw-label">Vol</span>' +
         '<input type="range" class="daw-range" data-daw-vol="' + idx + '" min="0" max="1" step="0.01" value="' + t.volume + '" style="--fill:' + t.color + '" aria-label="Volume for ' + esc(t.name) + '" />' +
-        '<span class="daw-fx-val" data-daw-val="vol-' + idx + '">' + Math.round(t.volume * 100) + '</span></div>';
+        '<span class="daw-fx-val" data-daw-val="vol-' + idx + '">' + dawVolText(t.volume) + '</span></div>';
       h += '<div class="daw-head-fader"><span class="daw-label">Pan</span>' +
         '<input type="range" class="daw-range" data-daw-pan="' + idx + '" min="-1" max="1" step="0.01" value="' + t.pan + '" style="--fill:' + t.color + '" aria-label="Pan for ' + esc(t.name) + '" />' +
         '<span class="daw-fx-val" data-daw-val="pan-' + idx + '">' + fmtPan(t.pan) + '</span></div>';
-      h += '</div></div>';
+      h += '</div>';
+      h += '<div style="display:flex;gap:4px;align-items:center">';
+      h += '<button type="button" class="daw-head-in" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + ': ' + esc(trackInputLabel(t)) + '. Click to change.">IN&nbsp; ' + esc(trackInputLabel(t, true)) + '</button>';
+      h += '<span class="daw-label" style="white-space:nowrap">OUT <b style="color:var(--d-dim)">MAIN</b></span>';
+      h += '<button type="button" class="daw-mini" data-daw-act="fx" data-idx="' + idx + '" aria-label="Inserts for ' + esc(t.name) + '">FX</button>';
+      h += '</div></div></div></div>';
       return h;
     }
     function dawCenterHTML() {
@@ -3976,7 +4290,7 @@
           mh += '<div class="daw-fader-zone">' + dawScaleHTML() +
             '<div class="daw-vmeter" role="meter" aria-label="Output level for ' + esc(t.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daw-vmeter-fill" id="daw-mix-meter-' + idx + '"></div></div>' +
             '<div class="daw-vfader-wrap"><input type="range" class="daw-vfader" data-daw-vol="' + idx + '" min="0" max="1" step="0.01" value="' + t.volume + '" style="--fill:' + t.color + '" aria-label="Volume fader for ' + esc(t.name) + '" /></div></div>';
-          mh += '<span class="daw-strip-vol" data-daw-val="vol-' + idx + '">' + Math.round(t.volume * 100) + '</span>';
+          mh += '<span class="daw-strip-vol" data-daw-val="vol-' + idx + '">' + dawVolText(t.volume) + '</span>';
           mh += '<div class="daw-head-fader" style="width:100%"><span class="daw-label">Pan</span>' +
             '<input type="range" class="daw-range" data-daw-pan="' + idx + '" min="-1" max="1" step="0.01" value="' + t.pan + '" style="--fill:' + t.color + '" aria-label="Pan for ' + esc(t.name) + '" />' +
             '<span class="daw-fx-val" data-daw-val="pan-' + idx + '">' + fmtPan(t.pan) + '</span></div>';
@@ -3995,37 +4309,68 @@
       }
       var bpm = clamp(p.bpm, 30, 300);
       var beatDur = 60 / bpm, barDur = beatDur * 4;
-      var routingW = state.routingTrack >= 0 ? 248 : 0;
-      var centerW = Math.max(340, window.innerWidth - 172 - 92 - 286 - routingW - 4);
+      var routingW = state.routingTrack >= 0 ? 232 : 0;
+      var headersW = window.innerWidth < 1400 ? 262 : 286;
+      var centerW = Math.max(340, window.innerWidth - 158 - 96 - headersW - routingW - 4);
       var viewDur = Math.max(16 * barDur, globalDuration() * 1.08 + barDur) / dawState.zoom;
       var px = centerW / viewDur;
       dawState.pxPerSec = px; dawState.viewDur = viewDur;
       var contentW = Math.ceil(viewDur * px);
       var beatPx = beatDur * px, barPx = barDur * px;
+      var gridBg = "background-image:" +
+        "linear-gradient(90deg, rgba(255,255,255,0.13) 1px, rgba(255,255,255,0) 1px)," +
+        "linear-gradient(90deg, rgba(255,255,255,0.045) 1px, rgba(255,255,255,0) 1px);" +
+        "background-size:" + barPx + "px 100%, " + beatPx + "px 100%;";
       var h = '<div class="daw-tl"><div class="daw-headers">';
-      h += '<div class="daw-headers-top"><b>TRACKS</b><span>IN = input routing · I = input monitor</span></div>';
+      h += '<div class="daw-ruler-labels">' +
+        '<div style="height:20px">LOOP</div>' +
+        '<div style="height:20px">BARS | BEATS <span style="flex:1"></span>' +
+          '<button type="button" class="daw-mini' + (dawState.snap ? " on" : "") + '" data-daw-act="snap" aria-label="Toggle snap to grid" aria-pressed="' + dawState.snap + '" title="Snap locators to bars, cursor to beats">SNAP</button>' +
+          '<span class="daw-label">GRID 1/4</span></div>' +
+        '<div style="height:18px">MIN:SEC</div>' +
+        '<div style="height:18px">TEMPO</div>' +
+        '<div style="height:16px">SIGNATURE</div>' +
+        '<div style="height:16px">MARKERS</div></div>';
+      h += '<div class="daw-tracks-bar">TRACKS<span style="flex:1"></span><span class="daw-label">IN = input · I = monitor · ? = keys</span></div>';
+      h += '<div class="daw-inst-head">INSTRUMENT<span style="flex:1"></span><span style="font-weight:600;letter-spacing:0">VIEW NOTES · AUTO READ</span></div>';
       p.tracks.forEach(function (t, idx) { h += dawHeadHTML(t, idx); });
+      h += '<div class="daw-main-head">MAIN<span style="flex:1"></span><span style="font-weight:600;letter-spacing:0">VOL ' +
+        dawVolText(p.masterVolume) + ' · OUT MAIN L/R</span></div>';
       h += '</div><div class="daw-scroll" id="daw-scroll"><div class="daw-tl-content" id="daw-tl-content" style="width:' + contentW + 'px">';
-      /* Ruler: bars|beats on top, minutes:seconds below, tempo row. */
-      h += '<div class="daw-ruler" id="daw-ruler" role="slider" tabindex="0" aria-label="Timeline ruler. Click to move the playhead." aria-valuemin="0" aria-valuemax="' + Math.round(viewDur) + '" aria-valuenow="' + Math.round(dawPos()) + '">';
+      /* Ruler rows: LOOP locators, bars, time, tempo, signature, markers. */
+      h += '<div class="daw-ruler" id="daw-ruler" role="slider" tabindex="0" aria-label="Timeline ruler. Click to move the playhead, drag the LOOP row to set loop locators." aria-valuemin="0" aria-valuemax="' + Math.round(viewDur) + '" aria-valuenow="' + Math.round(dawPos()) + '">';
+      h += '<div class="daw-ruler-row loop" data-daw-looprow="1" title="Drag to set loop locators (L toggles loop)">';
+      if (p.loopEnd > p.loopStart) {
+        h += '<div class="daw-loop-region" style="left:' + (p.loopStart * px) + 'px;width:' + Math.max(2, (p.loopEnd - p.loopStart) * px) + 'px"></div>';
+      }
+      if (p.punchEnabled && p.punchOut > p.punchIn) {
+        h += '<div class="daw-punch-region" style="left:' + (p.punchIn * px) + 'px;width:' + Math.max(2, (p.punchOut - p.punchIn) * px) + 'px"></div>';
+      }
+      h += '</div><div class="daw-ruler-row bars">';
       var barEvery = barPx >= 34 ? 1 : barPx >= 18 ? 2 : 4;
       for (var b = 0; b * barDur <= viewDur; b++) {
         if (b % barEvery === 0) {
           h += '<span class="daw-ruler-bar" style="left:' + (b * barDur * px) + 'px">' + (b + 1) + '</span>';
         }
       }
+      h += '</div><div class="daw-ruler-row minsec">';
       var steps = [1, 2, 5, 10, 15, 30, 60, 120];
       var stepSec = 120;
       for (var si = 0; si < steps.length; si++) { if (steps[si] * px >= 72) { stepSec = steps[si]; break; } }
       for (var ts = 0; ts <= viewDur; ts += stepSec) {
         h += '<span class="daw-ruler-time" style="left:' + (ts * px) + 'px">' + Math.floor(ts / 60) + ":" + String(Math.floor(ts % 60)).padStart(2, "0") + '</span>';
       }
-      h += '<span class="daw-ruler-tempo">BARS | BEATS · MIN:SEC</span></div>';
+      h += '</div><div class="daw-ruler-row tempo"><span class="daw-ruler-tempo">' + Number(p.bpm).toFixed(2) + '</span></div>';
+      h += '<div class="daw-ruler-row sig"><span class="daw-ruler-tempo">4/4</span></div>';
+      h += '<div class="daw-ruler-row markers">';
+      if (p.loopEnd > p.loopStart) {
+        h += '<span class="daw-ruler-tempo" style="left:' + (p.loopStart * px + 3) + 'px;color:var(--d-amber)">▼ L</span>';
+        h += '<span class="daw-ruler-tempo" style="left:' + Math.max(0, p.loopEnd * px - 24) + 'px;color:var(--d-amber)">R ▼</span>';
+      }
+      h += '</div></div>';
+      h += '<div class="daw-tracks-bar" style="background:#1e2022"></div>';
+      h += '<div class="daw-inst-lane" style="' + gridBg + '"></div>';
       var solo = anySolo();
-      var gridBg = "background-image:" +
-        "linear-gradient(90deg, rgba(255,255,255,0.13) 1px, rgba(255,255,255,0) 1px)," +
-        "linear-gradient(90deg, rgba(255,255,255,0.045) 1px, rgba(255,255,255,0) 1px);" +
-        "background-size:" + barPx + "px 100%, " + beatPx + "px 100%;";
       p.tracks.forEach(function (t, idx) {
         var live = t.armed && state.recording;
         h += '<div class="daw-lane' + (state.selectedTrack === idx ? " sel" : "") + '" data-daw-lane="' + idx + '" style="' + gridBg + '">';
@@ -4036,18 +4381,19 @@
             '<canvas data-daw-live-canvas="1"></canvas></div>';
         } else if (t.hasAudio) {
           h += '<div class="daw-clip' + (isAudible(t, solo) ? "" : " dim") + '" style="--tc:' + t.color + ';width:' + Math.max(3, (t.durationSec || 0) * px) + 'px">' +
-            '<span class="daw-clip-name">' + esc(t.name) + '</span>' +
+            '<span class="daw-clip-name">' + esc(t.name) + ' · ' + fmtTime(t.durationSec || 0) + '</span>' +
             '<canvas data-daw-clip="' + idx + '"></canvas></div>';
         } else {
-          h += '<span class="daw-lane-empty">' + (t.armed ? "Armed — press ● record, or Import" : "No take yet") + '</span>';
+          h += '<span class="daw-lane-empty">' + (t.armed ? "Armed — press R to record, or Import" : "No take yet") + '</span>';
         }
         h += '</div>';
       });
+      h += '<div class="daw-main-lane" style="' + gridBg + '"></div>';
       if (p.loopEnabled && p.loopEnd > p.loopStart) {
-        h += '<div class="daw-region loop" style="left:' + (p.loopStart * px) + 'px;width:' + ((p.loopEnd - p.loopStart) * px) + 'px"></div>';
+        h += '<div class="daw-region loop" style="top:158px;left:' + (p.loopStart * px) + 'px;width:' + ((p.loopEnd - p.loopStart) * px) + 'px"></div>';
       }
       if (p.punchEnabled && p.punchOut > p.punchIn) {
-        h += '<div class="daw-region punch" style="left:' + (p.punchIn * px) + 'px;width:' + ((p.punchOut - p.punchIn) * px) + 'px"></div>';
+        h += '<div class="daw-region punch" style="top:158px;left:' + (p.punchIn * px) + 'px;width:' + ((p.punchOut - p.punchIn) * px) + 'px"></div>';
       }
       h += '<div class="daw-playhead" id="daw-playhead" style="left:' + (dawPos() * px) + 'px"></div>';
       h += '</div></div></div>';
@@ -4061,39 +4407,44 @@
     function dawStripHTML() {
       var idx = clamp(state.selectedTrack, 0, state.project.tracks.length - 1);
       var t = state.project.tracks[idx];
-      var h = '<div class="daw-strip-title" style="box-shadow:inset 0 3px 0 ' + t.color + '">' + esc(t.name) + '</div>';
-      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Input</span><span class="daw-label">' + (t.hasAudio ? fmtTime(t.durationSec || 0) : "empty") + '</span></div>';
+      var h = '<div class="daw-sec" style="border-top:none;padding-top:0"><div class="daw-sec-head"><span class="daw-label">Input</span><span class="daw-label">' + esc(t.name) + ' · ' + (t.hasAudio ? fmtTime(t.durationSec || 0) : "empty") + '</span></div>';
       h += '<button type="button" class="daw-input-btn" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + '">' + esc(trackInputLabel(t)) + '</button>';
-      h += '<div class="daw-strip-row">' +
-        '<button type="button" class="daw-mini' + (t.armed ? " on-red" : "") + '" data-daw-act="arm" data-idx="' + idx + '" aria-pressed="' + t.armed + '">● ARM</button>' +
-        '<button type="button" class="daw-mini' + (t.monitor ? " on" : "") + '" data-daw-act="monitor" data-idx="' + idx + '" aria-pressed="' + t.monitor + '">I MONITOR</button></div>';
       h += '<div class="daw-gr" style="margin-top:6px" role="meter" aria-label="Input level for ' + esc(t.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="daw-strip-in"><div class="daw-gr-fill" id="daw-strip-in-fill" style="background:linear-gradient(90deg,#2ea86a,#3ddc84,#ffb020,#e5322d)"></div></div>';
+      h += '</div>';
+      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Unison</span></div>';
+      h += '<button type="button" class="daw-slot' + (t.monitor ? " on" : "") + '" data-daw-act="monitor" data-idx="' + idx + '" aria-pressed="' + t.monitor + '" aria-label="Input monitor for ' + esc(t.name) + '">I MONITOR ' + (t.monitor ? "ON" : "OFF") + '</button></div>';
+      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Record FX</span></div>';
+      h += '<button type="button" class="daw-slot' + (t.compEnabled ? " on" : "") + '" data-daw-act="fx-comp-toggle" data-idx="' + idx + '" aria-pressed="' + t.compEnabled + '" aria-label="Compressor insert on ' + esc(t.name) + '">COMPRESSOR ' + (t.compEnabled ? "ON" : "OFF") + '</button>';
+      h += dawFxRow("Thresh", "compThreshold", idx, -60, 0, 1, t.compThreshold, Math.round(t.compThreshold) + " dB");
+      h += dawFxRow("Ratio", "compRatio", idx, 1, 20, 0.5, t.compRatio, t.compRatio.toFixed(1) + ":1");
+      h += '</div>';
+      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Tape</span></div>';
+      h += dawFxRow("Reverb", "reverbMix", idx, 0, 1, 0.01, t.reverbMix, Math.round(t.reverbMix * 100) + "%");
       h += '</div>';
       h += '<div class="daw-sec" id="daw-inserts"><div class="daw-sec-head"><span class="daw-label">Inserts</span>' +
         '<button type="button" class="daw-mini" data-daw-act="fx-reset" data-idx="' + idx + '" aria-label="Reset inserts on ' + esc(t.name) + '">Reset</button></div>';
       h += dawFxRow("EQ Low", "eqLow", idx, -15, 15, 0.5, t.eqLow, fmtDb(t.eqLow));
       h += dawFxRow("EQ Mid", "eqMid", idx, -15, 15, 0.5, t.eqMid, fmtDb(t.eqMid));
       h += dawFxRow("EQ High", "eqHigh", idx, -15, 15, 0.5, t.eqHigh, fmtDb(t.eqHigh));
-      h += dawFxRow("Reverb", "reverbMix", idx, 0, 1, 0.01, t.reverbMix, Math.round(t.reverbMix * 100) + "%");
-      h += '<div class="daw-strip-row"><span class="daw-label" style="align-self:center">Compressor</span>' +
-        '<button type="button" class="daw-mini' + (t.compEnabled ? " on" : "") + '" data-daw-act="fx-comp-toggle" data-idx="' + idx + '" aria-pressed="' + t.compEnabled + '">' + (t.compEnabled ? "ON" : "OFF") + '</button></div>';
-      h += dawFxRow("Thresh", "compThreshold", idx, -60, 0, 1, t.compThreshold, Math.round(t.compThreshold) + " dB");
-      h += dawFxRow("Ratio", "compRatio", idx, 1, 20, 0.5, t.compRatio, t.compRatio.toFixed(1) + ":1");
       h += '</div>';
+      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Sends</span></div>';
+      h += '<div class="daw-strip-row" style="margin-top:0">' +
+        '<button type="button" class="daw-mini" data-daw-act="import" data-idx="' + idx + '"' + (state.importing === idx || state.recording ? " disabled" : "") + '>Import</button>' +
+        '<button type="button" class="daw-mini" data-daw-act="stem" data-idx="' + idx + '"' + (!t.hasAudio || state.stemming === idx || state.recording ? " disabled" : "") + '>Stem</button></div></div>';
+      h += '<div class="daw-sec"><button type="button" class="daw-slot' + (dawState.follow ? " on-green" : "") + '" data-daw-act="follow" aria-pressed="' + dawState.follow + '" aria-label="Follow playhead" title="Follow playhead (F)">READ · FOLLOW ' + (dawState.follow ? "ON" : "OFF") + '</button></div>';
       h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Pan</span><span class="daw-fx-val" data-daw-val="pan-' + idx + '">' + fmtPan(t.pan) + '</span></div>';
+      h += '<div class="daw-knob daw-pan-knob" data-daw-pan-knob="' + idx + '" style="--rot:' + Math.round(t.pan * 135) + 'deg" role="slider" tabindex="0" aria-label="Pan knob for ' + esc(t.name) + '. Drag up or down, or use the slider below." aria-valuemin="-100" aria-valuemax="100" aria-valuenow="' + Math.round(t.pan * 100) + '" title="Pan — drag"></div>';
       h += '<input type="range" class="daw-range" data-daw-pan="' + idx + '" min="-1" max="1" step="0.01" value="' + t.pan + '" style="--fill:' + t.color + ';width:100%" aria-label="Pan for ' + esc(t.name) + '" />';
       h += '<div class="daw-strip-row">' +
-        '<button type="button" class="daw-mini' + (t.solo ? " on" : "") + '" data-daw-act="solo" data-idx="' + idx + '" aria-pressed="' + t.solo + '">SOLO</button>' +
-        '<button type="button" class="daw-mini' + (t.muted ? " on" : "") + '" data-daw-act="mute" data-idx="' + idx + '" aria-pressed="' + t.muted + '">MUTE</button></div>';
+        '<button type="button" class="daw-mini' + (t.armed ? " on-red" : "") + '" data-daw-act="arm" data-idx="' + idx + '" aria-pressed="' + t.armed + '" aria-label="Arm ' + esc(t.name) + '">●</button>' +
+        '<button type="button" class="daw-mini' + (t.monitor ? " on" : "") + '" data-daw-act="monitor" data-idx="' + idx + '" aria-pressed="' + t.monitor + '" aria-label="Input monitor ' + esc(t.name) + '">I</button>' +
+        '<button type="button" class="daw-mini' + (t.solo ? " on" : "") + '" data-daw-act="solo" data-idx="' + idx + '" aria-pressed="' + t.solo + '" aria-label="Solo ' + esc(t.name) + '">S</button>' +
+        '<button type="button" class="daw-mini' + (t.muted ? " on" : "") + '" data-daw-act="mute" data-idx="' + idx + '" aria-pressed="' + t.muted + '" aria-label="Mute ' + esc(t.name) + '">M</button></div>';
       h += '</div>';
       h += '<div class="daw-sec"><div class="daw-fader-zone">' + dawScaleHTML() +
         '<div class="daw-vmeter" role="meter" aria-label="Output level for ' + esc(t.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daw-vmeter-fill" id="daw-strip-meter-fill"></div></div>' +
         '<div class="daw-vfader-wrap"><input type="range" class="daw-vfader" data-daw-vol="' + idx + '" min="0" max="1" step="0.01" value="' + t.volume + '" style="--fill:' + t.color + '" aria-label="Volume fader for ' + esc(t.name) + '" /></div></div>';
-      h += '<div class="daw-strip-vol"><span data-daw-val="vol-' + idx + '">' + Math.round(t.volume * 100) + '</span></div></div>';
-      h += '<div class="daw-strip-row">' +
-        '<button type="button" class="daw-mini" data-daw-act="import" data-idx="' + idx + '"' + (state.importing === idx || state.recording ? " disabled" : "") + '>Import</button>' +
-        '<button type="button" class="daw-mini" data-daw-act="stem" data-idx="' + idx + '"' + (!t.hasAudio || state.stemming === idx || state.recording ? " disabled" : "") + '>Stem</button>' +
-        '<button type="button" class="daw-mini" data-daw-act="edit-name" data-idx="' + idx + '">Rename</button></div>';
+      h += '<div class="daw-strip-vol"><span data-daw-val="vol-' + idx + '">' + dawVolText(t.volume) + '</span></div></div>';
       if (t.hasAudio) {
         if (state.confirmingClear === idx) {
           h += '<div class="daw-strip-row"><button type="button" class="daw-mini on-red" data-daw-act="confirm-clear" data-idx="' + idx + '">Delete take?</button>' +
@@ -4102,41 +4453,56 @@
           h += '<div class="daw-strip-row"><button type="button" class="daw-mini" data-daw-act="ask-clear" data-idx="' + idx + '">Delete take</button></div>';
         }
       }
+      h += '<button type="button" class="daw-strip-tab" data-daw-act="edit-name" data-idx="' + idx + '" aria-label="Rename ' + esc(t.name) + '">TRACK · ' + esc(t.name) + '</button>';
       return h;
     }
     function dawRoutingHTML() {
-      var idx = state.routingTrack;
+      var idx = state.routingTrack >= 0 ? state.routingTrack : state.selectedTrack;
       var t = state.project.tracks[idx];
+      var q = (dawState.routeQuery || "").trim().toLowerCase();
       var h = '<div class="daw-routing-head"><span class="grow">TRACK: INPUT</span>' +
         '<button type="button" class="daw-hbtn" data-daw-act="routing-close" aria-label="Close input routing">×</button></div>';
       h += '<div class="daw-routing-body">';
-      h += '<div class="daw-routing-current"><span class="daw-label">Apply to</span><br><b>' + esc(t.name) + '</b>' +
-        '<br><span class="daw-label">Current</span><br><span class="cur">' + esc(trackInputLabel(t)) + '</span></div>';
-      h += '<p class="daw-label" style="margin:0 0 4px">Routing · Input</p>';
-      var devices = [{ deviceId: "", label: "Follow global IN (" + globalInputLabel() + ")" }]
+      h += '<input type="search" class="daw-route-search" id="daw-route-search" placeholder="Search inputs…" aria-label="Search inputs" value="' + esc(dawState.routeQuery || "") + '" />';
+      h += '<p class="daw-label" style="margin:12px 0 2px">Apply to</p>';
+      h += '<div class="daw-apply-row"><span class="daw-label">Tracks</span><b>SELECTED · ' + esc(t.name) + '</b></div>';
+      h += '<div class="daw-apply-row"><span class="daw-label">Routing</span><b>INPUT</b></div>';
+      h += '<p class="daw-label" style="margin:14px 0 2px">Routing</p>';
+      h += '<div class="daw-routing-current" style="margin-bottom:4px"><span class="daw-label">Current</span>' +
+        '<div style="display:flex;align-items:center;gap:6px"><span class="cur" style="flex:1;min-width:0">' + esc(trackInputLabel(t)) + '</span>' +
+        ((t.inputDeviceId || t.inputChannel) ? '<button type="button" class="daw-hbtn" data-daw-act="routing-clear" aria-label="Clear routing, follow the global IN device">×</button>' : "") +
+        '</div></div>';
+      var groups = [{ deviceId: "", label: "Default input (" + globalInputLabel() + ")", letter: "" }]
         .concat(dawState.inputs.map(function (d, i) {
-          return { deviceId: d.deviceId, label: d.label || ("Input " + (i + 1)) };
+          return {
+            deviceId: d.deviceId,
+            label: d.label || ("Input " + (i + 1)),
+            letter: String.fromCharCode(65 + i) + " "
+          };
         }));
-      devices.forEach(function (d) {
-        var isSel = (t.inputDeviceId || "") === d.deviceId;
-        var expanded = dawState.routingExpanded === d.deviceId;
-        h += '<button type="button" class="daw-route-dev' + (isSel ? " sel" : "") + '" data-daw-route-dev="' + esc(d.deviceId) + '" data-daw-route-label="' + esc(d.label) + '" aria-expanded="' + expanded + '">' +
-          '<span aria-hidden="true">' + (expanded ? "▾" : "▸") + '</span><span class="grow">' + esc(d.label) + '</span>' +
-          (isSel ? '<span aria-hidden="true">●</span>' : "") + '</button>';
-        if (expanded) {
-          var chans = dawState.chanCounts[d.deviceId];
-          h += '<div class="daw-route-chans">';
-          h += '<button type="button" class="daw-route-chan' + (isSel && t.inputChannel === 0 ? " sel" : "") + '" data-daw-route-chan="0" data-daw-route-dev2="' + esc(d.deviceId) + '" data-daw-route-label2="' + esc(d.label) + '">STEREO 1–2</button>';
-          var n = chans || 2;
-          for (var c = 1; c <= n; c++) {
-            h += '<button type="button" class="daw-route-chan' + (isSel && t.inputChannel === c ? " sel" : "") + '" data-daw-route-chan="' + c + '" data-daw-route-dev2="' + esc(d.deviceId) + '" data-daw-route-label2="' + esc(d.label) + '">CH ' + c + ' (mono)</button>';
-          }
-          if (!chans && d.deviceId) {
-            h += '<p class="daw-routing-note">' + (dawState.probing[d.deviceId] ? "Detecting channels…" : "Channels detect automatically — a multichannel interface lists every input here.") + '</p>';
-          }
-          h += '</div>';
+      var shown = 0;
+      groups.forEach(function (g) {
+        var chans = g.deviceId ? (dawState.chanCounts[g.deviceId] || 2) : 2;
+        var rows = [{ chan: 0, name: g.letter + "STEREO 1–2" }];
+        for (var c = 1; c <= chans; c++) rows.push({ chan: c, name: g.letter + "CH " + c + " (mono)" });
+        var visible = rows.filter(function (r) {
+          return !q || (g.label + " " + r.name).toLowerCase().indexOf(q) >= 0;
+        });
+        if (!visible.length) return;
+        shown += visible.length;
+        h += '<p class="daw-route-devlabel" title="' + esc(g.label) + '">' + esc(g.label) + '</p>';
+        visible.forEach(function (r) {
+          var isSel = (t.inputDeviceId || "") === g.deviceId && t.inputChannel === r.chan;
+          h += '<button type="button" class="daw-route-chan' + (isSel ? " sel" : "") + '" data-daw-route-chan="' + r.chan +
+            '" data-daw-route-dev2="' + esc(g.deviceId) + '" data-daw-route-label2="' + esc(g.label) +
+            '" aria-pressed="' + isSel + '" title="' + esc(g.label + " · " + r.name) + '"><span>' + esc(r.name) + '</span>' +
+            (isSel ? '<span aria-hidden="true">●</span>' : "") + '</button>';
+        });
+        if (g.deviceId && !dawState.chanCounts[g.deviceId]) {
+          h += '<p class="daw-routing-note">' + (dawState.probing[g.deviceId] ? "Detecting channels…" : "Channels detect automatically — a multichannel interface lists every input here.") + '</p>';
         }
       });
+      if (!shown) h += '<p class="daw-routing-note">No inputs match “' + esc(dawState.routeQuery) + '”.</p>';
       if (!dawState.inputs.length) {
         h += '<p class="daw-routing-note">No input devices listed yet. Allow microphone access and your sound card / interface inputs appear here.</p>';
       }
@@ -4179,6 +4545,9 @@
       if (!state.project || !$("daw")) return;
       var p = state.project;
       normalizeTracks(p);
+      if (window.innerWidth >= 1024 && !engine.ctx) {
+        try { ensureCtx(); } catch (e) { /* rate stays — until audio is allowed */ }
+      }
       if (state.selectedTrack < 0 || state.selectedTrack >= p.tracks.length) state.selectedTrack = 0;
       var scrollEl = $("daw-scroll");
       var keepScroll = scrollEl ? scrollEl.scrollLeft : 0;
@@ -4192,8 +4561,14 @@
       $("daw-loop").setAttribute("aria-pressed", String(p.loopEnabled));
       $("daw-punch").classList.toggle("on-red", p.punchEnabled);
       $("daw-punch").setAttribute("aria-pressed", String(p.punchEnabled));
-      $("daw-loop-range").textContent = dawRangeText(p.loopStart, p.loopEnd, p.loopEnabled);
-      $("daw-punch-range").textContent = dawRangeText(p.punchIn, p.punchOut, p.punchEnabled);
+      var hasLocators = p.loopEnd > p.loopStart;
+      $("daw-start").textContent = hasLocators ? dawCounterText(p.loopStart) : "1 | 1 | 000";
+      $("daw-end").textContent = hasLocators ? dawCounterText(p.loopEnd) : "—";
+      $("daw-length").textContent = hasLocators ? dawLengthText(p.loopEnd - p.loopStart) : "—";
+      $("daw-prev").disabled = state.recording;
+      $("daw-next").disabled = state.recording;
+      var helpEl = $("daw-help");
+      if (helpEl) helpEl.hidden = !dawState.helpOpen;
       var playBtn = $("daw-play");
       playBtn.textContent = state.playing ? "❚❚" : "▶";
       playBtn.classList.toggle("on", state.playing);
@@ -4232,7 +4607,18 @@
       if (document.activeElement !== lf) lf.value = p.limiterThreshold;
       paintDawRange(lf);
       $("daw-limiter-val").textContent = Number(p.limiterThreshold).toFixed(1);
-      $("daw-rate").textContent = engine.ctx ? (engine.ctx.sampleRate / 1000) + " kHz" : "— kHz";
+      $("daw-rate").textContent = engine.ctx ? "RATE " + (engine.ctx.sampleRate / 1000) + " kHz" : "RATE — kHz";
+      var knob = $("daw-monitor-knob");
+      if (knob) {
+        knob.style.setProperty("--rot", Math.round(-135 + p.masterVolume * 270) + "deg");
+        knob.setAttribute("aria-valuenow", String(Math.round(p.masterVolume * 100)));
+      }
+      var monoBtn = $("daw-mono"), muteBtn = $("daw-output-mute"), crBtn = $("daw-control-room");
+      if (monoBtn) { monoBtn.classList.toggle("on", dawState.outputMono); monoBtn.setAttribute("aria-pressed", String(dawState.outputMono)); }
+      if (muteBtn) { muteBtn.classList.toggle("on-red", dawState.outputMuted); muteBtn.setAttribute("aria-pressed", String(dawState.outputMuted)); }
+      if (crBtn) { crBtn.classList.toggle("on", dawState.showControlRoom); crBtn.setAttribute("aria-pressed", String(dawState.showControlRoom)); }
+      var crSection = $("daw-control-section");
+      if (crSection) crSection.style.display = dawState.showControlRoom ? "flex" : "none";
       var saveText = $("save-status-text");
       if (saveText) $("daw-save-text").textContent = saveText.textContent;
       /* Main columns */
@@ -4240,6 +4626,9 @@
       if (state.routingTrack >= 0 && p.tracks[state.routingTrack]) {
         routing.hidden = false;
         routing.innerHTML = dawRoutingHTML();
+        /* Once permission is granted (labels present), probe every
+           interface so the list shows its real channel count. */
+        dawState.inputs.forEach(function (d) { if (d.label) probeChannels(d.deviceId); });
       } else {
         routing.hidden = true;
         routing.innerHTML = "";
@@ -4290,7 +4679,7 @@
         var x = pos * dawState.pxPerSec;
         ph.style.left = x + "px";
         var sc = $("daw-scroll");
-        if (sc && (state.playing || state.recording)) {
+        if (sc && dawState.follow && (state.playing || state.recording)) {
           if (x > sc.scrollLeft + sc.clientWidth - 48) sc.scrollLeft = Math.max(0, x - 90);
           else if (x < sc.scrollLeft) sc.scrollLeft = Math.max(0, x - 90);
         }
@@ -4443,6 +4832,7 @@
       });
     }
     function assignInput(idx, deviceId, label, channel) {
+      dawPushUndo("Input routing");
       var t = state.project.tracks[idx];
       t.inputDeviceId = deviceId || "";
       t.inputLabel = deviceId ? label : "";
@@ -4472,9 +4862,56 @@
       });
     }
     function dawAction(act, idx) {
-      if (idx >= 0) state.selectedTrack = idx;
+      if (act === "help") { dawState.helpOpen = !dawState.helpOpen; renderDaw(); return; }
+      if (act === "help-close") { dawState.helpOpen = false; renderDaw(); return; }
+      if (act === "follow") {
+        dawState.follow = !dawState.follow;
+        showNotice("Follow playhead " + (dawState.follow ? "on" : "off") + " (F).");
+        renderDaw(); return;
+      }
+      if (act === "snap") {
+        dawState.snap = !dawState.snap;
+        showNotice("Snap " + (dawState.snap ? "on — locators to bars, cursor to beats" : "off") + ".");
+        renderDaw(); return;
+      }
+      if (act === "control-room") { dawState.showControlRoom = !dawState.showControlRoom; renderDaw(); return; }
+      if (act === "cue") {
+        var outSel = $("daw-device-output");
+        if (outSel) outSel.focus();
+        showNotice("Cue / monitor output — pick the OUT device in the bottom bar.");
+        return;
+      }
+      if (act === "mono") {
+        dawState.outputMono = !dawState.outputMono;
+        if (engine.master) {
+          try {
+            engine.master.channelCountMode = "explicit";
+            engine.master.channelInterpretation = "speakers";
+            engine.master.channelCount = dawState.outputMono ? 1 : 2;
+          } catch (e) { /* browser refused; button state still tracks intent */ }
+        }
+        showNotice("Monitor output " + (dawState.outputMono ? "mono" : "stereo") + ".");
+        renderDaw(); return;
+      }
+      if (act === "output-mute") {
+        dawState.outputMuted = !dawState.outputMuted;
+        if (engine.master && engine.ctx) {
+          engine.master.gain.setTargetAtTime(
+            dawState.outputMuted ? 0 : state.project.masterVolume, engine.ctx.currentTime, 0.02);
+        }
+        showNotice("Monitor output " + (dawState.outputMuted ? "muted" : "unmuted") + ".");
+        renderDaw(); return;
+      }
+      if (act === "routing-clear") {
+        assignInput(state.routingTrack >= 0 ? state.routingTrack : state.selectedTrack, "", "", 0);
+        return;
+      }
+      if (idx >= 0) {
+        state.selectedTrack = idx;
+        if (state.routingTrack >= 0 && act !== "routing") state.routingTrack = idx;
+      }
       if (act === "routing") {
-        state.routingTrack = state.routingTrack === idx ? -1 : idx;
+        state.routingTrack = idx;
         if (state.routingTrack >= 0) {
           var t = state.project.tracks[idx];
           dawState.routingExpanded = t.inputDeviceId || "";
@@ -4539,6 +4976,14 @@
       $("daw-view-mixer").addEventListener("click", function () {
         if (state.view !== "mixer") { state.view = "mixer"; laneAnim = true; syncSessionUI(); renderTracks(); }
       });
+      $("daw-prev").addEventListener("click", function () {
+        var bar = dawBarDur(), pos = dawPos();
+        dawSeek(Math.max(0, (Math.ceil(pos / bar - 0.001) - 1) * bar));
+      });
+      $("daw-next").addEventListener("click", function () {
+        var bar = dawBarDur(), pos = dawPos();
+        dawSeek((Math.floor(pos / bar) + 1) * bar);
+      });
       $("daw-zoom-in").addEventListener("click", function () {
         dawState.zoom = clamp(dawState.zoom * 1.4, 0.35, 10); renderDaw();
       });
@@ -4567,6 +5012,7 @@
         nameEl.contentEditable = "false";
         var name = nameEl.textContent.trim();
         if (name && name !== state.project.name) {
+          dawPushUndo("Rename session");
           state.project.name = name;
           persist();
         }
@@ -4574,20 +5020,51 @@
       });
       /* Master monitor level + limiter (mirrors the console controls) */
       var mf = $("daw-master-fader");
-      mf.addEventListener("input", function () {
-        var v = parseFloat(mf.value);
+      function setMasterVolume(v) {
+        v = clamp(v, 0, 1);
         state.project.masterVolume = v;
-        paintDawRange(mf);
+        mf.value = v; paintDawRange(mf);
         $("daw-master-val").textContent = Math.round(v * 100);
         $("daw-monitor-db").textContent = (v > 0 ? (20 * Math.log10(v)).toFixed(1) : "-∞") + " dB";
+        var knob = $("daw-monitor-knob");
+        if (knob) {
+          knob.style.setProperty("--rot", Math.round(-135 + v * 270) + "deg");
+          knob.setAttribute("aria-valuenow", String(Math.round(v * 100)));
+        }
         var old = $("master-fader");
         old.value = v; paintFader(old);
         $("master-val").textContent = Math.round(v * 100);
         if (engine.master && engine.ctx) {
-          engine.master.gain.setTargetAtTime(v, engine.ctx.currentTime, 0.02);
+          engine.master.gain.setTargetAtTime(dawState.outputMuted ? 0 : v, engine.ctx.currentTime, 0.02);
         }
-      });
-      mf.addEventListener("change", persist);
+      }
+      mf.addEventListener("input", function () { setMasterVolume(parseFloat(mf.value)); });
+      mf.addEventListener("change", function () { dawCommitPendingUndo(mf); persist(); });
+      var monKnob = $("daw-monitor-knob");
+      if (monKnob) {
+        var knobDrag = null;
+        monKnob.addEventListener("pointerdown", function (e) {
+          dawBeginPendingUndo(mf);
+          knobDrag = { y: e.clientY, v: state.project.masterVolume };
+          try { monKnob.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+          e.preventDefault();
+        });
+        monKnob.addEventListener("pointermove", function (e) {
+          if (knobDrag) setMasterVolume(knobDrag.v + (knobDrag.y - e.clientY) / 180);
+        });
+        monKnob.addEventListener("pointerup", function () {
+          if (knobDrag) { knobDrag = null; dawCommitPendingUndo(mf); persist(); }
+        });
+        monKnob.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          setMasterVolume(state.project.masterVolume + (e.deltaY < 0 ? 0.03 : -0.03));
+          persist();
+        }, { passive: false });
+        monKnob.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); setMasterVolume(state.project.masterVolume + 0.03); persist(); }
+          if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); setMasterVolume(state.project.masterVolume - 0.03); persist(); }
+        });
+      }
       var lf = $("daw-limiter-fader");
       lf.addEventListener("input", function () {
         var v = parseFloat(lf.value);
@@ -4599,7 +5076,7 @@
         $("limiter-val").textContent = v.toFixed(1);
         applyLimiter();
       });
-      lf.addEventListener("change", persist);
+      lf.addEventListener("change", function () { dawCommitPendingUndo(lf); persist(); });
       $("daw-limiter").addEventListener("click", function () { $("btn-limiter").click(); });
       /* Global IN / OUT sound card selectors */
       $("daw-device-input").addEventListener("change", function (e) {
@@ -4629,19 +5106,11 @@
         var chanBtn = e.target.closest("[data-daw-route-chan]");
         if (chanBtn) {
           assignInput(
-            state.routingTrack,
+            state.routingTrack >= 0 ? state.routingTrack : state.selectedTrack,
             chanBtn.getAttribute("data-daw-route-dev2") || "",
             chanBtn.getAttribute("data-daw-route-label2") || "",
             parseInt(chanBtn.getAttribute("data-daw-route-chan"), 10) || 0
           );
-          return;
-        }
-        var devBtn = e.target.closest("[data-daw-route-dev]");
-        if (devBtn) {
-          var devId = devBtn.getAttribute("data-daw-route-dev") || "";
-          dawState.routingExpanded = dawState.routingExpanded === devId ? null : devId;
-          if (devId) probeChannels(devId);
-          renderDaw();
           return;
         }
         var btn = e.target.closest("[data-daw-act]");
@@ -4652,18 +5121,29 @@
         var head = e.target.closest("[data-daw-head]");
         if (head && !e.target.closest("button, input, select")) {
           var hIdx = parseInt(head.getAttribute("data-daw-head"), 10);
-          if (state.selectedTrack !== hIdx) { state.selectedTrack = hIdx; renderDaw(); }
+          if (state.selectedTrack !== hIdx) dawSelectTrack(hIdx);
         }
       });
       daw.addEventListener("input", function (e) {
         var el = e.target;
+        if (el.id === "daw-route-search") {
+          dawState.routeQuery = el.value;
+          var caret = el.selectionStart;
+          renderDaw();
+          var again = $("daw-route-search");
+          if (again) {
+            again.focus();
+            try { again.setSelectionRange(caret, caret); } catch (err) { /* noop */ }
+          }
+          return;
+        }
         if (el.hasAttribute("data-daw-vol")) {
           var idx = parseInt(el.getAttribute("data-daw-vol"), 10);
           var t = state.project.tracks[idx];
           t.volume = parseFloat(el.value);
           paintDawRange(el);
           document.querySelectorAll('[data-daw-val="vol-' + idx + '"]').forEach(function (n) {
-            n.textContent = Math.round(t.volume * 100);
+            n.textContent = dawVolText(t.volume);
           });
           document.querySelectorAll('[data-daw-vol="' + idx + '"]').forEach(function (n) {
             if (n !== el) { n.value = t.volume; paintDawRange(n); }
@@ -4685,6 +5165,11 @@
           document.querySelectorAll('[data-daw-pan="' + pIdx + '"]').forEach(function (n) {
             if (n !== el) { n.value = pt.pan; paintDawRange(n); }
           });
+          var panKnob = daw.querySelector('[data-daw-pan-knob="' + pIdx + '"]');
+          if (panKnob) {
+            panKnob.style.setProperty("--rot", Math.round(pt.pan * 135) + "deg");
+            panKnob.setAttribute("aria-valuenow", String(Math.round(pt.pan * 100)));
+          }
           var pChain = engine.sources[pIdx];
           if (pChain && engine.ctx) pChain.pan.pan.setTargetAtTime(pt.pan, engine.ctx.currentTime, 0.02);
           syncOldTrackFaders(pIdx);
@@ -4709,8 +5194,12 @@
         if (e.target.hasAttribute("data-daw-vol") ||
             e.target.hasAttribute("data-daw-pan") ||
             e.target.hasAttribute("data-daw-fx")) {
+          dawCommitPendingUndo(e.target);
           persist();
         }
+      });
+      daw.addEventListener("focusin", function (e) {
+        if (e.target.matches && e.target.matches('#daw input[type="range"]')) dawBeginPendingUndo(e.target);
       });
       daw.addEventListener("keydown", function (e) {
         var input = e.target.closest ? e.target.closest("#daw [data-name-input]") : null;
@@ -4722,36 +5211,216 @@
         }
         var ruler = e.target.closest ? e.target.closest("#daw-ruler") : null;
         if (ruler && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
-          var step = e.shiftKey ? 5 : 1;
-          seekTo(clamp(dawPos() + (e.key === "ArrowRight" ? step : -step), 0, Math.max(globalDuration(), dawState.viewDur)));
+          e.preventDefault();
+          var step = e.shiftKey ? dawBarDur() / 4 : dawBarDur();
+          dawSeek(dawPos() + (e.key === "ArrowRight" ? step : -step));
         }
       });
-      /* Timeline seek: click / drag on ruler or lanes */
-      var seekDrag = false;
+      /* Timeline operation, Cubase style: click/drag ruler or lanes to
+         move the cursor (snapped to beats), drag the LOOP row to set
+         the loop locators (snapped to bars). */
+      var dragMode = null, locatorStart = 0, locatorEnd = 0, panDrag = null;
+      function dawSecFromEvent(e) {
+        var content = $("daw-tl-content");
+        if (!content) return 0;
+        var rect = content.getBoundingClientRect();
+        return clamp((e.clientX - rect.left) / dawState.pxPerSec, 0, dawState.viewDur);
+      }
       function dawSeekFromEvent(e) {
+        dawSeek(dawSnapSec(dawSecFromEvent(e), "beat"));
+      }
+      function paintLocatorDrag() {
         var content = $("daw-tl-content");
         if (!content) return;
-        var rect = content.getBoundingClientRect();
-        var sec = (e.clientX - rect.left) / dawState.pxPerSec;
-        seekTo(clamp(sec, 0, Math.max(globalDuration(), dawState.viewDur)));
+        var el = $("daw-locator-drag");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "daw-locator-drag";
+          el.className = "daw-locator-drag";
+          content.appendChild(el);
+        }
+        var a = Math.min(locatorStart, locatorEnd), b = Math.max(locatorStart, locatorEnd);
+        el.style.left = (a * dawState.pxPerSec) + "px";
+        el.style.width = Math.max(1, (b - a) * dawState.pxPerSec) + "px";
       }
       daw.addEventListener("pointerdown", function (e) {
+        var range = e.target.closest ? e.target.closest('#daw input[type="range"]') : null;
+        if (range) dawBeginPendingUndo(range);
+        var panKnob = e.target.closest ? e.target.closest("[data-daw-pan-knob]") : null;
+        if (panKnob) {
+          var pIdx = parseInt(panKnob.getAttribute("data-daw-pan-knob"), 10);
+          var slider = daw.querySelector('[data-daw-pan="' + pIdx + '"]');
+          if (slider) dawBeginPendingUndo(slider);
+          panDrag = { idx: pIdx, y: e.clientY, pan: state.project.tracks[pIdx].pan, slider: slider };
+          e.preventDefault();
+          return;
+        }
+        if (state.recording) return;
+        var loopRow = e.target.closest ? e.target.closest("[data-daw-looprow]") : null;
+        if (loopRow) {
+          dragMode = "locator";
+          locatorStart = locatorEnd = dawSnapSec(dawSecFromEvent(e), "bar");
+          dawPushUndo("Loop locators");
+          paintLocatorDrag();
+          e.preventDefault();
+          return;
+        }
         var ruler = e.target.closest("#daw-ruler");
         var lane = e.target.closest("[data-daw-lane]");
         if (!ruler && !lane) return;
-        if (state.recording) return;
         if (lane) {
           var lIdx = parseInt(lane.getAttribute("data-daw-lane"), 10);
-          if (state.selectedTrack !== lIdx) state.selectedTrack = lIdx;
+          if (state.selectedTrack !== lIdx) {
+            state.selectedTrack = lIdx;
+            if (state.routingTrack >= 0) state.routingTrack = lIdx;
+          }
         }
-        seekDrag = true;
+        dragMode = "seek";
         dawSeekFromEvent(e);
         if (lane) renderDaw();
       });
       daw.addEventListener("pointermove", function (e) {
-        if (seekDrag && !state.recording) dawSeekFromEvent(e);
+        if (panDrag) {
+          var t = state.project.tracks[panDrag.idx];
+          t.pan = clamp(panDrag.pan + (panDrag.y - e.clientY) / 140, -1, 1);
+          if (panDrag.slider) {
+            panDrag.slider.value = t.pan;
+            panDrag.slider.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          return;
+        }
+        if (state.recording) return;
+        if (dragMode === "locator") {
+          locatorEnd = dawSnapSec(dawSecFromEvent(e), "bar");
+          paintLocatorDrag();
+        } else if (dragMode === "seek") {
+          dawSeekFromEvent(e);
+        }
       });
-      window.addEventListener("pointerup", function () { seekDrag = false; });
+      window.addEventListener("pointerup", function () {
+        if (panDrag) {
+          if (panDrag.slider) dawCommitPendingUndo(panDrag.slider);
+          panDrag = null;
+          persist();
+        }
+        if (dragMode === "locator") {
+          var a = Math.min(locatorStart, locatorEnd), b = Math.max(locatorStart, locatorEnd);
+          var dragEl = $("daw-locator-drag");
+          if (dragEl) dragEl.remove();
+          if (b - a >= dawBarDur() / 4) {
+            state.project.loopStart = a;
+            state.project.loopEnd = b;
+            state.project.loopEnabled = true;
+            persist();
+            syncSessionUI();
+            drawAllWaveforms();
+            showNotice("Loop locators " + dawCounterText(a) + " → " + dawCounterText(b) + " (L toggles loop).");
+          } else {
+            dawState.undoStack.pop(); /* plain click: no locator change */
+            dawSeek(a);
+          }
+        }
+        dragMode = null;
+      });
+
+      /* ---------- Cubase keyboard shortcuts (wide screens) ---------- */
+      function dawTypingTarget(e) {
+        var t = e.target;
+        return !!(t && t.closest && t.closest('input, select, textarea, [contenteditable="true"]'));
+      }
+      document.addEventListener("keydown", function (e) {
+        if (window.innerWidth < 1024 || !state.project) return;
+        if (dawTypingTarget(e)) return;
+        var dialogOpen = !$("projects-dialog").hidden || !$("install-dialog").hidden;
+        if (dialogOpen) return;
+        if (dawState.helpOpen) {
+          if (e.key === "Escape" || e.key === "?") { e.preventDefault(); dawState.helpOpen = false; renderDaw(); }
+          return;
+        }
+        var mod = e.ctrlKey || e.metaKey;
+        var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if (mod) {
+          if (key === "z" && !e.shiftKey) { e.preventDefault(); dawUndo(); }
+          else if ((key === "z" && e.shiftKey) || key === "y") { e.preventDefault(); dawRedo(); }
+          else if (key === "s") {
+            e.preventDefault();
+            persistNow().then(function () { showNotice("Session saved — auto-save stays on as you work."); });
+          }
+          return;
+        }
+        if (e.altKey) return;
+        var sel = clamp(state.selectedTrack, 0, state.project.tracks.length - 1);
+        var bar = dawBarDur();
+        if (e.key === " " || e.code === "Space") {
+          e.preventDefault();
+          if (state.recording) $("btn-rec").click();
+          else if (state.playing) pausePlayback();
+          else if (anyAudio()) startPlayback(state.position);
+          else showNotice("No takes yet — arm a track and press R to record, or Import.");
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (!state.recording && !state.playing) {
+            if (anyAudio()) startPlayback(state.position);
+            else showNotice("No takes yet — arm a track and press R to record, or Import.");
+          }
+        } else if (key === "0" || e.key === "Home") {
+          e.preventDefault();
+          if (!state.recording) dawSeek(0);
+        } else if (key === "r") {
+          e.preventDefault();
+          $("btn-rec").click();
+        } else if (key === "c") {
+          e.preventDefault();
+          $("btn-click").click();
+        } else if (key === "l" || e.key === "/") {
+          e.preventDefault();
+          $("btn-loop").click();
+        } else if (key === "g" || key === "h") {
+          e.preventDefault();
+          dawState.zoom = clamp(dawState.zoom * (key === "g" ? 1.4 : 1 / 1.4), 0.35, 10);
+          renderDaw();
+          var sc = $("daw-scroll");
+          if (sc && dawState.follow) sc.scrollLeft = Math.max(0, dawPos() * dawState.pxPerSec - 90);
+        } else if (key === "f") {
+          e.preventDefault();
+          dawAction("follow", -1);
+        } else if (key === "m") {
+          e.preventDefault();
+          trackAction("mute", sel);
+        } else if (key === "s") {
+          e.preventDefault();
+          trackAction("solo", sel);
+        } else if (key === "i") {
+          e.preventDefault();
+          dawAction("monitor", sel);
+        } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var step = e.shiftKey ? bar / 4 : bar;
+          dawSeek(dawPos() + (e.key === "ArrowRight" ? step : -step));
+        } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          dawSelectTrack(sel + (e.key === "ArrowDown" ? 1 : -1));
+        } else if (e.key === "Delete" || e.key === "Backspace") {
+          e.preventDefault();
+          if (state.recording) return;
+          if (state.project.tracks[sel].hasAudio) clearTrack(sel);
+          else showNotice(state.project.tracks[sel].name + " has no take to delete.");
+        } else if (e.key === "?") {
+          e.preventDefault();
+          dawState.helpOpen = true;
+          renderDaw();
+        } else if (e.key === "Escape") {
+          if (state.routingTrack >= 0) { state.routingTrack = -1; renderDaw(); }
+        } else if (/^[1-8]$/.test(e.key)) {
+          e.preventDefault();
+          dawSelectTrack(parseInt(e.key, 10) - 1);
+        }
+      });
+      document.addEventListener("keyup", function (e) {
+        if (window.innerWidth >= 1024 && (e.key === " " || e.code === "Space") && !dawTypingTarget(e)) {
+          e.preventDefault();
+        }
+      });
       requestAnimationFrame(dawFrame);
     }
 
@@ -4761,7 +5430,7 @@
       stopMonitor();
       normalizeTracks(project);
       state.selectedTrack = 0;
-      state.routingTrack = -1;
+      state.routingTrack = 0;
       stopRecordingSilent();
       stopMetronome();
       buffers = {};
@@ -4858,23 +5527,28 @@
         else startRecording();
       });
       $("btn-loop").addEventListener("click", function () {
+        dawPushUndo(state.project.loopEnabled ? "Loop off" : "Loop on");
         state.project.loopEnabled = !state.project.loopEnabled;
         persist(); syncSessionUI(); drawAllWaveforms();
       });
       $("btn-click").addEventListener("click", function () {
+        dawPushUndo(state.project.metronomeOn ? "Click off" : "Click on");
         state.project.metronomeOn = !state.project.metronomeOn;
         persist(); syncSessionUI(); syncMetronome();
       });
       $("btn-punch").addEventListener("click", function () {
+        dawPushUndo(state.project.punchEnabled ? "Punch off" : "Punch on");
         state.project.punchEnabled = !state.project.punchEnabled;
         persist(); syncSessionUI(); drawAllWaveforms();
       });
       $("btn-tap").addEventListener("click", handleTapTempo);
       $("btn-bpm-down").addEventListener("click", function () {
+        dawPushUndo("Tempo");
         state.project.bpm = clamp(Math.round(state.project.bpm) - 1, 30, 300);
         persist(); syncSessionUI();
       });
       $("btn-bpm-up").addEventListener("click", function () {
+        dawPushUndo("Tempo");
         state.project.bpm = clamp(Math.round(state.project.bpm) + 1, 30, 300);
         persist(); syncSessionUI();
       });
@@ -4926,6 +5600,7 @@
       });
       lf.addEventListener("change", persist);
       $("btn-limiter").addEventListener("click", function () {
+        dawPushUndo(state.project.limiterOn ? "Limiter off" : "Limiter on");
         state.project.limiterOn = !state.project.limiterOn;
         persist(); applyLimiter(); syncSessionUI();
       });
