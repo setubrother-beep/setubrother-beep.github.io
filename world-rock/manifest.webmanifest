@@ -1,0 +1,37 @@
+{
+  "background_color": "#222527",
+  "description": "SetuBro World Rock \u2014 world's best rock artists & bands, sob gaan ek jaygay.",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone",
+    "minimal-ui"
+  ],
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": ".",
+  "name": "SetuBro \u2014 World Rock",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "SetuBro Rock",
+  "start_url": ".",
+  "theme_color": "#222527"
+}
