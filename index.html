@@ -1135,6 +1135,61 @@
         .boot-leaving { transform: none; }
         .knob-pointer { transition: none; }
       }
+
+      /* ---------- sound card (audio device) selector ----------
+         Compact IN / OUT dropdowns in the transport bar, styled as the
+         dark navy display wells used for the time readout and take
+         waveforms, so they sit naturally on the silver transport. */
+      .device-row { margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+      .device-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.375rem; }
+      .device-label {
+        flex-shrink: 0; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #39434c;
+      }
+      .device-select {
+        flex: 1; min-width: 0; height: 2.25rem; padding: 0 1.375rem 0 0.5rem;
+        border: 1px solid #04122e; border-radius: 0.375rem;
+        background-color: #071a33;
+        background-image:
+          linear-gradient(45deg, rgba(0,0,0,0) 50%, #a8bde6 50%),
+          linear-gradient(135deg, #a8bde6 50%, rgba(0,0,0,0) 50%),
+          linear-gradient(180deg, #0a2145, #06122a);
+        background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%, 0 0;
+        background-size: 5px 5px, 5px 5px, 100% 100%;
+        background-repeat: no-repeat;
+        box-shadow: inset 0 2px 6px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.35);
+        color: #eaf0fc; font-size: 0.75rem; font-weight: 600;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        -webkit-appearance: none; appearance: none; cursor: pointer; outline: none;
+      }
+      .device-select:focus-visible { box-shadow: inset 0 2px 6px rgba(0,0,0,0.55), 0 0 0 2px var(--brass); }
+      .device-select:disabled { opacity: 0.55; cursor: default; }
+      .device-select option { background-color: #0a2145; color: #eaf0fc; }
+      .device-note { margin: 0.375rem 0 0; font-size: 11px; line-height: 1.5; color: #39434c; }
+
+      /* ---------- vertical portrait layout on PC / wide screens ----------
+         The whole console becomes a tall portrait column about phone
+         width, centred full-height on screen, with the metallic-silver
+         backdrop filling the sides. Inside the column the arrangement
+         stays the phone one (header, transport, master, lanes stacked
+         vertically; mixer strips two-up; lane faders side by side), so
+         the wide-viewport rules that would spread the console out are
+         reverted here. Phone-width screens are untouched. */
+      @media (min-width: 561px) {
+        #app {
+          width: min(520px, 100%); margin: 0 auto; min-height: 100dvh; position: relative;
+          border-left: 1px solid rgba(69,79,87,0.55);
+          border-right: 1px solid rgba(69,79,87,0.55);
+          box-shadow: 0 0 56px rgba(18,26,34,0.38);
+        }
+        .hdr-logo { width: 138px; height: 23px; }
+        .master-meter { width: 5rem; margin-bottom: 2px; }
+        .transport-btns { justify-content: center; gap: 0.75rem; }
+        .tempo-hint { display: none; }
+        .lane-faders { grid-template-columns: 1fr 1fr; }
+        .fader-block { flex-direction: column; align-items: stretch; gap: 0; }
+        .fader-tag { width: auto; font-size: 10px; }
+        .strip-grid { grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+      }
     </style>
   </head>
   <body>
@@ -1266,6 +1321,23 @@
             <span class="led timesig">4/4</span>
             <p class="tempo-hint" id="tempo-hint">Tap TAP in time to set the tempo</p>
           </div>
+
+          <!-- Sound card selector: recording input + playback output -->
+          <div class="device-row" id="device-row">
+            <div class="device-field">
+              <label class="device-label" for="device-input">IN</label>
+              <select class="device-select led" id="device-input" aria-label="Recording input device (sound card or microphone)">
+                <option value="">System default</option>
+              </select>
+            </div>
+            <div class="device-field" id="device-output-field">
+              <label class="device-label" for="device-output">OUT</label>
+              <select class="device-select led" id="device-output" aria-label="Playback output device (sound card or speakers)">
+                <option value="">System default</option>
+              </select>
+            </div>
+          </div>
+          <p class="device-note" id="device-note" hidden></p>
 
           <div class="region-row" id="loop-row" hidden>
             <span class="region-label loop">
@@ -1842,6 +1914,10 @@
       master.connect(limiter); limiter.connect(analyser); analyser.connect(ctx.destination);
       engine.ctx = ctx; engine.master = master; engine.limiter = limiter; engine.analyser = analyser;
       engine.impulse = makeImpulse(ctx);
+      // Route playback to the remembered sound card output, if one is set.
+      if (typeof devicePrefs !== "undefined" && devicePrefs.outputId) {
+        applyOutputDevice(devicePrefs.outputId, true);
+      }
       return ctx;
     }
 
@@ -2063,6 +2139,168 @@
       }
     }
 
+    /* ---------------- sound card (audio device) selector ----------------
+       IN picks the recording device (sound card / interface / mic) used
+       by getUserMedia, punch-in included; OUT routes playback through
+       AudioContext.setSinkId where the browser supports it (Chrome/Edge;
+       Safari/iOS hide the OUT selector). Choices are remembered in
+       localStorage and re-applied on load when the device is still
+       present. Device labels stay empty until microphone permission is
+       granted, so generic names plus a note stand in until then, and the
+       list refreshes after permission and on devicechange. */
+    var devicePrefs = { inputId: "", outputId: "" };
+    try {
+      devicePrefs.inputId = localStorage.getItem("setubro-input-device") || "";
+      devicePrefs.outputId = localStorage.getItem("setubro-output-device") || "";
+    } catch (e) { /* private mode: choices last for this session only */ }
+
+    function saveDevicePrefs() {
+      try {
+        if (devicePrefs.inputId) localStorage.setItem("setubro-input-device", devicePrefs.inputId);
+        else localStorage.removeItem("setubro-input-device");
+        if (devicePrefs.outputId) localStorage.setItem("setubro-output-device", devicePrefs.outputId);
+        else localStorage.removeItem("setubro-output-device");
+      } catch (e) { /* private mode */ }
+    }
+
+    function outputSelectionSupported() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      return !!(AC && AC.prototype && typeof AC.prototype.setSinkId === "function");
+    }
+
+    function fillDeviceSelect(sel, devices, kind, savedId) {
+      sel.innerHTML = "";
+      var def = document.createElement("option");
+      def.value = "";
+      def.textContent = "System default";
+      sel.appendChild(def);
+      var found = false, n = 0;
+      devices.forEach(function (d) {
+        // Skip the browser's pseudo-devices; "System default" covers them.
+        if (!d.deviceId || d.deviceId === "default" || d.deviceId === "communications") return;
+        n += 1;
+        var o = document.createElement("option");
+        o.value = d.deviceId;
+        o.textContent = d.label || ((kind === "audioinput" ? "Input " : "Output ") + n);
+        sel.appendChild(o);
+        if (d.deviceId === savedId) found = true;
+      });
+      // A remembered device that is unplugged right now shows as System
+      // default but stays remembered, so it is picked up when it returns.
+      sel.value = found ? savedId : "";
+      return found;
+    }
+
+    function refreshDevices() {
+      var inSel = $("device-input"), outSel = $("device-output"), note = $("device-note");
+      if (!inSel || !outSel || !note) return Promise.resolve();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+        inSel.disabled = true;
+        outSel.disabled = true;
+        note.textContent = "Sound card selection isn't available in this browser — recording uses the system default input.";
+        note.hidden = false;
+        return Promise.resolve();
+      }
+      return navigator.mediaDevices.enumerateDevices().then(function (devices) {
+        var inputs = devices.filter(function (d) { return d.kind === "audioinput"; });
+        var outputs = devices.filter(function (d) { return d.kind === "audiooutput"; });
+        fillDeviceSelect(inSel, inputs, "audioinput", devicePrefs.inputId);
+        fillDeviceSelect(outSel, outputs, "audiooutput", devicePrefs.outputId);
+        var relevant = outputSelectionSupported() ? inputs.concat(outputs) : inputs;
+        var unlabeled = relevant.some(function (d) {
+          return !d.label && d.deviceId !== "default" && d.deviceId !== "communications";
+        });
+        if (unlabeled) {
+          note.textContent = "Device names appear after microphone access is allowed — press record once, then pick your sound card here.";
+          note.hidden = false;
+        } else {
+          note.hidden = true;
+        }
+        // Re-apply the remembered output now that the device list is known.
+        if (devicePrefs.outputId && outputs.some(function (d) { return d.deviceId === devicePrefs.outputId; })) {
+          applyOutputDevice(devicePrefs.outputId, true);
+        }
+      }).catch(function () { /* keep whatever options are already shown */ });
+    }
+
+    function applyOutputDevice(id, silent) {
+      if (!outputSelectionSupported()) return Promise.resolve(false);
+      var ctx = engine.ctx;
+      // No context yet: ensureCtx applies the remembered output on creation.
+      if (!ctx || typeof ctx.setSinkId !== "function") return Promise.resolve(false);
+      return Promise.resolve(ctx.setSinkId(id || "")).then(function () {
+        return true;
+      }).catch(function (err) {
+        if (err && err.name === "NotFoundError") {
+          devicePrefs.outputId = "";
+          saveDevicePrefs();
+          var sel = $("device-output");
+          if (sel) sel.value = "";
+          if (!silent) showNotice("That output device wasn't found — using the system default output.");
+        } else if (!silent) {
+          // Chrome can require microphone permission before switching sink;
+          // the choice stays remembered and applies once permission lands.
+          showNotice("Couldn't switch output yet — allow microphone access once, then pick the output again.");
+        }
+        return false;
+      });
+    }
+
+    /* Open the mic on the selected input device (exact constraint),
+       falling back to the system default if that device is gone. */
+    function getMicStream() {
+      var id = devicePrefs.inputId;
+      if (!id) {
+        return navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false }
+        });
+      }
+      return navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, deviceId: { exact: id } }
+      }).catch(function (err) {
+        if (err && (err.name === "OverconstrainedError" || err.name === "NotFoundError")) {
+          return navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false }
+          }).then(function (stream) {
+            showNotice("Selected input wasn't found — recording with the system default input.");
+            refreshDevices();
+            return stream;
+          });
+        }
+        throw err;
+      });
+    }
+
+    function initDeviceSelectors() {
+      var inSel = $("device-input"), outSel = $("device-output");
+      if (!inSel || !outSel) return;
+      // Safari/iOS cannot switch output: hide OUT, IN takes the full row.
+      if (!outputSelectionSupported()) $("device-output-field").hidden = true;
+      inSel.addEventListener("change", function () {
+        devicePrefs.inputId = inSel.value;
+        saveDevicePrefs();
+        var label = inSel.options[inSel.selectedIndex].textContent;
+        showNotice(state.recording
+          ? "Input set to " + label + " — applies from the next take."
+          : "Recording input: " + label);
+      });
+      outSel.addEventListener("change", function () {
+        devicePrefs.outputId = outSel.value;
+        saveDevicePrefs();
+        var label = outSel.options[outSel.selectedIndex].textContent;
+        try { ensureCtx(); } catch (e) { /* no audio context available */ }
+        applyOutputDevice(devicePrefs.outputId, false).then(function (ok) {
+          if (ok) showNotice("Playback output: " + label);
+        });
+      });
+      if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+        try {
+          navigator.mediaDevices.addEventListener("devicechange", function () { refreshDevices(); });
+        } catch (e) { /* devicechange unsupported; list still refreshes after recording */ }
+      }
+      refreshDevices();
+    }
+
     /* ---------------- recording ---------------- */
     function startRecording() {
       var target = -1;
@@ -2079,10 +2317,11 @@
       var punch = !!(p.punchEnabled && p.punchOut > p.punchIn);
       if (!punch) { stopPlayback(); state.position = 0; }
 
-      navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false }
-      }).then(function (stream) {
+      getMicStream().then(function (stream) {
         clearMicError();
+        // Permission is granted now: real device names become available,
+        // and a remembered output can be applied if it was waiting on it.
+        refreshDevices();
         var ctx = ensureCtx();
         var resumeP = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
         return resumeP.then(function () {
@@ -3462,6 +3701,7 @@
         // No laneAnim here: the lanes rise in with the boot stagger
         // (.boot-enter) as the splash dissolves, not behind it.
         wireEvents();
+        initDeviceSelectors();
         syncInstallUI();
         syncAll();
         renderTracks();
