@@ -1619,7 +1619,10 @@ refreshSeq(false);seek(0);requestAnimationFrame(mtLoop);
 <!-- ===== BIG MONITOR: preview first, compact timeline, collapsible deck ===== -->
 <style>
 .timeline{position:relative}
-.mt-insp.on{position:absolute;left:6px;right:6px;bottom:calc(100% + 4px);z-index:40;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:54px;padding:6px 8px;margin:0;scrollbar-width:none;box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 1px rgba(242,207,98,.28)}
+/* inspector in-flow below the lanes inside the timeline — never overlays the monitor picture */
+.mt-insp.on{position:static;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:5px 8px;margin:5px 0 0;scrollbar-width:none;box-shadow:inset 0 0 0 1px rgba(242,207,98,.28)}
+.mt-insp label{gap:2px}
+@media(max-width:1060px){.mt-insp input,.mt-insp select{height:30px}}
 .mt-insp.on::-webkit-scrollbar{display:none}
 .mt-insp label{flex:0 0 auto}
 .deck-toggle{display:none}
