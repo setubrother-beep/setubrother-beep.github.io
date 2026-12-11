@@ -375,6 +375,73 @@ header{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-are
  .bkeys .key{height:14px}
  .transport .key{height:20px}
 }
+
+/* ---------- phone: BIG preview + tabbed deck (LOOKS / KNOBS / BALLS) ---------- */
+.deck-tabs{display:none}
+@media(max-width:1060px){
+ :root{--k:clamp(30px,4.6vh,40px);--sk:22px;--ball:clamp(74px,min(24vw,13.5vh),106px)}
+ /* preview takes all height the compact deck no longer uses */
+ .work{gap:5px;padding:5px 8px 0}
+ .viewer-col{flex:1 1 auto;min-height:38dvh}
+ .viewer{height:100%;aspect-ratio:auto!important}
+ .side{display:none} /* RGB parade + clip meta hidden on phone: preview first */
+ .timeline{padding:5px 8px 7px}
+ .tl-top{margin-bottom:4px}
+ .tl-io{display:none}
+ .track{height:30px}
+ .deck-wrap{padding:5px 6px calc(4px + env(safe-area-inset-bottom,0px))}
+ .deck{padding-bottom:6px;border-radius:18px}
+ .deck-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px 8px 5px}
+ .deck-tabs button{height:30px;border-radius:8px;font:700 9.5px var(--sans);letter-spacing:.22em;color:#bdbcb8;text-transform:uppercase;
+  background:linear-gradient(180deg,#323337,#26272a);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 #121214}
+ .deck-tabs button.on{color:#17130c;background:var(--goldg);box-shadow:0 4px 12px rgba(217,184,114,.25)}
+ /* one deck section at a time, fixed panel height so preview stays big */
+ .deck .deck-top,.deck .knob-row,.deck .ball-row{display:none}
+ .deck[data-tab="looks"] .deck-top{display:grid}
+ .deck[data-tab="knobs"] .knob-row{display:grid}
+ .deck[data-tab="balls"] .ball-row{display:grid}
+ .deck-top,.knob-row,.ball-row{height:clamp(176px,26dvh,222px);overflow:hidden;align-content:center}
+ /* LOOKS: LCD meters compact single row + look/function keys */
+ .deck-top{grid-template-columns:1fr 1fr;grid-template-areas:"sc sc" "lk rk";gap:5px 8px;padding:2px 8px 4px;border-radius:14px}
+ .screens{grid-area:sc;gap:6px}
+ .softkeys{display:none} /* LCD tabs themselves stay tappable */
+ .lcd{padding:3px 6px 4px}
+ .lcd-tabs{font-size:6px}
+ .lcd-title{font-size:11px;margin-top:0}
+ .lcd-vals b{font-size:9.5px}
+ .lcd-knobs{margin-top:2px}
+ .lk{grid-area:lk}.rk{grid-area:rk}
+ .keys{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .key{height:24px;font-size:7px}
+ /* KNOBS: all 12 in 6 x 2 */
+ .knob-row{grid-template-columns:repeat(6,1fr);gap:10px 4px;padding:4px 12px;align-items:center}
+ .kgroup{display:contents}
+ .kn label{font-size:6.5px}
+ .kn small{font-size:8.5px;display:block}
+ /* BALLS: trackballs + transport */
+ .ball-row{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:2px 12px;align-items:center}
+ .bu{gap:4px}
+ .bkeys .key{height:15px}
+ .transport{grid-template-columns:repeat(2,42px);gap:6px}
+ .transport .key{height:30px}
+ .plate{display:none}
+}
+@media(max-width:1060px) and (max-height:720px){
+ :root{--ball:clamp(64px,min(22vw,12vh),88px);--k:clamp(26px,4.2vh,34px)}
+ .deck-top,.knob-row,.ball-row{height:clamp(158px,25dvh,190px)}
+ .key{height:21px}
+ .transport .key{height:25px}
+}
+@media(max-width:1060px) and (max-height:520px){
+ /* landscape phone: preview left, tabbed deck right */
+ .viewer-col{min-height:0}
+ .deck{display:flex;flex-direction:column;height:100%}
+ .deck-tabs{padding:5px 6px 4px}
+ .deck-tabs button{height:24px}
+ .deck-top,.knob-row,.ball-row{flex:1 1 auto;min-height:0;height:auto;overflow-y:auto}
+ .knob-row{grid-template-columns:repeat(6,1fr)}
+ .kn label{display:block}
+}
 </style>
 </head>
 <body>
@@ -429,7 +496,8 @@ header{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-are
 </div>
 
 <div class="deck-wrap">
- <div class="deck">
+ <div class="deck" data-tab="balls">
+  <div class="deck-tabs" role="tablist"><button type="button" data-decktab="looks">Looks</button><button type="button" data-decktab="knobs">Knobs</button><button type="button" data-decktab="balls" class="on">Balls</button></div>
   <div class="deck-top">
    <div class="keys lk" id="leftKeys"></div>
    <div class="screens">
@@ -856,6 +924,14 @@ addEventListener('keydown',e=>{
 });
 
 syncKeys();loadDemo();requestAnimationFrame(loop);
+</script>
+<script>
+/* phone deck tabs: one section at a time so the preview stays big */
+(function(){var deck=document.querySelector('.deck');if(!deck)return;
+ deck.querySelectorAll('[data-decktab]').forEach(function(b){b.addEventListener('click',function(){
+  deck.dataset.tab=b.dataset.decktab;
+  deck.querySelectorAll('[data-decktab]').forEach(function(x){x.classList.toggle('on',x===b);});
+ });});})();
 </script>
 </body>
 </html>
