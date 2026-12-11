@@ -430,7 +430,7 @@ header{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-are
  .lcd-knobs{margin-top:2px}
  .lk{grid-area:lk}.rk{grid-area:rk}
  .keys{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
- .key{height:24px;font-size:7px}
+ .key{height:24px;font-size:7px}.key.long{font-size:6px;letter-spacing:0}
  /* KNOBS: all 12 in 6 x 2 */
  .knob-row{grid-template-columns:repeat(6,1fr);gap:10px 4px;padding:4px 12px;align-items:center}
  .kgroup{display:contents}
@@ -837,16 +837,16 @@ const balls={};
 });
 
 /* ---------------- keys ---------------- */
-function mkKey(label,fn,id){const b=document.createElement('button');b.className='key';b.innerHTML=label;b.onclick=fn;if(id)b.id=id;return b;}
+function mkKey(label,fn,id){const b=document.createElement('button');b.className='key'+(label.replace(/<[^>]+>/g,'').length>8?' long':'');b.innerHTML=label;b.onclick=fn;if(id)b.id=id;return b;}
 LOOKS.forEach((n,i)=>$('#leftKeys').appendChild(mkKey(n,()=>{pushUndo();S.look=i;uiDirty=true;syncKeys();toast('Look',n);},'look'+i)));
-$('#leftKeys').append(mkKey('Split',()=>{S.split=!S.split;syncKeys();},'kSplit'),mkKey('Bypass',()=>{S.bypass=!S.bypass;syncKeys();},'kBypass'),mkKey('Reset<br>All',resetAll));
-const RK=[['Import',()=>$('#file').click()],['Demo',loadDemo],['Export',exportVideo],['Still',grabStill],['Undo',doUndo],['Full',full],['Mark In',()=>setIn(curT())],['Mark Out',()=>setOut(curT())],['Clear',()=>{inT=0;outT=src.dur;uiDirty=true;}],['Loop',()=>{S.loop=!S.loop;syncKeys();},'kLoop'],['Mute',()=>{S.mute=!S.mute;syncKeys();},'kMute'],['© Credit',()=>{S.credit=!S.credit;syncKeys();toast('Export credit',S.credit?'© Setu on':'off');},'kCredit']];
+$('#leftKeys').append(mkKey('Split Clip',()=>{if(window.__splitClip)window.__splitClip();else{S.split=!S.split;syncKeys();}},'kSplit'),mkKey('Bypass',()=>{S.bypass=!S.bypass;syncKeys();toast('Bypass',S.bypass?'original':'graded');},'kBypass'),mkKey('Reset<br>All',resetAll));
+const RK=[['Import',()=>$('#file').click()],['Demo',loadDemo],['Export',exportVideo],['Still',grabStill],['Undo',doUndo],['Full',full],['Mark In',()=>setIn(curT())],['Mark Out',()=>setOut(curT())],['Clear',()=>{inT=0;outT=src.dur;uiDirty=true;toast('Mark','cleared');}],['Loop',()=>{S.loop=!S.loop;syncKeys();toast('Loop',S.loop?'on':'off');},'kLoop'],['Mute',()=>{S.mute=!S.mute;syncKeys();toast('Audio',S.mute?'muted':'on');},'kMute'],['© Credit',()=>{S.credit=!S.credit;syncKeys();toast('Export credit',S.credit?'© Setu on':'off');},'kCredit']];
 RK.forEach(([l,f,id])=>$('#rightKeys').appendChild(mkKey(l,f,id)));
 [['start','start'],['end','end'],['prev','prev'],['next','next'],['stop','stop'],['play','play']].forEach(([a,ic])=>$('#transport').appendChild(mkKey(IC[ic],()=>act(a),a==='play'?'kPlay':null)));
 function resetAll(){pushUndo();for(const k in P)V[k]=P[k].d;S.look=0;S.split=false;S.bypass=false;uiDirty=true;syncKeys();toast('Grade','reset');if(src.type==='video')vid.playbackRate=1;}
 function syncKeys(){
  LOOKS.forEach((n,i)=>$('#look'+i).classList.toggle('on',S.look===i));
- $('#kSplit').classList.toggle('on',S.split);$('#kBypass').classList.toggle('on',S.bypass);$('#kLoop').classList.toggle('on',S.loop);$('#kMute').classList.toggle('on',S.mute);$('#kCredit').classList.toggle('on',S.credit);
+ $('#kSplit').classList.remove('on');$('#kBypass').classList.toggle('on',S.bypass);$('#kLoop').classList.toggle('on',S.loop);$('#kMute').classList.toggle('on',S.mute);$('#kCredit').classList.toggle('on',S.credit);
  $('#kPlay').classList.toggle('on',S.playing);$('#kPlay').innerHTML=S.playing?IC.pause:IC.play;
  document.querySelector('.tl-play [data-act=play]').innerHTML=S.playing?IC.pause:IC.play;
  $('#bSplit').classList.toggle('on',S.split&&!S.bypass);$('#bBypass').classList.toggle('on',S.bypass);
@@ -1553,7 +1553,7 @@ function splitSel(){
   if(under&&(seqT>under.start+.05&&seqT<under.start+under.dur-.05))c=under;
  }
  if(!c)return toast('Split','select a clip');
- var local=seqT-c.start;if(local<=.05||local>=c.dur-.05)return toast('Split','tap clip at split point first');
+ var local=seqT-c.start;if(local<=.05||local>=c.dur-.05)return toast('Split','tap clip where to split');
  selId=c.id;selTrack=c.track;
  snapshot();var right=Object.assign({},c,{id:uid++,start:seqT,dur:c.dur-local,offset:c.offset+local,trans:{type:'none',dur:.7}});
  c.dur=local;clips.push(right);selId=right.id;refreshSeq(true);toast('Split','✓ '+c.track);
@@ -1563,7 +1563,7 @@ function bindTap(el,fn){var sx=0,sy=0,st=0,last=0;
  el.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;st=Date.now();});
  el.addEventListener('pointerup',function(e){if(Math.hypot(e.clientX-sx,e.clientY-sy)<16&&Date.now()-st<900){last=Date.now();e.preventDefault();fn(e);}});
  el.addEventListener('click',function(e){if(Date.now()-last<700)return;fn(e);});}
-bindTap(document.querySelector('#mtSplit'),splitSel);
+bindTap(document.querySelector('#mtSplit'),splitSel);window.__splitClip=splitSel;
 bindTap(document.querySelector('#mtDel'),deleteSel);
 /* ---------- import ---------- */
 var pendingTrack='V2';
