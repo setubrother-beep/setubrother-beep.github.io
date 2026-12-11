@@ -1282,6 +1282,380 @@
       @media (min-width: 1700px) {
         .tempo-hint { display: block; }
       }
+
+      /* ---------- PC DAW layout (wide screens only) ----------
+         A proper studio DAW on PC / wide screens, modelled on a
+         professional DAW screenshot: dark charcoal panels, a top
+         transport bar with counter, track headers beside a ruler +
+         clip timeline with a moving playhead, a per-track input
+         routing panel, a selected-track channel strip with inserts
+         and a vertical fader, and a stereo master meter rail.
+         Phone-width screens never see any of this — the existing
+         console layout below 1024px is untouched. */
+      #daw { display: none; }
+      @media (min-width: 1024px) {
+        body { background-color: #242628; background-image: none; padding-bottom: 0; }
+        body::before { display: none; }
+        #app { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+        #app > header.session, #app > .transport, #app > .console, #app > main.tracks { display: none; }
+        /* Opening splash matches the charcoal DAW so the dissolve
+           lands without a colour jump on PC. */
+        .boot-splash { background-color: #242628; }
+        .boot-splash::before { background-image: linear-gradient(180deg, #2e3033, #1d1f21); }
+        .boot-sub, .boot-status { color: #9aa1a8; }
+        .boot-track { background: rgba(255,255,255,0.16); }
+
+        #daw {
+          --d-bg: #242628; --d-panel: #2e3033; --d-panel2: #35383c; --d-well: #1a1b1d;
+          --d-line: #17181a; --d-line2: #45484d; --d-text: #e8eaec; --d-dim: #9aa1a8;
+          --d-faint: #6d747c; --d-accent: #4aa8e0; --d-amber: #e8b93c; --d-red: #e5322d;
+          --d-green: #3ddc84;
+          display: flex; flex-direction: column; flex: 1; min-height: 0;
+          background: var(--d-bg); color: var(--d-text);
+          font-size: 12px; user-select: none; -webkit-user-select: none;
+        }
+        #daw button { min-height: 0; color: var(--d-text); }
+        #daw input[type="range"] { min-height: 0; }
+        #daw input { user-select: text; -webkit-user-select: text; }
+        .daw-label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: var(--d-faint); text-transform: uppercase; }
+
+        /* --- top transport bar --- */
+        .daw-top {
+          display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap;
+          padding: 6px 10px; background: linear-gradient(180deg, #3a3d41, #2b2d30);
+          border-bottom: 1px solid var(--d-line); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .daw-brand { display: flex; align-items: center; gap: 8px; padding-right: 4px; }
+        .daw-brand svg { width: 26px; height: 26px; }
+        .daw-brand-name { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; line-height: 1.1; }
+        .daw-brand-sub { font-size: 8px; font-weight: 700; letter-spacing: 0.3em; color: var(--d-dim); }
+        .daw-session { display: flex; flex-direction: column; justify-content: center; min-width: 120px; max-width: 220px; }
+        .daw-session-name {
+          text-align: left; font-size: 13px; font-weight: 700; white-space: nowrap;
+          overflow: hidden; text-overflow: ellipsis; padding: 1px 2px; border-radius: 3px;
+        }
+        .daw-session-name:hover { background: rgba(255,255,255,0.07); }
+        .daw-session-row { display: flex; align-items: center; gap: 4px; }
+        .daw-mini {
+          height: 20px; padding: 0 7px; border-radius: 3px; font-size: 10px; font-weight: 700;
+          letter-spacing: 0.05em; background: var(--d-panel2); color: var(--d-dim);
+          border: 1px solid var(--d-line); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+          display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+        }
+        .daw-mini:hover { color: var(--d-text); background: #3e4247; }
+        .daw-mini.on { background: var(--d-amber); color: #17181a; border-color: #8a6d1c; }
+        .daw-mini.on-red { background: var(--d-red); color: #fff; border-color: #7a1613; }
+        .daw-mini:disabled { opacity: 0.4; }
+        .daw-group {
+          display: flex; align-items: center; gap: 6px; padding: 3px 8px;
+          background: var(--d-well); border: 1px solid var(--d-line); border-radius: 4px;
+          box-shadow: inset 0 1px 4px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.06);
+        }
+        .daw-group-col { flex-direction: column; align-items: center; gap: 1px; padding: 2px 10px; }
+        .daw-bpm { font-family: var(--led); font-size: 19px; font-weight: 700; line-height: 1.05; min-width: 52px; text-align: center; }
+        .daw-counter { font-family: var(--led); font-size: 21px; font-weight: 700; line-height: 1.05; letter-spacing: 0.04em; white-space: nowrap; }
+        .daw-counter.rec { color: #ff5a52; }
+        .daw-counter-time { font-family: var(--led); font-size: 11px; color: var(--d-dim); white-space: nowrap; }
+        .daw-step {
+          width: 20px; height: 26px; border-radius: 3px; background: var(--d-panel2); color: var(--d-dim);
+          border: 1px solid var(--d-line); font-size: 14px; font-weight: 700; line-height: 1;
+        }
+        .daw-step:hover { color: var(--d-text); }
+        .daw-transport { display: flex; align-items: center; gap: 4px; }
+        .daw-tbtn {
+          width: 44px; height: 38px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+          background: linear-gradient(180deg, #43474d, #303337); color: var(--d-text);
+          border: 1px solid var(--d-line); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 1px 3px rgba(0,0,0,0.4);
+          font-size: 15px;
+        }
+        .daw-tbtn:hover { background: linear-gradient(180deg, #4c5057, #363a3f); }
+        .daw-tbtn:disabled { opacity: 0.35; }
+        .daw-tbtn.play.on { background: linear-gradient(180deg, #f2f4f5, #c9ced3); color: #17181a; }
+        .daw-tbtn.rec { color: var(--d-red); }
+        .daw-tbtn.rec.on { background: linear-gradient(180deg, #ff6a62, #c81f1a); color: #fff; box-shadow: 0 0 12px rgba(229,50,45,0.55); }
+        .daw-tbtn.loop.on { background: var(--d-amber); color: #17181a; }
+        .daw-loopinfo { font-family: var(--led); font-size: 10px; line-height: 1.5; color: var(--d-dim); white-space: nowrap; }
+        .daw-loopinfo b { color: var(--d-text); font-weight: 600; }
+        .daw-top-spacer { flex: 1; }
+        .daw-status { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--d-dim); white-space: nowrap; }
+
+        /* --- main area --- */
+        .daw-main { display: flex; flex: 1; min-height: 0; }
+        .daw-routing {
+          width: 248px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0;
+          background: var(--d-panel); border-right: 1px solid var(--d-line);
+        }
+        .daw-routing-head {
+          display: flex; align-items: center; gap: 6px; padding: 8px 10px;
+          border-bottom: 1px solid var(--d-line); font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+        }
+        .daw-routing-head .grow { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .daw-routing-body { flex: 1; overflow-y: auto; padding: 8px 10px 14px; }
+        .daw-routing-current {
+          background: var(--d-well); border: 1px solid var(--d-line); border-radius: 4px;
+          padding: 7px 9px; margin-bottom: 10px; font-size: 11px; line-height: 1.5;
+        }
+        .daw-routing-current .cur { color: var(--d-amber); font-weight: 700; word-break: break-word; }
+        .daw-route-dev {
+          width: 100%; text-align: left; padding: 7px 9px; border-radius: 3px; font-size: 12px;
+          color: var(--d-text); display: flex; align-items: center; gap: 6px;
+        }
+        .daw-route-dev:hover { background: rgba(255,255,255,0.06); }
+        .daw-route-dev.sel { background: #3d434b; color: var(--d-amber); font-weight: 700; }
+        .daw-route-dev .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .daw-route-chans { margin: 2px 0 8px 14px; border-left: 1px solid var(--d-line2); padding-left: 8px; }
+        .daw-route-chan {
+          width: 100%; text-align: left; padding: 5px 8px; border-radius: 3px; font-size: 11px; color: var(--d-dim);
+          font-family: var(--led);
+        }
+        .daw-route-chan:hover { background: rgba(255,255,255,0.06); color: var(--d-text); }
+        .daw-route-chan.sel { background: #274b63; color: #bfe3fb; font-weight: 700; }
+        .daw-routing-note { font-size: 11px; line-height: 1.6; color: var(--d-dim); margin: 8px 0 0; }
+
+        /* --- selected-track channel strip --- */
+        .daw-strip {
+          width: 172px; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; overflow-y: auto;
+          background: linear-gradient(180deg, #33363b, #2a2c2f); border-right: 1px solid var(--d-line);
+          padding: 8px 10px 10px; gap: 7px;
+        }
+        .daw-strip > * { flex-shrink: 0; }
+        .daw-strip-title {
+          font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-align: center;
+          padding: 5px 4px; border-radius: 3px; background: var(--d-well); border: 1px solid var(--d-line);
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .daw-sec { border-top: 1px solid var(--d-line2); padding-top: 6px; }
+        .daw-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+        .daw-input-btn {
+          width: 100%; text-align: left; padding: 6px 8px; border-radius: 3px; font-size: 11px; font-weight: 600;
+          background: #274b63; color: #bfe3fb; border: 1px solid var(--d-line);
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .daw-input-btn:hover { background: #2f5875; }
+        .daw-strip-row { display: flex; gap: 4px; margin-top: 5px; }
+        .daw-strip-row .daw-mini { flex: 1; min-width: 0; justify-content: center; height: 24px; padding: 0 3px; }
+        .daw-fx-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+        .daw-fx-row .daw-label { width: 44px; flex-shrink: 0; }
+        .daw-fx-val { width: 42px; flex-shrink: 0; text-align: right; font-family: var(--led); font-size: 10px; color: var(--d-dim); }
+        input[type="range"].daw-range {
+          -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 18px; background: transparent; cursor: pointer;
+        }
+        input[type="range"].daw-range::-webkit-slider-runnable-track {
+          height: 4px; border-radius: 2px;
+          background: linear-gradient(to right, var(--fill, #4aa8e0) 0%, var(--fill, #4aa8e0) var(--pct, 50%), #141517 var(--pct, 50%), #141517 100%);
+          box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+        }
+        input[type="range"].daw-range::-webkit-slider-thumb {
+          -webkit-appearance: none; appearance: none; width: 12px; height: 16px; margin-top: -6px; border-radius: 2px;
+          background: linear-gradient(180deg, #d7dce1, #8b939c); border: 1px solid #101112;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.7);
+        }
+        input[type="range"].daw-range::-moz-range-track { height: 4px; border-radius: 2px; background: #141517; }
+        input[type="range"].daw-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--fill, #4aa8e0); }
+        input[type="range"].daw-range::-moz-range-thumb {
+          width: 12px; height: 16px; border-radius: 2px;
+          background: linear-gradient(180deg, #d7dce1, #8b939c); border: 1px solid #101112;
+        }
+        .daw-fader-zone { display: flex; gap: 8px; align-items: stretch; justify-content: center; padding-top: 2px; }
+        .daw-vfader-wrap { position: relative; width: 34px; height: 158px; flex-shrink: 0; }
+        input[type="range"].daw-vfader {
+          -webkit-appearance: none; appearance: none; position: absolute; top: 50%; left: 50%;
+          width: 158px; height: 30px; background: transparent; cursor: pointer;
+          transform: translate(-50%, -50%) rotate(-90deg);
+        }
+        input[type="range"].daw-vfader::-webkit-slider-runnable-track {
+          height: 5px; border-radius: 2px;
+          background: linear-gradient(to right, var(--fill, #4aa8e0) 0%, var(--fill, #4aa8e0) var(--pct, 50%), #141517 var(--pct, 50%), #141517 100%);
+          box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+        }
+        input[type="range"].daw-vfader::-webkit-slider-thumb {
+          -webkit-appearance: none; appearance: none; width: 30px; height: 17px; margin-top: -6px; border-radius: 3px;
+          background: linear-gradient(180deg, #e6eaee, #9aa2ab 55%, #6d747c); border: 1px solid #101112;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+        input[type="range"].daw-vfader::-moz-range-track { height: 5px; border-radius: 2px; background: #141517; }
+        input[type="range"].daw-vfader::-moz-range-progress { height: 5px; border-radius: 2px; background: var(--fill, #4aa8e0); }
+        input[type="range"].daw-vfader::-moz-range-thumb {
+          width: 30px; height: 17px; border-radius: 3px;
+          background: linear-gradient(180deg, #e6eaee, #9aa2ab 55%, #6d747c); border: 1px solid #101112;
+        }
+        .daw-vmeter {
+          position: relative; width: 12px; height: 158px; flex-shrink: 0; border-radius: 2px; overflow: hidden;
+          background: #141517; border: 1px solid var(--d-line); box-shadow: inset 0 1px 4px rgba(0,0,0,0.8);
+        }
+        .daw-vmeter-fill {
+          position: absolute; left: 0; right: 0; bottom: 0; height: 0%;
+          background: linear-gradient(0deg, #2ea86a 0%, #3ddc84 55%, #ffb020 78%, #e5322d 96%);
+          transition: height 60ms linear;
+        }
+        .daw-vmeter::after {
+          content: ""; position: absolute; inset: 0; pointer-events: none;
+          background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 5px, rgba(0,0,0,0.6) 5px 6px);
+        }
+        .daw-scale { display: flex; flex-direction: column; justify-content: space-between; height: 158px; padding: 1px 0;
+          font-family: var(--led); font-size: 8px; color: var(--d-faint); text-align: right; }
+        .daw-strip-vol { text-align: center; font-family: var(--led); font-size: 11px; color: var(--d-dim); }
+
+        /* --- timeline --- */
+        .daw-center { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #1e2022; }
+        .daw-tl { flex: 1; min-height: 0; display: flex; }
+        .daw-headers { width: 286px; flex-shrink: 0; display: flex; flex-direction: column; background: var(--d-panel); border-right: 1px solid var(--d-line); overflow: hidden; }
+        .daw-headers-top {
+          height: 46px; flex-shrink: 0; padding: 5px 10px; border-bottom: 1px solid var(--d-line);
+          display: flex; flex-direction: column; justify-content: center; gap: 2px;
+          font-size: 10px; color: var(--d-dim); line-height: 1.45;
+        }
+        .daw-headers-top b { color: var(--d-text); letter-spacing: 0.1em; font-size: 9px; }
+        .daw-head {
+          height: clamp(74px, calc((100dvh - 152px) / 8), 96px); flex-shrink: 0; padding: 6px 8px 6px 12px; position: relative;
+          display: flex; flex-direction: column; justify-content: space-between;
+          border-bottom: 1px solid var(--d-line); cursor: pointer;
+          background: linear-gradient(180deg, #32353a, #2b2d30);
+        }
+        .daw-head::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--tc, #4aa8e0); }
+        .daw-head.sel { background: linear-gradient(180deg, #3d4249, #34383e); box-shadow: inset 0 0 0 1px var(--d-line2); }
+        .daw-head.armed { box-shadow: inset 0 0 0 1px rgba(229,50,45,0.65); }
+        .daw-head-row1 { display: flex; align-items: center; gap: 5px; }
+        .daw-head-name {
+          flex: 1; min-width: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase;
+        }
+        .daw-head-dur { font-family: var(--led); font-size: 10px; color: var(--d-faint); }
+        .daw-hbtn {
+          width: 24px; height: 20px; border-radius: 3px; font-size: 10px; font-weight: 800;
+          background: #3a3e44; color: var(--d-dim); border: 1px solid var(--d-line);
+          display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .daw-hbtn:hover { color: var(--d-text); }
+        .daw-hbtn.arm { color: var(--d-red); }
+        .daw-hbtn.arm.on { background: var(--d-red); color: #fff; }
+        .daw-hbtn.mon.on { background: var(--d-accent); color: #0b1c2a; }
+        .daw-hbtn.solo.on { background: var(--d-green); color: #0b2416; }
+        .daw-hbtn.mute.on { background: var(--d-amber); color: #241b04; }
+        .daw-head-row2 { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+        .daw-head-in {
+          flex: 1; min-width: 0; text-align: left; height: 19px; padding: 0 6px; border-radius: 3px;
+          background: #274b63; color: #bfe3fb; font-size: 10px; font-weight: 600;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--d-line);
+        }
+        .daw-head-in:hover { background: #2f5875; }
+        .daw-head-row3 { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+        .daw-head-fader { display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0; }
+        .daw-head-fader .daw-label { width: 24px; flex-shrink: 0; white-space: nowrap; }
+        .daw-head-fader .daw-fx-val { width: 23px; }
+        .daw-name-input {
+          flex: 1; min-width: 0; height: 22px; padding: 0 6px; border-radius: 3px;
+          background: var(--d-well); color: var(--d-text); border: 1px solid var(--d-accent); font-size: 12px; outline: none;
+        }
+        .daw-scroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; position: relative; background: #1e2022; }
+        .daw-tl-content { position: relative; min-height: 100%; }
+        .daw-ruler {
+          height: 46px; position: relative; cursor: pointer;
+          background: linear-gradient(180deg, #33363b, #2a2c2f); border-bottom: 1px solid var(--d-line);
+        }
+        .daw-ruler-bar { position: absolute; top: 3px; font-family: var(--led); font-size: 10px; color: var(--d-dim); transform: translateX(3px); }
+        .daw-ruler-time { position: absolute; top: 19px; font-family: var(--led); font-size: 9px; color: var(--d-faint); transform: translateX(3px); }
+        .daw-ruler-tempo { position: absolute; top: 33px; left: 3px; font-family: var(--led); font-size: 9px; color: var(--d-faint); }
+        .daw-lane {
+          height: clamp(74px, calc((100dvh - 152px) / 8), 96px); position: relative; border-bottom: 1px solid #141517;
+          background-color: #222426;
+        }
+        .daw-lane.sel { background-color: #26292d; }
+        .daw-clip {
+          position: absolute; top: 5px; bottom: 5px; left: 0; border-radius: 3px; overflow: hidden;
+          background: var(--tc, #4aa8e0); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.35), 0 1px 4px rgba(0,0,0,0.45);
+          min-width: 3px;
+        }
+        .daw-clip.dim { opacity: 0.45; }
+        .daw-clip.live { background: #7a1d1a; box-shadow: inset 0 0 0 1px rgba(255,90,82,0.8); }
+        .daw-clip-name {
+          position: absolute; top: 2px; left: 6px; right: 6px; z-index: 2;
+          font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: rgba(10,16,22,0.85);
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase;
+        }
+        .daw-clip.live .daw-clip-name { color: #ffd9d6; }
+        .daw-clip canvas { position: absolute; left: 0; right: 0; top: 15px; bottom: 2px; width: 100%; height: calc(100% - 17px); display: block; }
+        .daw-lane-empty {
+          position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+          font-size: 11px; color: #565d65; pointer-events: none; white-space: nowrap;
+        }
+        .daw-region { position: absolute; top: 46px; bottom: 0; pointer-events: none; z-index: 3; }
+        .daw-region.loop { background: rgba(232,185,60,0.10); box-shadow: inset 1px 0 0 rgba(232,185,60,0.65), inset -1px 0 0 rgba(232,185,60,0.65); }
+        .daw-region.punch { background: rgba(229,50,45,0.12); box-shadow: inset 1px 0 0 rgba(229,50,45,0.7), inset -1px 0 0 rgba(229,50,45,0.7); }
+        .daw-playhead {
+          position: absolute; top: 0; bottom: 0; width: 1px; z-index: 5; pointer-events: none;
+          background: rgba(255,255,255,0.92); box-shadow: 0 0 6px rgba(255,255,255,0.45);
+        }
+        .daw-playhead::before {
+          content: ""; position: absolute; top: 0; left: -5px;
+          border: 5px solid transparent; border-top: 7px solid rgba(255,255,255,0.92); border-bottom: none;
+        }
+
+        /* --- mixer view (centre) --- */
+        .daw-mixer { flex: 1; min-height: 0; display: flex; gap: 6px; padding: 10px; overflow-x: auto; background: #1e2022; }
+        .daw-mix-strip {
+          flex: 1; min-width: 118px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+          background: linear-gradient(180deg, #33363b, #2a2c2f); border: 1px solid var(--d-line);
+          border-top: 4px solid var(--tc, #4aa8e0); border-radius: 4px; padding: 8px 8px 10px; cursor: pointer;
+        }
+        .daw-mix-strip.sel { box-shadow: inset 0 0 0 1px var(--d-line2); background: linear-gradient(180deg, #3a3e45, #303338); }
+        .daw-mix-strip .daw-head-in { flex: none; height: 22px; }
+        .daw-mix-name { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+          max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .daw-mix-strip .daw-vfader-wrap, .daw-mix-strip .daw-vmeter, .daw-mix-strip .daw-scale { height: 220px; }
+        .daw-mix-strip input[type="range"].daw-vfader { width: 220px; }
+
+        /* --- master rail --- */
+        .daw-master {
+          width: 92px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 7px;
+          background: linear-gradient(180deg, #33363b, #2a2c2f); border-left: 1px solid var(--d-line);
+          padding: 8px 8px 10px; overflow-y: auto;
+        }
+        .daw-master-meters { display: flex; gap: 5px; align-items: stretch; }
+        .daw-master .daw-vmeter { width: 14px; height: 300px; }
+        .daw-master .daw-scale { height: 300px; }
+        .daw-lr { display: flex; gap: 5px; font-family: var(--led); font-size: 10px; color: var(--d-dim); }
+        .daw-lr span { width: 14px; text-align: center; }
+        .daw-master .daw-vfader-wrap { height: 120px; }
+        .daw-master input[type="range"].daw-vfader { width: 120px; }
+        .daw-master .daw-mini { width: 100%; justify-content: center; height: 24px; }
+        .daw-master input[type="range"].daw-range { flex: none; width: 100%; }
+        .daw-master .daw-label { white-space: nowrap; }
+        .daw-gr { width: 100%; height: 8px; border-radius: 2px; background: #141517; overflow: hidden; border: 1px solid var(--d-line); }
+        .daw-gr-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffb020, #e5322d); transition: width 60ms linear; }
+
+        /* --- bottom bar --- */
+        .daw-bottom {
+          display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+          padding: 5px 10px; background: linear-gradient(180deg, #2e3033, #26282b);
+          border-top: 1px solid var(--d-line); font-size: 11px; color: var(--d-dim);
+        }
+        .daw-bottom .sep { width: 1px; height: 20px; background: var(--d-line2); flex-shrink: 0; }
+        .daw-dev { display: flex; align-items: center; gap: 5px; min-width: 0; }
+        .daw-dev select {
+          height: 24px; max-width: 210px; padding: 0 20px 0 7px; border-radius: 3px;
+          background-color: var(--d-well); color: var(--d-text); border: 1px solid var(--d-line);
+          font-size: 11px; font-weight: 600; -webkit-appearance: none; appearance: none; cursor: pointer; outline: none;
+          background-image:
+            linear-gradient(45deg, rgba(0,0,0,0) 50%, #9aa1a8 50%),
+            linear-gradient(135deg, #9aa1a8 50%, rgba(0,0,0,0) 50%);
+          background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+          background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .daw-dev select:focus-visible { box-shadow: 0 0 0 2px var(--d-accent); }
+        .daw-bottom-spacer { flex: 1; }
+        .daw-save { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+        .daw-save .save-dot { background: var(--d-green); }
+        .daw-rate { font-family: var(--led); font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+      }
+      @media (min-width: 1024px) and (max-width: 1279px) {
+        .daw-headers { width: 246px; }
+        .daw-strip { width: 156px; }
+        .daw-routing { width: 220px; }
+        .daw-counter { font-size: 18px; }
+        .daw-tbtn { width: 38px; }
+      }
     </style>
   </head>
   <body>
@@ -1542,6 +1916,123 @@
         <p class="footer-note">Arm a track and record, import audio onto any track, shape it with the FX inserts, then export the mix or stems. Punch-in replaces just the marked region of a take; loop and click live in the transport bar up top. Takes and settings auto-save in this session as you work; exported files land in your Downloads folder.</p>
       </main>
 
+      <!-- PC DAW layout (wide screens only; phone layout above is untouched) -->
+      <div id="daw" aria-label="SetuBro DAW">
+        <div class="daw-top">
+          <div class="daw-brand">
+            <svg viewBox="0 0 72 72" aria-hidden="true" focusable="false"><path d="M36 7 L65 36 L36 65 L7 36 Z" fill="#26292d" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/><line x1="36" y1="23" x2="36" y2="49" stroke="#93a7b5" stroke-width="4" stroke-linecap="round"/><rect x="24" y="32" width="24" height="8" rx="4" fill="#ffffff"/></svg>
+            <div>
+              <div class="daw-brand-name">SETUBRO</div>
+              <div class="daw-brand-sub">PRO · MULTI-TRACK</div>
+            </div>
+          </div>
+          <div class="daw-session">
+            <span class="daw-label">Session</span>
+            <div class="daw-session-row">
+              <button type="button" class="daw-session-name" id="daw-session-name" aria-label="Rename session">Untitled Session</button>
+              <button type="button" class="daw-mini" id="daw-projects" aria-label="Open saved projects">Projects</button>
+            </div>
+          </div>
+          <div class="daw-group" role="group" aria-label="View">
+            <button type="button" class="daw-mini" id="daw-view-timeline" aria-label="Timeline view">Timeline</button>
+            <button type="button" class="daw-mini" id="daw-view-mixer" aria-label="Mixer view">Mixer</button>
+          </div>
+          <div class="daw-group daw-group-col" aria-label="Tempo">
+            <span class="daw-label">BPM · 4/4</span>
+            <div style="display:flex;align-items:center;gap:4px">
+              <button type="button" class="daw-step" id="daw-bpm-down" aria-label="Decrease tempo by 1 BPM">−</button>
+              <span class="daw-bpm" id="daw-bpm">120.0</span>
+              <button type="button" class="daw-step" id="daw-bpm-up" aria-label="Increase tempo by 1 BPM">+</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;justify-content:center">
+            <button type="button" class="daw-mini" id="daw-click" aria-label="Toggle metronome click" aria-pressed="false">CLICK</button>
+            <button type="button" class="daw-mini" id="daw-tap" aria-label="Tap tempo">TAP</button>
+          </div>
+          <div class="daw-group daw-group-col" aria-label="Counter">
+            <span class="daw-label">Counter · Bars | Beats</span>
+            <span class="daw-counter" id="daw-counter">1 | 1 | 000</span>
+            <span class="daw-counter-time" id="daw-counter-time">0:00.0 / 0:00.0</span>
+          </div>
+          <div class="daw-transport" role="group" aria-label="Transport">
+            <button type="button" class="daw-tbtn" id="daw-stop" aria-label="Stop and return to start">■</button>
+            <button type="button" class="daw-tbtn play" id="daw-play" aria-label="Play mix">▶</button>
+            <button type="button" class="daw-tbtn rec" id="daw-rec" aria-label="Record" aria-pressed="false">●</button>
+            <button type="button" class="daw-tbtn loop" id="daw-loop" aria-label="Toggle loop playback" aria-pressed="false">↻</button>
+          </div>
+          <div class="daw-loopinfo" aria-label="Loop and punch ranges">
+            <div>LOOP&nbsp; <b id="daw-loop-range">—</b></div>
+            <div>PUNCH <b id="daw-punch-range">—</b></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;justify-content:center">
+            <button type="button" class="daw-mini" id="daw-punch" aria-label="Toggle punch-in recording" aria-pressed="false">PUNCH</button>
+            <span class="daw-status" id="daw-status">NO TAKES YET</span>
+          </div>
+          <div class="daw-top-spacer"></div>
+          <div style="display:flex;flex-direction:column;gap:4px;justify-content:center">
+            <button type="button" class="daw-mini" id="daw-install" aria-label="Install SetuBro as an app">Install App</button>
+            <span class="daw-label" style="text-align:right">Monitor · <span id="daw-monitor-db">-0.9 dB</span></span>
+          </div>
+        </div>
+
+        <div class="daw-main">
+          <aside class="daw-routing" id="daw-routing" hidden aria-label="Track input routing"></aside>
+          <aside class="daw-strip" id="daw-strip" aria-label="Selected track channel strip"></aside>
+          <section class="daw-center" id="daw-center" aria-label="Timeline"></section>
+          <aside class="daw-master" aria-label="Master output">
+            <span class="daw-label">Master</span>
+            <div class="daw-master-meters">
+              <div class="daw-scale" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span><span>36</span><span>48</span><span>60</span></div>
+              <div>
+                <div style="display:flex;gap:5px">
+                  <div class="daw-vmeter" role="meter" aria-label="Master left level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="daw-meter-l"><div class="daw-vmeter-fill" id="daw-meter-l-fill"></div></div>
+                  <div class="daw-vmeter" role="meter" aria-label="Master right level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="daw-meter-r"><div class="daw-vmeter-fill" id="daw-meter-r-fill"></div></div>
+                </div>
+                <div class="daw-lr" aria-hidden="true"><span>L</span><span>R</span></div>
+              </div>
+            </div>
+            <span class="daw-label">Monitor</span>
+            <div class="daw-vfader-wrap">
+              <input type="range" class="daw-vfader" id="daw-master-fader" min="0" max="1" step="0.01" value="0.9" style="--fill:#e8eaec" aria-label="Monitor level (master volume)" />
+            </div>
+            <span class="daw-strip-vol" id="daw-master-val">90</span>
+            <button type="button" class="daw-mini" id="daw-limiter" aria-label="Toggle master limiter" aria-pressed="false">LIMITER OFF</button>
+            <span class="daw-label">Ceiling <span id="daw-limiter-val">-1.0</span> dB</span>
+            <input type="range" class="daw-range" id="daw-limiter-fader" min="-24" max="0" step="0.5" value="-1" style="--fill:#e5322d;width:100%" aria-label="Limiter threshold in decibels" />
+            <span class="daw-label">GR</span>
+            <div class="daw-gr" role="meter" aria-label="Limiter gain reduction" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="daw-gr"><div class="daw-gr-fill" id="daw-gr-fill"></div></div>
+          </aside>
+        </div>
+
+        <div class="daw-bottom">
+          <span class="daw-rate" id="daw-rate">— kHz</span>
+          <span class="sep" aria-hidden="true"></span>
+          <div class="daw-dev">
+            <label class="daw-label" for="daw-device-input">IN</label>
+            <select id="daw-device-input" aria-label="Default recording input device (sound card or microphone)"><option value="">System default</option></select>
+          </div>
+          <div class="daw-dev" id="daw-device-output-field">
+            <label class="daw-label" for="daw-device-output">OUT</label>
+            <select id="daw-device-output" aria-label="Playback output device (sound card or speakers)"><option value="">System default</option></select>
+          </div>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" class="daw-mini" id="daw-loop-start" aria-label="Set loop start at playhead">Loop start</button>
+          <button type="button" class="daw-mini" id="daw-loop-end" aria-label="Set loop end at playhead">Loop end</button>
+          <button type="button" class="daw-mini" id="daw-punch-in" aria-label="Set punch-in point at playhead">Punch in</button>
+          <button type="button" class="daw-mini" id="daw-punch-out" aria-label="Set punch-out point at playhead">Punch out</button>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="daw-label">Zoom</span>
+          <button type="button" class="daw-mini" id="daw-zoom-out" aria-label="Zoom timeline out">−</button>
+          <button type="button" class="daw-mini" id="daw-zoom-in" aria-label="Zoom timeline in">+</button>
+          <div class="daw-bottom-spacer"></div>
+          <span class="daw-save" role="status"><span class="save-dot" aria-hidden="true"></span><span id="daw-save-text">All changes saved</span></span>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" class="daw-mini" id="daw-export-wav" aria-label="Export mix as WAV">MIX WAV</button>
+          <button type="button" class="daw-mini" id="daw-export-mp3" aria-label="Export mix as MP3">MIX MP3</button>
+          <button type="button" class="daw-mini" id="daw-export-stems" aria-label="Export all tracks as stem WAV files">ALL STEMS</button>
+        </div>
+      </div>
+
       <input type="file" id="import-input" accept="audio/*" aria-label="Choose an audio file to import" hidden />
     </div>
 
@@ -1653,7 +2144,8 @@
         volume: 0.8, pan: 0, muted: false, solo: false, armed: false,
         hasAudio: false, mimeType: null, durationSec: 0, peaks: [],
         eqLow: 0, eqMid: 0, eqHigh: 0, reverbMix: 0,
-        compEnabled: false, compThreshold: -24, compRatio: 4
+        compEnabled: false, compThreshold: -24, compRatio: 4,
+        inputDeviceId: "", inputLabel: "", inputChannel: 0, monitor: false
       };
     }
     function defaultProject(name) {
@@ -1777,6 +2269,8 @@
       confirmingClear: -1,  // track index awaiting delete confirm
       fxTrack: -1,          // track index with FX panel open
       importing: -1,
+      selectedTrack: 0,   // DAW channel strip track
+      routingTrack: -1,   // DAW input-routing panel track, -1 = closed
       stemming: -1,
       exporting: null,      // "WAV" | "MP3" | "STEMS" | null
       lastSavedAt: null     // ms timestamp of the last successful save
@@ -1825,6 +2319,7 @@
     function showMicError(msg) {
       $("mic-alert-text").textContent = msg;
       $("mic-alert").hidden = false;
+      if (window.innerWidth >= 1024) showNotice(msg);
     }
     function clearMicError() { $("mic-alert").hidden = true; }
 
@@ -1991,7 +2486,9 @@
       sources: {},   // idx -> {src, fx, gain, pan, analyser}
       playStartCtx: 0, playStartPos: 0, raf: 0,
       metro: null,   // {timer, nextTime, beat}
-      rec: null      // recording session object
+      rec: null,     // recording session object
+      monitor: null, // input-monitor session object
+      analyserL: null, analyserR: null // stereo master meters (DAW rail)
     };
 
     function ensureCtx() {
@@ -2004,7 +2501,13 @@
       var analyser = ctx.createAnalyser();
       analyser.fftSize = 2048;
       master.connect(limiter); limiter.connect(analyser); analyser.connect(ctx.destination);
+      var splitter = ctx.createChannelSplitter(2);
+      var analyserL = ctx.createAnalyser(); analyserL.fftSize = 1024;
+      var analyserR = ctx.createAnalyser(); analyserR.fftSize = 1024;
+      limiter.connect(splitter);
+      try { splitter.connect(analyserL, 0); splitter.connect(analyserR, 1); } catch (e) { /* mono */ }
       engine.ctx = ctx; engine.master = master; engine.limiter = limiter; engine.analyser = analyser;
+      engine.analyserL = analyserL; engine.analyserR = analyserR;
       engine.impulse = makeImpulse(ctx);
       // Route playback to the remembered sound card output, if one is set.
       if (typeof devicePrefs !== "undefined" && devicePrefs.outputId) {
@@ -2298,6 +2801,12 @@
         var outputs = devices.filter(function (d) { return d.kind === "audiooutput"; });
         fillDeviceSelect(inSel, inputs, "audioinput", devicePrefs.inputId);
         fillDeviceSelect(outSel, outputs, "audiooutput", devicePrefs.outputId);
+        dawState.inputs = inputs.filter(function (d) { return d.deviceId && d.deviceId !== "default" && d.deviceId !== "communications"; });
+        dawState.outputs = outputs.filter(function (d) { return d.deviceId && d.deviceId !== "default" && d.deviceId !== "communications"; });
+        var dawIn = $("daw-device-input"), dawOut = $("daw-device-output");
+        if (dawIn) fillDeviceSelect(dawIn, inputs, "audioinput", devicePrefs.inputId);
+        if (dawOut) fillDeviceSelect(dawOut, outputs, "audiooutput", devicePrefs.outputId);
+        if (state.routingTrack >= 0 && !state.recording) renderDaw();
         var relevant = outputSelectionSupported() ? inputs.concat(outputs) : inputs;
         var unlabeled = relevant.some(function (d) {
           return !d.label && d.deviceId !== "default" && d.deviceId !== "communications";
@@ -2338,23 +2847,25 @@
       });
     }
 
-    /* Open the mic on the selected input device (exact constraint),
-       falling back to the system default if that device is gone. */
-    function getMicStream() {
-      var id = devicePrefs.inputId;
+    /* Open the mic on a track's routed input device (exact constraint),
+       falling back to the global IN / system default if that device is
+       gone. With no track index, the global IN selector applies. */
+    function getMicStream(trackIdx) {
+      var t = (typeof trackIdx === "number" && state.project) ? state.project.tracks[trackIdx] : null;
+      var id = (t && t.inputDeviceId) ? t.inputDeviceId : devicePrefs.inputId;
+      var channel = t ? (t.inputChannel || 0) : 0;
+      var base = {
+        echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+        channelCount: { ideal: channel > 0 ? Math.max(2, channel) : 2 }
+      };
       if (!id) {
-        return navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: false, noiseSuppression: false }
-        });
+        return navigator.mediaDevices.getUserMedia({ audio: base });
       }
-      return navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, deviceId: { exact: id } }
-      }).catch(function (err) {
+      var exact = Object.assign({}, base, { deviceId: { exact: id } });
+      return navigator.mediaDevices.getUserMedia({ audio: exact }).catch(function (err) {
         if (err && (err.name === "OverconstrainedError" || err.name === "NotFoundError")) {
-          return navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: false, noiseSuppression: false }
-          }).then(function (stream) {
-            showNotice("Selected input wasn't found — recording with the system default input.");
+          return navigator.mediaDevices.getUserMedia({ audio: base }).then(function (stream) {
+            showNotice("Selected input wasn't found — using the system default input.");
             refreshDevices();
             return stream;
           });
@@ -2367,7 +2878,7 @@
       var inSel = $("device-input"), outSel = $("device-output");
       if (!inSel || !outSel) return;
       // Safari/iOS cannot switch output: hide OUT, IN takes the full row.
-      if (!outputSelectionSupported()) $("device-output-field").hidden = true;
+      if (!outputSelectionSupported()) { $("device-output-field").hidden = true; var dawOutField = $("daw-device-output-field"); if (dawOutField) dawOutField.hidden = true; }
       inSel.addEventListener("change", function () {
         devicePrefs.inputId = inSel.value;
         saveDevicePrefs();
@@ -2409,7 +2920,9 @@
       var punch = !!(p.punchEnabled && p.punchOut > p.punchIn);
       if (!punch) { stopPlayback(); state.position = 0; }
 
-      getMicStream().then(function (stream) {
+      stopMonitor();
+      if (state.project.tracks[target].monitor) state.project.tracks[target].monitor = false;
+      getMicStream(target).then(function (stream) {
         clearMicError();
         // Permission is granted now: real device names become available,
         // and a remembered output can be applied if it was waiting on it.
@@ -2417,12 +2930,16 @@
         var ctx = ensureCtx();
         var resumeP = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
         return resumeP.then(function () {
-          var source = ctx.createMediaStreamSource(stream);
-          var analyser = ctx.createAnalyser();
-          analyser.fftSize = 2048;
-          source.connect(analyser);
+          var proc = processInputStream(stream, state.project.tracks[target].inputChannel || 0, ctx);
+          var analyser = proc.analyser;
+          var recStream = stream;
+          if (state.project.tracks[target].inputChannel > 0) {
+            var dest = ctx.createMediaStreamDestination();
+            proc.output.connect(dest);
+            recStream = dest.stream;
+          }
           var chunks = [];
-          var recorder = new MediaRecorder(stream);
+          var recorder = new MediaRecorder(recStream);
           recorder.ondataavailable = function (e) { if (e.data.size > 0) chunks.push(e.data); };
           recorder.onstop = function () {
             var type = recorder.mimeType || "audio/webm";
@@ -2908,6 +3425,7 @@
       if (!root || !root.querySelectorAll) return;
       root.querySelectorAll("button").forEach(function (b) {
         if (b.classList.contains("engraved")) return;
+        if (b.closest && b.closest("#daw")) return;
         var probe = b.cloneNode(true);
         probe.querySelectorAll("svg, .btn-brand").forEach(function (n) { n.remove(); });
         if (!probe.textContent || !probe.textContent.trim()) return;
@@ -3147,13 +3665,16 @@
         slot.innerHTML = "";
       }
       lastFxRendered = state.fxTrack;
-      var nameInput = document.querySelector("[data-name-input]");
-      if (nameInput) { nameInput.focus(); nameInput.select(); }
+      var nameInputs = document.querySelectorAll("[data-name-input]");
+      var nameInput = null;
+      nameInputs.forEach(function (n) { if (n.offsetParent !== null) nameInput = n; });
+      if (nameInput && window.innerWidth < 1024) { nameInput.focus(); nameInput.select(); }
       drawAllWaveforms();
       drawStripMeters();
       engraveButtons($("lane-list"));
       engraveButtons($("strip-grid"));
       engraveButtons($("fx-slot"));
+      renderDaw();
     }
 
     /* Apply an FX patch live (running chain) + state; persist on commit. */
@@ -3210,6 +3731,7 @@
       $("rec-stop-icon").hidden = !state.recording;
       syncExportButtons();
       syncSavePanel();
+      renderDaw();
     }
     function syncExportButtons() {
       var dis = !anyAudio() || state.recording || !!state.exporting;
@@ -3219,6 +3741,11 @@
       $("btn-export-wav").querySelector("span").textContent = state.exporting === "WAV" ? "RENDERING…" : "MIX WAV";
       $("btn-export-mp3").querySelector("span").textContent = state.exporting === "MP3" ? "RENDERING…" : "MIX MP3";
       $("btn-export-stems").querySelector("span").textContent = state.exporting === "STEMS" ? "RENDERING…" : "ALL STEMS";
+      var dawDis = dis;
+      [["daw-export-wav", "WAV", "MIX WAV"], ["daw-export-mp3", "MP3", "MIX MP3"], ["daw-export-stems", "STEMS", "ALL STEMS"]].forEach(function (row) {
+        var el = $(row[0]);
+        if (el) { el.disabled = dawDis; el.textContent = state.exporting === row[1] ? "RENDERING…" : row[2]; }
+      });
     }
     function syncSessionUI() {
       var p = state.project;
@@ -3259,6 +3786,7 @@
       $("view-mixer").classList.toggle("active", state.view === "mixer");
       $("view-mixer").setAttribute("aria-pressed", String(state.view === "mixer"));
       syncSavePanel();
+      renderDaw();
     }
     /* "Where your work is saved" panel: live saved/saving status, take
        count and recorded time, and the exact export filenames. */
@@ -3283,6 +3811,8 @@
       $("save-takes-tail").textContent = takes > 0
         ? takes + " of " + p.tracks.length + " tracks hold a take · " + fmtTime(total) + " recorded."
         : "No takes recorded yet.";
+      var dawSave = $("daw-save-text");
+      if (dawSave) dawSave.textContent = $("save-status-text").textContent;
       var slug = slugify(p.name);
       $("save-filenames").textContent = slug + "-mix.wav, " + slug + "-mix.mp3, " + slug + "-<track>-stem.wav";
     }
@@ -3292,6 +3822,7 @@
     function trackAction(act, idx) {
       var p = state.project, t = p.tracks[idx];
       if (act === "arm") {
+        state.selectedTrack = idx;
         var wasArmed = t.armed;
         p.tracks.forEach(function (x) { x.armed = false; });
         t.armed = !wasArmed;
@@ -3305,7 +3836,10 @@
       } else if (act === "cancel-name") {
         state.editingTrack = -1; renderTracks();
       } else if (act === "save-name") {
-        var input = document.querySelector('[data-name-input="' + idx + '"]');
+        var inputs = document.querySelectorAll('[data-name-input="' + idx + '"]');
+        var input = null;
+        inputs.forEach(function (n) { if (n.offsetParent !== null) input = n; });
+        if (!input) input = inputs[0] || null;
         var name = input ? input.value.trim() : "";
         if (name) { t.name = name; persist(); }
         state.editingTrack = -1; renderTracks(); syncTransport();
@@ -3316,6 +3850,7 @@
       } else if (act === "confirm-clear") {
         clearTrack(idx);
       } else if (act === "fx") {
+        state.selectedTrack = idx;
         state.fxTrack = state.fxTrack === idx ? -1 : idx; renderTracks();
       } else if (act === "fx-close") {
         state.fxTrack = -1; renderTracks();
@@ -3326,6 +3861,7 @@
         liveFx(idx, { compEnabled: !t.compEnabled });
         persist(); renderTracks();
       } else if (act === "import") {
+        state.selectedTrack = idx;
         importTarget = idx;
         $("import-input").click();
       } else if (act === "stem") {
@@ -3333,9 +3869,899 @@
       }
     }
 
+    /* ---------------- PC DAW layout ----------------
+       Wide-screen (PC) interface: transport bar with bars|beats
+       counter, ruler + clip timeline with playhead, track headers,
+       per-track input routing, selected-track channel strip and a
+       stereo master rail. It drives the exact same engine/state as
+       the phone console, which stays untouched below 1024px. */
+    var dawState = {
+      pxPerSec: 20, viewDur: 32, zoom: 1,
+      inputs: [], outputs: [], chanCounts: {}, probing: {},
+      routingExpanded: null, monitorLevel: 0, lastLiveDraw: 0
+    };
+    function normalizeTracks(p) {
+      if (!p || !p.tracks) return;
+      p.tracks.forEach(function (t) {
+        if (typeof t.inputDeviceId !== "string") t.inputDeviceId = "";
+        if (typeof t.inputLabel !== "string") t.inputLabel = "";
+        if (typeof t.inputChannel !== "number") t.inputChannel = 0;
+        if (typeof t.monitor !== "boolean") t.monitor = false;
+      });
+    }
+    function globalInputLabel() {
+      var sel = $("device-input");
+      if (sel && sel.selectedIndex >= 0 && sel.options[sel.selectedIndex]) {
+        return sel.options[sel.selectedIndex].textContent;
+      }
+      return "System default";
+    }
+    function trackInputLabel(t, short) {
+      var base = t.inputDeviceId ? (t.inputLabel || "Input device") : globalInputLabel();
+      if (short && base === "System default") base = "Default";
+      return base + (t.inputChannel > 0 ? " · CH " + t.inputChannel : " · Stereo");
+    }
+    function dawPos() {
+      var rec = engine.rec;
+      if (state.recording && rec && rec.mode !== "punch") {
+        return Math.max(0, (performance.now() - rec.startedAt) / 1000);
+      }
+      if (state.playing && engine.ctx) {
+        return Math.max(0, engine.playStartPos + (engine.ctx.currentTime - engine.playStartCtx));
+      }
+      return state.position;
+    }
+    function dawCounterText(pos) {
+      var bpm = clamp(state.project ? state.project.bpm : 120, 30, 300);
+      var beatDur = 60 / bpm;
+      var beats = pos / beatDur;
+      var bar = Math.floor(beats / 4) + 1;
+      var beat = Math.floor(beats % 4) + 1;
+      var tick = Math.min(999, Math.floor((beats % 1) * 1000));
+      return bar + " | " + beat + " | " + String(tick).padStart(3, "0");
+    }
+    function dawRangeText(a, b, on) {
+      if (!on || !(b > a)) return "—";
+      return fmtTime(a) + " → " + fmtTime(b);
+    }
+    function paintDawRange(el) {
+      var min = parseFloat(el.min), max = parseFloat(el.max), v = parseFloat(el.value);
+      el.style.setProperty("--pct", ((max > min ? (v - min) / (max - min) : 0) * 100) + "%");
+    }
+    function dawScaleHTML() {
+      return '<div class="daw-scale" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span><span>36</span><span>48</span></div>';
+    }
+    function dawHeadHTML(t, idx) {
+      var sel = state.selectedTrack === idx;
+      var h = '<div class="daw-head' + (sel ? " sel" : "") + (t.armed ? " armed" : "") + '" style="--tc:' + t.color + '" data-daw-head="' + idx + '">';
+      h += '<div class="daw-head-row1">';
+      if (state.editingTrack === idx) {
+        h += '<input class="daw-name-input" data-name-input="' + idx + '" aria-label="Rename ' + esc(t.name) + '" value="' + esc(t.name) + '" maxlength="40" />';
+        h += '<button type="button" class="daw-hbtn" data-daw-act="save-name" data-idx="' + idx + '" aria-label="Save track name">✓</button>';
+        h += '<button type="button" class="daw-hbtn" data-daw-act="cancel-name" data-idx="' + idx + '" aria-label="Cancel rename">×</button>';
+      } else {
+        h += '<span class="daw-head-name">' + esc(t.name) + '</span>';
+        h += '<span class="daw-head-dur">' + (t.hasAudio ? fmtTime(t.durationSec || 0) : "empty") + '</span>';
+        h += '<button type="button" class="daw-hbtn arm' + (t.armed ? " on" : "") + '" data-daw-act="arm" data-idx="' + idx + '" aria-label="Arm ' + esc(t.name) + ' for recording" aria-pressed="' + t.armed + '">●</button>';
+        h += '<button type="button" class="daw-hbtn mon' + (t.monitor ? " on" : "") + '" data-daw-act="monitor" data-idx="' + idx + '" aria-label="Input monitor ' + esc(t.name) + '" aria-pressed="' + t.monitor + '">I</button>';
+        h += '<button type="button" class="daw-hbtn solo' + (t.solo ? " on" : "") + '" data-daw-act="solo" data-idx="' + idx + '" aria-label="Solo ' + esc(t.name) + '" aria-pressed="' + t.solo + '">S</button>';
+        h += '<button type="button" class="daw-hbtn mute' + (t.muted ? " on" : "") + '" data-daw-act="mute" data-idx="' + idx + '" aria-label="Mute ' + esc(t.name) + '" aria-pressed="' + t.muted + '">M</button>';
+      }
+      h += '</div>';
+      h += '<div class="daw-head-row2">';
+      h += '<button type="button" class="daw-head-in" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + ': ' + esc(trackInputLabel(t)) + '. Click to change.">IN&nbsp; ' + esc(trackInputLabel(t, true)) + '</button>';
+      h += '<button type="button" class="daw-mini" data-daw-act="fx" data-idx="' + idx + '" aria-label="Inserts for ' + esc(t.name) + '">FX</button>';
+      h += '<button type="button" class="daw-mini" data-daw-act="import" data-idx="' + idx + '" aria-label="Import audio into ' + esc(t.name) + '"' + (state.importing === idx || state.recording ? " disabled" : "") + '>Import</button>';
+      h += '<button type="button" class="daw-mini" data-daw-act="stem" data-idx="' + idx + '" aria-label="Export ' + esc(t.name) + ' as stem WAV"' + (!t.hasAudio || state.stemming === idx || state.recording ? " disabled" : "") + '>Stem</button>';
+      h += '</div>';
+      h += '<div class="daw-head-row3">';
+      h += '<div class="daw-head-fader"><span class="daw-label">Vol</span>' +
+        '<input type="range" class="daw-range" data-daw-vol="' + idx + '" min="0" max="1" step="0.01" value="' + t.volume + '" style="--fill:' + t.color + '" aria-label="Volume for ' + esc(t.name) + '" />' +
+        '<span class="daw-fx-val" data-daw-val="vol-' + idx + '">' + Math.round(t.volume * 100) + '</span></div>';
+      h += '<div class="daw-head-fader"><span class="daw-label">Pan</span>' +
+        '<input type="range" class="daw-range" data-daw-pan="' + idx + '" min="-1" max="1" step="0.01" value="' + t.pan + '" style="--fill:' + t.color + '" aria-label="Pan for ' + esc(t.name) + '" />' +
+        '<span class="daw-fx-val" data-daw-val="pan-' + idx + '">' + fmtPan(t.pan) + '</span></div>';
+      h += '</div></div>';
+      return h;
+    }
+    function dawCenterHTML() {
+      var p = state.project;
+      if (state.view === "mixer") {
+        var mh = '<div class="daw-mixer">';
+        p.tracks.forEach(function (t, idx) {
+          mh += '<div class="daw-mix-strip' + (state.selectedTrack === idx ? " sel" : "") + '" style="--tc:' + t.color + '" data-daw-head="' + idx + '">';
+          mh += '<span class="daw-mix-name">' + esc(t.name) + '</span>';
+          mh += '<span class="daw-head-dur">' + (t.hasAudio ? fmtTime(t.durationSec || 0) : "empty") + '</span>';
+          mh += '<button type="button" class="daw-head-in" style="width:100%" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + '">IN&nbsp; ' + esc(trackInputLabel(t, true)) + '</button>';
+          mh += '<div class="daw-fader-zone">' + dawScaleHTML() +
+            '<div class="daw-vmeter" role="meter" aria-label="Output level for ' + esc(t.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daw-vmeter-fill" id="daw-mix-meter-' + idx + '"></div></div>' +
+            '<div class="daw-vfader-wrap"><input type="range" class="daw-vfader" data-daw-vol="' + idx + '" min="0" max="1" step="0.01" value="' + t.volume + '" style="--fill:' + t.color + '" aria-label="Volume fader for ' + esc(t.name) + '" /></div></div>';
+          mh += '<span class="daw-strip-vol" data-daw-val="vol-' + idx + '">' + Math.round(t.volume * 100) + '</span>';
+          mh += '<div class="daw-head-fader" style="width:100%"><span class="daw-label">Pan</span>' +
+            '<input type="range" class="daw-range" data-daw-pan="' + idx + '" min="-1" max="1" step="0.01" value="' + t.pan + '" style="--fill:' + t.color + '" aria-label="Pan for ' + esc(t.name) + '" />' +
+            '<span class="daw-fx-val" data-daw-val="pan-' + idx + '">' + fmtPan(t.pan) + '</span></div>';
+          mh += '<div class="daw-strip-row" style="width:100%">' +
+            '<button type="button" class="daw-mini' + (t.armed ? " on-red" : "") + '" data-daw-act="arm" data-idx="' + idx + '" aria-label="Arm ' + esc(t.name) + '" aria-pressed="' + t.armed + '">●</button>' +
+            '<button type="button" class="daw-mini' + (t.monitor ? " on" : "") + '" data-daw-act="monitor" data-idx="' + idx + '" aria-label="Input monitor ' + esc(t.name) + '" aria-pressed="' + t.monitor + '">I</button>' +
+            '<button type="button" class="daw-mini' + (t.solo ? " on" : "") + '" data-daw-act="solo" data-idx="' + idx + '" aria-label="Solo ' + esc(t.name) + '" aria-pressed="' + t.solo + '">S</button>' +
+            '<button type="button" class="daw-mini' + (t.muted ? " on" : "") + '" data-daw-act="mute" data-idx="' + idx + '" aria-label="Mute ' + esc(t.name) + '" aria-pressed="' + t.muted + '">M</button></div>';
+          mh += '<div class="daw-strip-row" style="width:100%">' +
+            '<button type="button" class="daw-mini" data-daw-act="fx" data-idx="' + idx + '">FX</button>' +
+            '<button type="button" class="daw-mini" data-daw-act="import" data-idx="' + idx + '"' + (state.importing === idx || state.recording ? " disabled" : "") + '>Import</button>' +
+            '<button type="button" class="daw-mini" data-daw-act="stem" data-idx="' + idx + '"' + (!t.hasAudio || state.stemming === idx || state.recording ? " disabled" : "") + '>Stem</button></div>';
+          mh += '</div>';
+        });
+        return mh + '</div>';
+      }
+      var bpm = clamp(p.bpm, 30, 300);
+      var beatDur = 60 / bpm, barDur = beatDur * 4;
+      var routingW = state.routingTrack >= 0 ? 248 : 0;
+      var centerW = Math.max(340, window.innerWidth - 172 - 92 - 286 - routingW - 4);
+      var viewDur = Math.max(16 * barDur, globalDuration() * 1.08 + barDur) / dawState.zoom;
+      var px = centerW / viewDur;
+      dawState.pxPerSec = px; dawState.viewDur = viewDur;
+      var contentW = Math.ceil(viewDur * px);
+      var beatPx = beatDur * px, barPx = barDur * px;
+      var h = '<div class="daw-tl"><div class="daw-headers">';
+      h += '<div class="daw-headers-top"><b>TRACKS</b><span>IN = input routing · I = input monitor</span></div>';
+      p.tracks.forEach(function (t, idx) { h += dawHeadHTML(t, idx); });
+      h += '</div><div class="daw-scroll" id="daw-scroll"><div class="daw-tl-content" id="daw-tl-content" style="width:' + contentW + 'px">';
+      /* Ruler: bars|beats on top, minutes:seconds below, tempo row. */
+      h += '<div class="daw-ruler" id="daw-ruler" role="slider" tabindex="0" aria-label="Timeline ruler. Click to move the playhead." aria-valuemin="0" aria-valuemax="' + Math.round(viewDur) + '" aria-valuenow="' + Math.round(dawPos()) + '">';
+      var barEvery = barPx >= 34 ? 1 : barPx >= 18 ? 2 : 4;
+      for (var b = 0; b * barDur <= viewDur; b++) {
+        if (b % barEvery === 0) {
+          h += '<span class="daw-ruler-bar" style="left:' + (b * barDur * px) + 'px">' + (b + 1) + '</span>';
+        }
+      }
+      var steps = [1, 2, 5, 10, 15, 30, 60, 120];
+      var stepSec = 120;
+      for (var si = 0; si < steps.length; si++) { if (steps[si] * px >= 72) { stepSec = steps[si]; break; } }
+      for (var ts = 0; ts <= viewDur; ts += stepSec) {
+        h += '<span class="daw-ruler-time" style="left:' + (ts * px) + 'px">' + Math.floor(ts / 60) + ":" + String(Math.floor(ts % 60)).padStart(2, "0") + '</span>';
+      }
+      h += '<span class="daw-ruler-tempo">BARS | BEATS · MIN:SEC</span></div>';
+      var solo = anySolo();
+      var gridBg = "background-image:" +
+        "linear-gradient(90deg, rgba(255,255,255,0.13) 1px, rgba(255,255,255,0) 1px)," +
+        "linear-gradient(90deg, rgba(255,255,255,0.045) 1px, rgba(255,255,255,0) 1px);" +
+        "background-size:" + barPx + "px 100%, " + beatPx + "px 100%;";
+      p.tracks.forEach(function (t, idx) {
+        var live = t.armed && state.recording;
+        h += '<div class="daw-lane' + (state.selectedTrack === idx ? " sel" : "") + '" data-daw-lane="' + idx + '" style="' + gridBg + '">';
+        if (live) {
+          var elapsed = dawPos();
+          h += '<div class="daw-clip live" id="daw-live-clip" style="width:' + Math.max(6, elapsed * px) + 'px">' +
+            '<span class="daw-clip-name">' + esc(t.name) + ' · REC</span>' +
+            '<canvas data-daw-live-canvas="1"></canvas></div>';
+        } else if (t.hasAudio) {
+          h += '<div class="daw-clip' + (isAudible(t, solo) ? "" : " dim") + '" style="--tc:' + t.color + ';width:' + Math.max(3, (t.durationSec || 0) * px) + 'px">' +
+            '<span class="daw-clip-name">' + esc(t.name) + '</span>' +
+            '<canvas data-daw-clip="' + idx + '"></canvas></div>';
+        } else {
+          h += '<span class="daw-lane-empty">' + (t.armed ? "Armed — press ● record, or Import" : "No take yet") + '</span>';
+        }
+        h += '</div>';
+      });
+      if (p.loopEnabled && p.loopEnd > p.loopStart) {
+        h += '<div class="daw-region loop" style="left:' + (p.loopStart * px) + 'px;width:' + ((p.loopEnd - p.loopStart) * px) + 'px"></div>';
+      }
+      if (p.punchEnabled && p.punchOut > p.punchIn) {
+        h += '<div class="daw-region punch" style="left:' + (p.punchIn * px) + 'px;width:' + ((p.punchOut - p.punchIn) * px) + 'px"></div>';
+      }
+      h += '<div class="daw-playhead" id="daw-playhead" style="left:' + (dawPos() * px) + 'px"></div>';
+      h += '</div></div></div>';
+      return h;
+    }
+    function dawFxRow(label, key, idx, min, max, step, value, valText) {
+      return '<div class="daw-fx-row"><span class="daw-label">' + label + '</span>' +
+        '<input type="range" class="daw-range" data-daw-fx="' + key + '" data-idx="' + idx + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '" style="--fill:#e8b93c" aria-label="' + label + ' insert" />' +
+        '<span class="daw-fx-val" data-daw-fx-val="' + key + '">' + valText + '</span></div>';
+    }
+    function dawStripHTML() {
+      var idx = clamp(state.selectedTrack, 0, state.project.tracks.length - 1);
+      var t = state.project.tracks[idx];
+      var h = '<div class="daw-strip-title" style="box-shadow:inset 0 3px 0 ' + t.color + '">' + esc(t.name) + '</div>';
+      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Input</span><span class="daw-label">' + (t.hasAudio ? fmtTime(t.durationSec || 0) : "empty") + '</span></div>';
+      h += '<button type="button" class="daw-input-btn" data-daw-act="routing" data-idx="' + idx + '" aria-label="Input routing for ' + esc(t.name) + '">' + esc(trackInputLabel(t)) + '</button>';
+      h += '<div class="daw-strip-row">' +
+        '<button type="button" class="daw-mini' + (t.armed ? " on-red" : "") + '" data-daw-act="arm" data-idx="' + idx + '" aria-pressed="' + t.armed + '">● ARM</button>' +
+        '<button type="button" class="daw-mini' + (t.monitor ? " on" : "") + '" data-daw-act="monitor" data-idx="' + idx + '" aria-pressed="' + t.monitor + '">I MONITOR</button></div>';
+      h += '<div class="daw-gr" style="margin-top:6px" role="meter" aria-label="Input level for ' + esc(t.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="daw-strip-in"><div class="daw-gr-fill" id="daw-strip-in-fill" style="background:linear-gradient(90deg,#2ea86a,#3ddc84,#ffb020,#e5322d)"></div></div>';
+      h += '</div>';
+      h += '<div class="daw-sec" id="daw-inserts"><div class="daw-sec-head"><span class="daw-label">Inserts</span>' +
+        '<button type="button" class="daw-mini" data-daw-act="fx-reset" data-idx="' + idx + '" aria-label="Reset inserts on ' + esc(t.name) + '">Reset</button></div>';
+      h += dawFxRow("EQ Low", "eqLow", idx, -15, 15, 0.5, t.eqLow, fmtDb(t.eqLow));
+      h += dawFxRow("EQ Mid", "eqMid", idx, -15, 15, 0.5, t.eqMid, fmtDb(t.eqMid));
+      h += dawFxRow("EQ High", "eqHigh", idx, -15, 15, 0.5, t.eqHigh, fmtDb(t.eqHigh));
+      h += dawFxRow("Reverb", "reverbMix", idx, 0, 1, 0.01, t.reverbMix, Math.round(t.reverbMix * 100) + "%");
+      h += '<div class="daw-strip-row"><span class="daw-label" style="align-self:center">Compressor</span>' +
+        '<button type="button" class="daw-mini' + (t.compEnabled ? " on" : "") + '" data-daw-act="fx-comp-toggle" data-idx="' + idx + '" aria-pressed="' + t.compEnabled + '">' + (t.compEnabled ? "ON" : "OFF") + '</button></div>';
+      h += dawFxRow("Thresh", "compThreshold", idx, -60, 0, 1, t.compThreshold, Math.round(t.compThreshold) + " dB");
+      h += dawFxRow("Ratio", "compRatio", idx, 1, 20, 0.5, t.compRatio, t.compRatio.toFixed(1) + ":1");
+      h += '</div>';
+      h += '<div class="daw-sec"><div class="daw-sec-head"><span class="daw-label">Pan</span><span class="daw-fx-val" data-daw-val="pan-' + idx + '">' + fmtPan(t.pan) + '</span></div>';
+      h += '<input type="range" class="daw-range" data-daw-pan="' + idx + '" min="-1" max="1" step="0.01" value="' + t.pan + '" style="--fill:' + t.color + ';width:100%" aria-label="Pan for ' + esc(t.name) + '" />';
+      h += '<div class="daw-strip-row">' +
+        '<button type="button" class="daw-mini' + (t.solo ? " on" : "") + '" data-daw-act="solo" data-idx="' + idx + '" aria-pressed="' + t.solo + '">SOLO</button>' +
+        '<button type="button" class="daw-mini' + (t.muted ? " on" : "") + '" data-daw-act="mute" data-idx="' + idx + '" aria-pressed="' + t.muted + '">MUTE</button></div>';
+      h += '</div>';
+      h += '<div class="daw-sec"><div class="daw-fader-zone">' + dawScaleHTML() +
+        '<div class="daw-vmeter" role="meter" aria-label="Output level for ' + esc(t.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="daw-vmeter-fill" id="daw-strip-meter-fill"></div></div>' +
+        '<div class="daw-vfader-wrap"><input type="range" class="daw-vfader" data-daw-vol="' + idx + '" min="0" max="1" step="0.01" value="' + t.volume + '" style="--fill:' + t.color + '" aria-label="Volume fader for ' + esc(t.name) + '" /></div></div>';
+      h += '<div class="daw-strip-vol"><span data-daw-val="vol-' + idx + '">' + Math.round(t.volume * 100) + '</span></div></div>';
+      h += '<div class="daw-strip-row">' +
+        '<button type="button" class="daw-mini" data-daw-act="import" data-idx="' + idx + '"' + (state.importing === idx || state.recording ? " disabled" : "") + '>Import</button>' +
+        '<button type="button" class="daw-mini" data-daw-act="stem" data-idx="' + idx + '"' + (!t.hasAudio || state.stemming === idx || state.recording ? " disabled" : "") + '>Stem</button>' +
+        '<button type="button" class="daw-mini" data-daw-act="edit-name" data-idx="' + idx + '">Rename</button></div>';
+      if (t.hasAudio) {
+        if (state.confirmingClear === idx) {
+          h += '<div class="daw-strip-row"><button type="button" class="daw-mini on-red" data-daw-act="confirm-clear" data-idx="' + idx + '">Delete take?</button>' +
+            '<button type="button" class="daw-mini" data-daw-act="cancel-clear" data-idx="' + idx + '">Cancel</button></div>';
+        } else {
+          h += '<div class="daw-strip-row"><button type="button" class="daw-mini" data-daw-act="ask-clear" data-idx="' + idx + '">Delete take</button></div>';
+        }
+      }
+      return h;
+    }
+    function dawRoutingHTML() {
+      var idx = state.routingTrack;
+      var t = state.project.tracks[idx];
+      var h = '<div class="daw-routing-head"><span class="grow">TRACK: INPUT</span>' +
+        '<button type="button" class="daw-hbtn" data-daw-act="routing-close" aria-label="Close input routing">×</button></div>';
+      h += '<div class="daw-routing-body">';
+      h += '<div class="daw-routing-current"><span class="daw-label">Apply to</span><br><b>' + esc(t.name) + '</b>' +
+        '<br><span class="daw-label">Current</span><br><span class="cur">' + esc(trackInputLabel(t)) + '</span></div>';
+      h += '<p class="daw-label" style="margin:0 0 4px">Routing · Input</p>';
+      var devices = [{ deviceId: "", label: "Follow global IN (" + globalInputLabel() + ")" }]
+        .concat(dawState.inputs.map(function (d, i) {
+          return { deviceId: d.deviceId, label: d.label || ("Input " + (i + 1)) };
+        }));
+      devices.forEach(function (d) {
+        var isSel = (t.inputDeviceId || "") === d.deviceId;
+        var expanded = dawState.routingExpanded === d.deviceId;
+        h += '<button type="button" class="daw-route-dev' + (isSel ? " sel" : "") + '" data-daw-route-dev="' + esc(d.deviceId) + '" data-daw-route-label="' + esc(d.label) + '" aria-expanded="' + expanded + '">' +
+          '<span aria-hidden="true">' + (expanded ? "▾" : "▸") + '</span><span class="grow">' + esc(d.label) + '</span>' +
+          (isSel ? '<span aria-hidden="true">●</span>' : "") + '</button>';
+        if (expanded) {
+          var chans = dawState.chanCounts[d.deviceId];
+          h += '<div class="daw-route-chans">';
+          h += '<button type="button" class="daw-route-chan' + (isSel && t.inputChannel === 0 ? " sel" : "") + '" data-daw-route-chan="0" data-daw-route-dev2="' + esc(d.deviceId) + '" data-daw-route-label2="' + esc(d.label) + '">STEREO 1–2</button>';
+          var n = chans || 2;
+          for (var c = 1; c <= n; c++) {
+            h += '<button type="button" class="daw-route-chan' + (isSel && t.inputChannel === c ? " sel" : "") + '" data-daw-route-chan="' + c + '" data-daw-route-dev2="' + esc(d.deviceId) + '" data-daw-route-label2="' + esc(d.label) + '">CH ' + c + ' (mono)</button>';
+          }
+          if (!chans && d.deviceId) {
+            h += '<p class="daw-routing-note">' + (dawState.probing[d.deviceId] ? "Detecting channels…" : "Channels detect automatically — a multichannel interface lists every input here.") + '</p>';
+          }
+          h += '</div>';
+        }
+      });
+      if (!dawState.inputs.length) {
+        h += '<p class="daw-routing-note">No input devices listed yet. Allow microphone access and your sound card / interface inputs appear here.</p>';
+      }
+      h += '<div class="daw-strip-row"><button type="button" class="daw-mini" data-daw-act="routing-refresh">Allow mic &amp; refresh devices</button></div>';
+      h += '<p class="daw-routing-note">Recording and input monitor on ' + esc(t.name) + ' use this input. Other tracks keep their own routing.</p>';
+      h += '</div>';
+      return h;
+    }
+    function drawDawClipCanvas(canvas, peaks, color) {
+      var rect = canvas.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      var g = canvas.getContext("2d");
+      if (!g) return;
+      var w = canvas.width, h = canvas.height, mid = h / 2;
+      g.clearRect(0, 0, w, h);
+      g.fillStyle = "rgba(10,16,22,0.35)";
+      g.fillRect(0, mid - dpr * 0.5, w, dpr);
+      if (!peaks || !peaks.length) return;
+      g.fillStyle = color;
+      var barW = Math.max(dpr, w / peaks.length);
+      for (var i = 0; i < peaks.length; i++) {
+        var amp = Math.max(0.04, peaks[i] || 0);
+        var bh = amp * (h - 2 * dpr);
+        g.fillRect((i / peaks.length) * w, mid - bh / 2, Math.max(dpr * 0.8, barW * 0.72), bh);
+      }
+    }
+    function drawDawClips() {
+      document.querySelectorAll("[data-daw-clip]").forEach(function (canvas) {
+        var idx = parseInt(canvas.getAttribute("data-daw-clip"), 10);
+        var t = state.project.tracks[idx];
+        if (t) drawDawClipCanvas(canvas, t.peaks || [], "rgba(10,16,22,0.78)");
+      });
+      var live = document.querySelector("[data-daw-live-canvas]");
+      if (live) drawDawClipCanvas(live, state.livePeaks, "rgba(255,217,214,0.9)");
+    }
+    function renderDaw() {
+      if (!state.project || !$("daw")) return;
+      var p = state.project;
+      normalizeTracks(p);
+      if (state.selectedTrack < 0 || state.selectedTrack >= p.tracks.length) state.selectedTrack = 0;
+      var scrollEl = $("daw-scroll");
+      var keepScroll = scrollEl ? scrollEl.scrollLeft : 0;
+      /* Top bar */
+      var nameEl = $("daw-session-name");
+      if (document.activeElement !== nameEl) nameEl.textContent = p.name;
+      $("daw-bpm").textContent = Number(p.bpm).toFixed(1);
+      $("daw-click").classList.toggle("on", p.metronomeOn);
+      $("daw-click").setAttribute("aria-pressed", String(p.metronomeOn));
+      $("daw-loop").classList.toggle("on", p.loopEnabled);
+      $("daw-loop").setAttribute("aria-pressed", String(p.loopEnabled));
+      $("daw-punch").classList.toggle("on-red", p.punchEnabled);
+      $("daw-punch").setAttribute("aria-pressed", String(p.punchEnabled));
+      $("daw-loop-range").textContent = dawRangeText(p.loopStart, p.loopEnd, p.loopEnabled);
+      $("daw-punch-range").textContent = dawRangeText(p.punchIn, p.punchOut, p.punchEnabled);
+      var playBtn = $("daw-play");
+      playBtn.textContent = state.playing ? "❚❚" : "▶";
+      playBtn.classList.toggle("on", state.playing);
+      playBtn.disabled = !anyAudio() || state.recording;
+      playBtn.setAttribute("aria-label", state.playing ? "Pause playback" : "Play mix");
+      $("daw-stop").disabled = state.recording;
+      var recBtn = $("daw-rec");
+      recBtn.textContent = state.recording ? "■" : "●";
+      recBtn.classList.toggle("on", state.recording);
+      recBtn.setAttribute("aria-pressed", String(state.recording));
+      recBtn.setAttribute("aria-label", state.recording ? "Stop recording" : "Record");
+      var status;
+      if (state.recording) {
+        var at = armedTrack();
+        status = (state.recPunch ? "PUNCH-IN REC" : "REC") + " · " + (at ? at.name : "—");
+      } else if (state.savingTake) status = "SAVING TAKE…";
+      else if (state.playing) status = "PLAYING MIX";
+      else if (anyAudio()) status = "READY";
+      else status = "NO TAKES YET";
+      $("daw-status").innerHTML = state.recording
+        ? '<span class="rec-dot rec-blink"></span>' + esc(status) : esc(status);
+      $("daw-view-timeline").classList.toggle("on", state.view === "timeline");
+      $("daw-view-mixer").classList.toggle("on", state.view === "mixer");
+      var monDb = p.masterVolume > 0 ? (20 * Math.log10(p.masterVolume)).toFixed(1) : "-∞";
+      $("daw-monitor-db").textContent = monDb + " dB";
+      /* Master rail */
+      var mf = $("daw-master-fader");
+      if (document.activeElement !== mf) mf.value = p.masterVolume;
+      paintDawRange(mf);
+      $("daw-master-val").textContent = Math.round(p.masterVolume * 100);
+      var limBtn = $("daw-limiter");
+      limBtn.textContent = p.limiterOn ? "LIMITER ON" : "LIMITER OFF";
+      limBtn.classList.toggle("on-red", p.limiterOn);
+      limBtn.setAttribute("aria-pressed", String(p.limiterOn));
+      var lf = $("daw-limiter-fader");
+      if (document.activeElement !== lf) lf.value = p.limiterThreshold;
+      paintDawRange(lf);
+      $("daw-limiter-val").textContent = Number(p.limiterThreshold).toFixed(1);
+      $("daw-rate").textContent = engine.ctx ? (engine.ctx.sampleRate / 1000) + " kHz" : "— kHz";
+      var saveText = $("save-status-text");
+      if (saveText) $("daw-save-text").textContent = saveText.textContent;
+      /* Main columns */
+      var routing = $("daw-routing");
+      if (state.routingTrack >= 0 && p.tracks[state.routingTrack]) {
+        routing.hidden = false;
+        routing.innerHTML = dawRoutingHTML();
+      } else {
+        routing.hidden = true;
+        routing.innerHTML = "";
+      }
+      $("daw-strip").innerHTML = dawStripHTML();
+      $("daw-center").innerHTML = dawCenterHTML();
+      var newScroll = $("daw-scroll");
+      if (newScroll && keepScroll) newScroll.scrollLeft = keepScroll;
+      document.querySelectorAll("#daw input[type=range]").forEach(paintDawRange);
+      drawDawClips();
+      var nameInput = document.querySelector("#daw [data-name-input]");
+      if (nameInput && state.editingTrack >= 0) { nameInput.focus(); nameInput.select(); }
+    }
+    function dawMeterLevel(analyser, bufKey) {
+      if (!analyser) return 0;
+      if (!analyser[bufKey] || analyser[bufKey].length !== analyser.fftSize) {
+        analyser[bufKey] = new Float32Array(analyser.fftSize);
+      }
+      var arr = analyser[bufKey];
+      analyser.getFloatTimeDomainData(arr);
+      var sum = 0;
+      for (var i = 0; i < arr.length; i++) sum += arr[i] * arr[i];
+      return Math.min(1, Math.sqrt(sum / arr.length) * 2.6);
+    }
+    function setDawVmeter(fillId, level) {
+      var fill = $(fillId);
+      if (!fill) return;
+      var pct = Math.round(clamp(level, 0, 1) * 100);
+      if (fill._sbPct === pct) return;
+      fill._sbPct = pct;
+      fill.style.height = pct + "%";
+      var meter = fill.parentElement;
+      if (meter) meter.setAttribute("aria-valuenow", String(pct));
+    }
+    function dawFrame() {
+      requestAnimationFrame(dawFrame);
+      if (!state.project || window.innerWidth < 1024 || $("app").hidden) return;
+      var pos = dawPos();
+      var counter = dawCounterText(pos);
+      var cEl = $("daw-counter");
+      if (cEl && cEl.textContent !== counter) cEl.textContent = counter;
+      if (cEl) cEl.classList.toggle("rec", state.recording);
+      var timeText = fmtTime(pos) + " / " + fmtTime(globalDuration());
+      var tEl = $("daw-counter-time");
+      if (tEl && tEl.textContent !== timeText) tEl.textContent = timeText;
+      var ph = $("daw-playhead");
+      if (ph) {
+        var x = pos * dawState.pxPerSec;
+        ph.style.left = x + "px";
+        var sc = $("daw-scroll");
+        if (sc && (state.playing || state.recording)) {
+          if (x > sc.scrollLeft + sc.clientWidth - 48) sc.scrollLeft = Math.max(0, x - 90);
+          else if (x < sc.scrollLeft) sc.scrollLeft = Math.max(0, x - 90);
+        }
+      }
+      /* Stereo master meters */
+      var lvlL = 0, lvlR = 0;
+      if (engine.analyserL && engine.analyserR && (state.playing || engine.monitor)) {
+        lvlL = dawMeterLevel(engine.analyserL, "_dawBuf");
+        lvlR = dawMeterLevel(engine.analyserR, "_dawBuf");
+      } else if (state.playing) {
+        lvlL = lvlR = state.masterLevel;
+      }
+      setDawVmeter("daw-meter-l-fill", lvlL);
+      setDawVmeter("daw-meter-r-fill", lvlR);
+      /* Limiter GR */
+      var grFill = $("daw-gr-fill");
+      if (grFill) {
+        var grPct = Math.round((clamp(state.limiterGr, 0, 12) / 12) * 100);
+        if (grFill._sbPct !== grPct) { grFill._sbPct = grPct; grFill.style.width = grPct + "%"; }
+      }
+      /* Selected-track strip meters */
+      var sel = state.selectedTrack;
+      var selT = state.project.tracks[sel];
+      var inLevel = 0, outLevel = 0;
+      if (selT && selT.armed && state.recording) inLevel = state.liveLevel;
+      else if (engine.monitor && engine.monitor.trackId === sel) {
+        dawState.monitorLevel = dawMeterLevel(engine.monitor.analyser, "_dawBuf");
+        inLevel = dawState.monitorLevel;
+      }
+      var src = engine.sources[sel];
+      if (src && state.playing) outLevel = dawMeterLevel(src.analyser, "_dawBuf");
+      else if (engine.monitor && engine.monitor.trackId === sel) outLevel = inLevel;
+      var inFill = $("daw-strip-in-fill");
+      if (inFill) {
+        var ip = Math.round(clamp(inLevel, 0, 1) * 100);
+        if (inFill._sbPct !== ip) { inFill._sbPct = ip; inFill.style.width = ip + "%"; }
+      }
+      setDawVmeter("daw-strip-meter-fill", outLevel);
+      if (state.view === "mixer") {
+        state.project.tracks.forEach(function (t, idx) {
+          var s = engine.sources[idx];
+          var lvl = 0;
+          if (s && state.playing) lvl = dawMeterLevel(s.analyser, "_dawBuf");
+          else if (engine.monitor && engine.monitor.trackId === idx) lvl = dawState.monitorLevel;
+          else if (t.armed && state.recording) lvl = state.liveLevel;
+          setDawVmeter("daw-mix-meter-" + idx, lvl);
+        });
+      }
+      /* Growing live clip while recording */
+      if (state.recording) {
+        var clip = $("daw-live-clip");
+        if (clip) clip.style.width = Math.max(6, pos * dawState.pxPerSec) + "px";
+        var now = performance.now();
+        if (now - dawState.lastLiveDraw > 140) {
+          dawState.lastLiveDraw = now;
+          var liveCanvas = document.querySelector("[data-daw-live-canvas]");
+          if (liveCanvas) drawDawClipCanvas(liveCanvas, state.livePeaks, "rgba(255,217,214,0.9)");
+        }
+      }
+    }
+    /* Route a mic stream through one channel (mono) or stereo.
+       Returns the stream to record/monitor plus an analyser tap. */
+    function processInputStream(stream, channel, ctx) {
+      var source = ctx.createMediaStreamSource(stream);
+      var analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      if (channel > 0) {
+        var splitter = ctx.createChannelSplitter(Math.max(2, channel));
+        var merger = ctx.createChannelMerger(2);
+        source.connect(splitter);
+        try {
+          splitter.connect(merger, channel - 1, 0);
+          splitter.connect(merger, channel - 1, 1);
+        } catch (e) {
+          splitter.connect(merger, 0, 0);
+          splitter.connect(merger, 0, 1);
+        }
+        merger.connect(analyser);
+        return { source: source, analyser: analyser, output: merger };
+      }
+      source.connect(analyser);
+      return { source: source, analyser: analyser, output: source };
+    }
+    function stopMonitor() {
+      var mon = engine.monitor;
+      if (!mon) return;
+      engine.monitor = null;
+      try { mon.gain.disconnect(); } catch (e) { /* noop */ }
+      try { mon.output.disconnect(); } catch (e) { /* noop */ }
+      mon.stream.getTracks().forEach(function (t) { t.stop(); });
+      dawState.monitorLevel = 0;
+    }
+    function toggleMonitor(idx) {
+      var t = state.project.tracks[idx];
+      if (t.monitor && engine.monitor && engine.monitor.trackId === idx) {
+        t.monitor = false;
+        stopMonitor();
+        persist(); renderTracks();
+        return;
+      }
+      if (state.recording) {
+        showNotice("Input monitor is off while recording — the armed track's level shows in the strip.");
+        return;
+      }
+      state.project.tracks.forEach(function (x) { x.monitor = false; });
+      stopMonitor();
+      getMicStream(idx).then(function (stream) {
+        clearMicError();
+        refreshDevices();
+        var ctx = ensureCtx();
+        var resumeP = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
+        return resumeP.then(function () {
+          var proc = processInputStream(stream, t.inputChannel, ctx);
+          var gain = ctx.createGain();
+          gain.gain.value = t.volume;
+          proc.output.connect(gain);
+          gain.connect(engine.master);
+          engine.monitor = {
+            stream: stream, analyser: proc.analyser, output: proc.output,
+            gain: gain, trackId: idx
+          };
+          t.monitor = true;
+          persist(); renderTracks();
+          showNotice("Input monitor on for " + t.name + " (" + trackInputLabel(t) + ") — use headphones to avoid feedback.");
+        });
+      }).catch(function () {
+        showMicError("Microphone access was blocked. Allow microphone permission for this page in your browser settings, then try input monitor again.");
+        renderTracks();
+      });
+    }
+    function probeChannels(deviceId) {
+      if (!deviceId || dawState.chanCounts[deviceId] || dawState.probing[deviceId]) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      dawState.probing[deviceId] = true;
+      navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+          channelCount: { ideal: 32 }, deviceId: { exact: deviceId }
+        }
+      }).then(function (stream) {
+        var track = stream.getAudioTracks()[0];
+        var settings = track && track.getSettings ? track.getSettings() : {};
+        dawState.chanCounts[deviceId] = clamp(settings.channelCount || 2, 1, 32);
+        stream.getTracks().forEach(function (tr) { tr.stop(); });
+      }).catch(function () {
+        dawState.chanCounts[deviceId] = 2;
+      }).then(function () {
+        dawState.probing[deviceId] = false;
+        if (state.routingTrack >= 0) renderDaw();
+      });
+    }
+    function assignInput(idx, deviceId, label, channel) {
+      var t = state.project.tracks[idx];
+      t.inputDeviceId = deviceId || "";
+      t.inputLabel = deviceId ? label : "";
+      t.inputChannel = channel || 0;
+      persist();
+      if (engine.monitor && engine.monitor.trackId === idx) {
+        stopMonitor();
+        t.monitor = false;
+        renderTracks();
+        toggleMonitor(idx);
+      } else {
+        renderTracks();
+      }
+      showNotice(t.name + " input: " + trackInputLabel(t));
+    }
+    function syncOldTrackFaders(idx) {
+      var t = state.project.tracks[idx];
+      var vols = document.querySelectorAll("#lane-list .track-vol, #strip-grid .track-vol");
+      var pans = document.querySelectorAll("#lane-list .track-pan, #strip-grid .track-pan");
+      if (vols[idx]) { vols[idx].value = t.volume; paintFader(vols[idx]); }
+      if (pans[idx]) { pans[idx].value = t.pan; paintFader(pans[idx]); }
+      document.querySelectorAll('[data-val-for="vol-' + idx + '"]').forEach(function (el) {
+        el.textContent = Math.round(t.volume * 100);
+      });
+      document.querySelectorAll('[data-val-for="pan-' + idx + '"]').forEach(function (el) {
+        el.textContent = fmtPan(t.pan);
+      });
+    }
+    function dawAction(act, idx) {
+      if (idx >= 0) state.selectedTrack = idx;
+      if (act === "routing") {
+        state.routingTrack = state.routingTrack === idx ? -1 : idx;
+        if (state.routingTrack >= 0) {
+          var t = state.project.tracks[idx];
+          dawState.routingExpanded = t.inputDeviceId || "";
+          refreshDevices();
+          if (t.inputDeviceId) probeChannels(t.inputDeviceId);
+        }
+        renderDaw();
+        return;
+      }
+      if (act === "routing-close") { state.routingTrack = -1; renderDaw(); return; }
+      if (act === "routing-refresh") {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showNotice("Microphone access isn't available in this browser.");
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          stream.getTracks().forEach(function (tr) { tr.stop(); });
+          clearMicError();
+          return refreshDevices();
+        }).then(function () { renderDaw(); }).catch(function () {
+          showMicError("Microphone access was blocked. Allow microphone permission for this page in your browser settings, then refresh devices again.");
+        });
+        return;
+      }
+      if (act === "monitor") { toggleMonitor(idx); return; }
+      if (act === "fx") {
+        renderDaw();
+        var strip = $("daw-strip");
+        if (strip) strip.scrollTop = 0;
+        return;
+      }
+      trackAction(act, idx);
+    }
+    function wireDaw() {
+      var daw = $("daw");
+      if (!daw) return;
+      function proxy(id, targetId) {
+        var el = $(id);
+        if (el) el.addEventListener("click", function () { $(targetId).click(); });
+      }
+      proxy("daw-stop", "btn-stop");
+      proxy("daw-play", "btn-play");
+      proxy("daw-rec", "btn-rec");
+      proxy("daw-loop", "btn-loop");
+      proxy("daw-click", "btn-click");
+      proxy("daw-punch", "btn-punch");
+      proxy("daw-tap", "btn-tap");
+      proxy("daw-bpm-down", "btn-bpm-down");
+      proxy("daw-bpm-up", "btn-bpm-up");
+      proxy("daw-loop-start", "btn-loop-start");
+      proxy("daw-loop-end", "btn-loop-end");
+      proxy("daw-punch-in", "btn-punch-in");
+      proxy("daw-punch-out", "btn-punch-out");
+      proxy("daw-projects", "projects-btn");
+      proxy("daw-install", "install-btn");
+      proxy("daw-export-wav", "btn-export-wav");
+      proxy("daw-export-mp3", "btn-export-mp3");
+      proxy("daw-export-stems", "btn-export-stems");
+      $("daw-view-timeline").addEventListener("click", function () {
+        if (state.view !== "timeline") { state.view = "timeline"; laneAnim = true; syncSessionUI(); renderTracks(); }
+      });
+      $("daw-view-mixer").addEventListener("click", function () {
+        if (state.view !== "mixer") { state.view = "mixer"; laneAnim = true; syncSessionUI(); renderTracks(); }
+      });
+      $("daw-zoom-in").addEventListener("click", function () {
+        dawState.zoom = clamp(dawState.zoom * 1.4, 0.35, 10); renderDaw();
+      });
+      $("daw-zoom-out").addEventListener("click", function () {
+        dawState.zoom = clamp(dawState.zoom / 1.4, 0.35, 10); renderDaw();
+      });
+      /* Session rename inline in the transport bar */
+      var nameEl = $("daw-session-name");
+      nameEl.addEventListener("click", function () {
+        if (nameEl.isContentEditable) return;
+        nameEl.contentEditable = "true";
+        nameEl.focus();
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(nameEl);
+          var sel = window.getSelection();
+          sel.removeAllRanges(); sel.addRange(range);
+        } catch (e) { /* noop */ }
+      });
+      nameEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); nameEl.blur(); }
+        if (e.key === "Escape") { nameEl.textContent = state.project.name; nameEl.blur(); }
+      });
+      nameEl.addEventListener("blur", function () {
+        if (!nameEl.isContentEditable) return;
+        nameEl.contentEditable = "false";
+        var name = nameEl.textContent.trim();
+        if (name && name !== state.project.name) {
+          state.project.name = name;
+          persist();
+        }
+        syncSessionUI();
+      });
+      /* Master monitor level + limiter (mirrors the console controls) */
+      var mf = $("daw-master-fader");
+      mf.addEventListener("input", function () {
+        var v = parseFloat(mf.value);
+        state.project.masterVolume = v;
+        paintDawRange(mf);
+        $("daw-master-val").textContent = Math.round(v * 100);
+        $("daw-monitor-db").textContent = (v > 0 ? (20 * Math.log10(v)).toFixed(1) : "-∞") + " dB";
+        var old = $("master-fader");
+        old.value = v; paintFader(old);
+        $("master-val").textContent = Math.round(v * 100);
+        if (engine.master && engine.ctx) {
+          engine.master.gain.setTargetAtTime(v, engine.ctx.currentTime, 0.02);
+        }
+      });
+      mf.addEventListener("change", persist);
+      var lf = $("daw-limiter-fader");
+      lf.addEventListener("input", function () {
+        var v = parseFloat(lf.value);
+        state.project.limiterThreshold = v;
+        paintDawRange(lf);
+        $("daw-limiter-val").textContent = v.toFixed(1);
+        var old = $("limiter-fader");
+        old.value = v; paintFader(old);
+        $("limiter-val").textContent = v.toFixed(1);
+        applyLimiter();
+      });
+      lf.addEventListener("change", persist);
+      $("daw-limiter").addEventListener("click", function () { $("btn-limiter").click(); });
+      /* Global IN / OUT sound card selectors */
+      $("daw-device-input").addEventListener("change", function (e) {
+        devicePrefs.inputId = e.target.value;
+        saveDevicePrefs();
+        var old = $("device-input");
+        if (old) old.value = e.target.value;
+        var label = e.target.options[e.target.selectedIndex].textContent;
+        showNotice(state.recording
+          ? "Default input set to " + label + " — applies from the next take."
+          : "Default recording input: " + label);
+        renderDaw();
+      });
+      $("daw-device-output").addEventListener("change", function (e) {
+        devicePrefs.outputId = e.target.value;
+        saveDevicePrefs();
+        var old = $("device-output");
+        if (old) old.value = e.target.value;
+        var label = e.target.options[e.target.selectedIndex].textContent;
+        try { ensureCtx(); } catch (err) { /* no audio context */ }
+        applyOutputDevice(devicePrefs.outputId, false).then(function (ok) {
+          if (ok) showNotice("Playback output: " + label);
+        });
+      });
+      /* Delegated dynamic controls */
+      daw.addEventListener("click", function (e) {
+        var chanBtn = e.target.closest("[data-daw-route-chan]");
+        if (chanBtn) {
+          assignInput(
+            state.routingTrack,
+            chanBtn.getAttribute("data-daw-route-dev2") || "",
+            chanBtn.getAttribute("data-daw-route-label2") || "",
+            parseInt(chanBtn.getAttribute("data-daw-route-chan"), 10) || 0
+          );
+          return;
+        }
+        var devBtn = e.target.closest("[data-daw-route-dev]");
+        if (devBtn) {
+          var devId = devBtn.getAttribute("data-daw-route-dev") || "";
+          dawState.routingExpanded = dawState.routingExpanded === devId ? null : devId;
+          if (devId) probeChannels(devId);
+          renderDaw();
+          return;
+        }
+        var btn = e.target.closest("[data-daw-act]");
+        if (btn) {
+          dawAction(btn.getAttribute("data-daw-act"), parseInt(btn.getAttribute("data-idx"), 10));
+          return;
+        }
+        var head = e.target.closest("[data-daw-head]");
+        if (head && !e.target.closest("button, input, select")) {
+          var hIdx = parseInt(head.getAttribute("data-daw-head"), 10);
+          if (state.selectedTrack !== hIdx) { state.selectedTrack = hIdx; renderDaw(); }
+        }
+      });
+      daw.addEventListener("input", function (e) {
+        var el = e.target;
+        if (el.hasAttribute("data-daw-vol")) {
+          var idx = parseInt(el.getAttribute("data-daw-vol"), 10);
+          var t = state.project.tracks[idx];
+          t.volume = parseFloat(el.value);
+          paintDawRange(el);
+          document.querySelectorAll('[data-daw-val="vol-' + idx + '"]').forEach(function (n) {
+            n.textContent = Math.round(t.volume * 100);
+          });
+          document.querySelectorAll('[data-daw-vol="' + idx + '"]').forEach(function (n) {
+            if (n !== el) { n.value = t.volume; paintDawRange(n); }
+          });
+          var chain = engine.sources[idx];
+          if (chain && engine.ctx) chain.gain.gain.setTargetAtTime(t.volume, engine.ctx.currentTime, 0.02);
+          if (engine.monitor && engine.monitor.trackId === idx && engine.ctx) {
+            engine.monitor.gain.gain.setTargetAtTime(t.volume, engine.ctx.currentTime, 0.02);
+          }
+          syncOldTrackFaders(idx);
+        } else if (el.hasAttribute("data-daw-pan")) {
+          var pIdx = parseInt(el.getAttribute("data-daw-pan"), 10);
+          var pt = state.project.tracks[pIdx];
+          pt.pan = parseFloat(el.value);
+          paintDawRange(el);
+          document.querySelectorAll('[data-daw-val="pan-' + pIdx + '"]').forEach(function (n) {
+            n.textContent = fmtPan(pt.pan);
+          });
+          document.querySelectorAll('[data-daw-pan="' + pIdx + '"]').forEach(function (n) {
+            if (n !== el) { n.value = pt.pan; paintDawRange(n); }
+          });
+          var pChain = engine.sources[pIdx];
+          if (pChain && engine.ctx) pChain.pan.pan.setTargetAtTime(pt.pan, engine.ctx.currentTime, 0.02);
+          syncOldTrackFaders(pIdx);
+        } else if (el.hasAttribute("data-daw-fx")) {
+          var key = el.getAttribute("data-daw-fx");
+          var fIdx = parseInt(el.getAttribute("data-idx"), 10);
+          var patch = {};
+          patch[key] = parseFloat(el.value);
+          liveFx(fIdx, patch);
+          paintDawRange(el);
+          var valEl = daw.querySelector('[data-daw-fx-val="' + key + '"]');
+          if (valEl) {
+            var t2 = state.project.tracks[fIdx];
+            valEl.textContent = key === "reverbMix" ? Math.round(t2.reverbMix * 100) + "%"
+              : key === "compThreshold" ? Math.round(t2.compThreshold) + " dB"
+              : key === "compRatio" ? t2.compRatio.toFixed(1) + ":1"
+              : fmtDb(t2[key]);
+          }
+        }
+      });
+      daw.addEventListener("change", function (e) {
+        if (e.target.hasAttribute("data-daw-vol") ||
+            e.target.hasAttribute("data-daw-pan") ||
+            e.target.hasAttribute("data-daw-fx")) {
+          persist();
+        }
+      });
+      daw.addEventListener("keydown", function (e) {
+        var input = e.target.closest ? e.target.closest("#daw [data-name-input]") : null;
+        if (input) {
+          var idx = parseInt(input.getAttribute("data-name-input"), 10);
+          if (e.key === "Enter") trackAction("save-name", idx);
+          if (e.key === "Escape") trackAction("cancel-name", idx);
+          return;
+        }
+        var ruler = e.target.closest ? e.target.closest("#daw-ruler") : null;
+        if (ruler && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+          var step = e.shiftKey ? 5 : 1;
+          seekTo(clamp(dawPos() + (e.key === "ArrowRight" ? step : -step), 0, Math.max(globalDuration(), dawState.viewDur)));
+        }
+      });
+      /* Timeline seek: click / drag on ruler or lanes */
+      var seekDrag = false;
+      function dawSeekFromEvent(e) {
+        var content = $("daw-tl-content");
+        if (!content) return;
+        var rect = content.getBoundingClientRect();
+        var sec = (e.clientX - rect.left) / dawState.pxPerSec;
+        seekTo(clamp(sec, 0, Math.max(globalDuration(), dawState.viewDur)));
+      }
+      daw.addEventListener("pointerdown", function (e) {
+        var ruler = e.target.closest("#daw-ruler");
+        var lane = e.target.closest("[data-daw-lane]");
+        if (!ruler && !lane) return;
+        if (state.recording) return;
+        if (lane) {
+          var lIdx = parseInt(lane.getAttribute("data-daw-lane"), 10);
+          if (state.selectedTrack !== lIdx) state.selectedTrack = lIdx;
+        }
+        seekDrag = true;
+        dawSeekFromEvent(e);
+        if (lane) renderDaw();
+      });
+      daw.addEventListener("pointermove", function (e) {
+        if (seekDrag && !state.recording) dawSeekFromEvent(e);
+      });
+      window.addEventListener("pointerup", function () { seekDrag = false; });
+      requestAnimationFrame(dawFrame);
+    }
+
     /* ---------------- projects ---------------- */
     function switchProject(project) {
       stopPlayback();
+      stopMonitor();
+      normalizeTracks(project);
+      state.selectedTrack = 0;
+      state.routingTrack = -1;
       stopRecordingSilent();
       stopMetronome();
       buffers = {};
@@ -3416,6 +4842,8 @@
       var standalone = isStandalone();
       $("installed-pill").hidden = !standalone;
       $("install-btn").hidden = standalone;
+      var dawInstall = $("daw-install");
+      if (dawInstall) dawInstall.hidden = standalone;
     }
 
     /* ---------------- event wiring ---------------- */
@@ -3644,14 +5072,12 @@
           paintFader(el);
           if (el.classList.contains("track-vol")) {
             t.volume = v;
-            var valEl = document.querySelector('[data-val-for="vol-' + idx + '"]');
-            if (valEl) valEl.textContent = Math.round(v * 100);
+            document.querySelectorAll('[data-val-for="vol-' + idx + '"]').forEach(function (n) { n.textContent = Math.round(v * 100); });
             var chain = engine.sources[idx];
             if (chain && engine.ctx) chain.gain.gain.setTargetAtTime(v, engine.ctx.currentTime, 0.02);
           } else {
             t.pan = v;
-            var valEl2 = document.querySelector('[data-val-for="pan-' + idx + '"]');
-            if (valEl2) valEl2.textContent = fmtPan(v);
+            document.querySelectorAll('[data-val-for="pan-' + idx + '"]').forEach(function (n) { n.textContent = fmtPan(v); });
             var chain2 = engine.sources[idx];
             if (chain2 && engine.ctx) chain2.pan.pan.setTargetAtTime(v, engine.ctx.currentTime, 0.02);
           }
@@ -3764,12 +5190,14 @@
         resizeTimer = setTimeout(function () {
           document.querySelectorAll("canvas.wave").forEach(function (c) { c._sbW = 0; c._sbH = 0; });
           drawAllWaveforms();
+          renderDaw();
         }, 120);
       });
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) persistNow();
       });
       window.addEventListener("pagehide", function () { persistNow(); });
+      wireDaw();
       engraveButtons(document);
     }
 
@@ -3787,6 +5215,7 @@
         }
         return project;
       }).then(function (project) {
+        normalizeTracks(project);
         state.project = project;
         try { localStorage.setItem("setubro-last-project", project.id); } catch (e) { /* noop */ }
         $("app").hidden = false;
