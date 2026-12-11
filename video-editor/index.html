@@ -495,7 +495,7 @@
     .wheel-name{ font-size:14px; margin-top:5px; }
     .wheel-sub{ font-size:10px; min-height:13px; }
     .level-row{ margin-top:3px; width:min(200px,94%); }
-    .level-row input{ height:18px; }
+    .level-row input{ height:16px; }
 
     .deck-foot{ grid-area:foot; padding:4px 2px 2px; flex-wrap:nowrap; }
     .deck-foot .hint{
@@ -504,6 +504,300 @@
     }
     .maker{ font-size:13.5px; }
     .maker-logo{ height:14px; }
+  }
+
+  /* ============ ONE-SCREEN FIT (PHONE) ============
+     Same idea as the PC fit, for portrait phones: the whole editor in
+     100dvh with NO page scrolling. Header compact at the top, preview
+     flexes/shrinks in the space left, timeline under it, grading deck
+     (LCDs, knobs, Lift/Gamma/Gain wheels) fixed at the bottom.
+     TITLE / CLIP-EXPORT / SHORTCUTS leave the page flow and live in a
+     bottom sheet opened by the small toggle buttons in the timeline
+     head. PC layout above is untouched. */
+  .panel-toggles{ display:none; }
+  .sheet-head{ display:none; }
+  #sheetBackdrop{ display:none; }
+  @media (max-width:900px){
+    html, body{ height:100%; }
+    body{
+      height:100vh; height:100dvh; overflow:hidden; overscroll-behavior:none;
+      padding:6px 6px max(6px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    }
+    .console{
+      height:100%; overflow:hidden; display:flex; flex-direction:column;
+      padding:8px 9px 6px; border-radius:16px;
+    }
+    .screw{ width:9px; height:9px; }
+    .screw::after{ top:3.5px; }
+    .screw.tl{ top:6px; left:6px; } .screw.tr{ top:6px; right:6px; }
+    .screw.bl{ bottom:6px; left:6px; } .screw.br{ bottom:6px; right:6px; }
+
+    /* compact header */
+    .topbar{ flex:none; flex-wrap:nowrap; gap:7px; padding:0 2px 6px; }
+    .brand{ gap:1px; flex:0 1 auto; min-width:0; }
+    .brand-logo{ width:min(135px,34vw); height:auto; }
+    .brandsub{ font-size:9.5px; letter-spacing:.3em; white-space:nowrap; line-height:1.25; }
+    .clipname{ display:none; }
+    .bigbtn{
+      flex:none; min-height:34px; padding:0 9px;
+      font-size:clamp(12px,3.4vw,13.5px); letter-spacing:.08em; white-space:nowrap;
+    }
+
+    /* preview flexes in the space left; side modules leave the flow */
+    .stage{ flex:1 1 0; min-height:0; display:block; }
+    .monitor{
+      height:100%; min-height:0; display:flex; flex-direction:column;
+      padding:6px; overflow:hidden;
+    }
+    /* fitScreen() sizes .screen to the space left, keeping aspect. */
+    .screen{ flex:none; margin:auto; max-width:100%; }
+    .screen canvas{ width:100%; height:100%; max-height:none; }
+    .screen:fullscreen{ width:100% !important; height:100% !important; margin:0; }
+    .badge{ top:7px; left:7px; font-size:10.5px; padding:3px 7px; }
+    .badge.rec{ left:auto; right:7px; }
+    .transport{ flex:none; flex-wrap:nowrap; gap:4px; padding-top:6px; }
+    .tbtn{ width:31px; height:32px; flex:none; }
+    .tbtn.play{ width:42px; }
+    .tbtn svg{ width:15px; height:15px; }
+    .tc-read{ font-size:12px; padding:6px 7px; white-space:nowrap; margin-left:auto; }
+    .tc-read small{ display:none; }
+    .vol{ display:none; }
+
+    /* timeline + panel toggle buttons */
+    .timeline-mod{ flex:none; margin-top:7px; padding:7px 9px 8px; }
+    .tl-head{ flex-wrap:nowrap; gap:8px; margin-bottom:5px; }
+    .tl-head .mod-title{ font-size:12.5px; letter-spacing:.26em; }
+    .tl-meta{ display:none; }
+    .tl-actions{ display:none; }
+    /* toggles stay above the sheet backdrop so panels can be switched
+       (or closed) without dismissing the sheet first */
+    .panel-toggles{
+      display:flex; gap:6px; margin-left:auto; flex:1; min-width:0;
+      position:relative; z-index:47;
+    }
+    .sheet-toggle{
+      flex:1; min-width:0; min-height:28px; padding:0 6px;
+      font-size:clamp(10.5px,3vw,12px); letter-spacing:.06em; white-space:nowrap;
+    }
+    .sheet-toggle.on{
+      color:#171204; background:linear-gradient(180deg,#e8c65c,#c39a26); border-color:#8a6d18;
+    }
+    .ruler{ height:13px; font-size:9.5px; }
+    .track{ height:clamp(34px,4.6dvh,40px); }
+    .seg-label{ top:50%; transform:translateY(-50%); font-size:10.5px; }
+    .seg-dur{ display:none; }
+
+    /* grading deck, fixed at the bottom */
+    .deck{ flex:none; margin-top:7px; padding:7px 9px 18px; position:relative; }
+    .deck-top{
+      grid-template-columns:1fr 1fr; gap:6px;
+      grid-template-areas:"lcdL lcdR" "btnL btnL" "btnR btnR";
+    }
+    .btn-grid{ grid-template-columns:repeat(9,1fr); gap:4px; width:100%; }
+    .pbtn{
+      min-height:clamp(25px,3.2dvh,29px); padding:2px 1px;
+      font-size:clamp(8.5px,2.2vw,10.5px); letter-spacing:.02em;
+    }
+    .lcd{ min-height:0; padding:6px 9px; }
+    .lcd-tag{ font-size:9px; letter-spacing:.14em; white-space:nowrap; line-height:1.25; }
+    .lcd-main{
+      font-size:clamp(16.5px,2.3dvh,20px); letter-spacing:.01em;
+      margin:2px 0 0; line-height:1.15;
+    }
+    .lcd-sub{ display:none; }
+    .lcd-values{ margin-top:5px; gap:4px; }
+    .lcd-values div{ font-size:11px; line-height:1.2; white-space:nowrap; }
+    .lcd-values small{
+      font-size:8px; letter-spacing:.04em; margin-top:2px; padding-top:3px;
+      white-space:nowrap; line-height:1.2;
+    }
+
+    .knob-row{ grid-template-columns:repeat(8,1fr); gap:4px; margin-top:6px; }
+    .knob{ width:min(38px,8.6vw,4.5dvh); height:min(38px,8.6vw,4.5dvh); }
+    .knob-label{
+      font-size:min(9px,2vw); letter-spacing:0; margin-top:3px;
+      white-space:nowrap; line-height:1.2;
+    }
+    .knob-val{ font-size:9.5px; white-space:nowrap; line-height:1.2; }
+
+    .wheels{ gap:6px; margin-top:6px; }
+    .wheel-arcbtns{ width:100%; max-width:118px; gap:4px; margin-bottom:5px; }
+    .arcbtn{
+      flex:1; min-width:0; min-height:clamp(21px,2.7dvh,24px);
+      padding:0 2px; font-size:9px; letter-spacing:0;
+      white-space:nowrap; line-height:1.1;
+    }
+    .wheel{ width:min(108px,26.5vw,12dvh); }
+    .wheel-dot{ width:14px; height:14px; margin:-7px; }
+    .wheel-name{ font-size:14px; letter-spacing:.3em; margin-top:5px; line-height:1.2; }
+    .wheel-sub{ font-size:8.5px; white-space:nowrap; line-height:1.3; min-height:0; }
+    .level-row{ width:100%; max-width:118px; gap:5px; margin-top:2px; }
+    .level-row .ctl-label{ display:none; }
+    .level-row input{ height:18px; }
+    .level-val{ width:28px; font-size:10px; }
+    .deck-foot{
+      position:absolute; right:10px; bottom:5px; padding:0; flex-wrap:nowrap;
+    }
+    .deck-foot .hint{ display:none; }
+    .maker{ font-size:11px; gap:6px; }
+    .maker-logo{ height:11px; }
+
+    /* TITLE / CLIP-EXPORT / SHORTCUTS as a bottom sheet */
+    #sheetBackdrop{
+      display:block; position:fixed; inset:0; z-index:45;
+      background:rgba(4,4,6,.55); opacity:0; pointer-events:none;
+      transition:opacity .25s ease;
+    }
+    body.sheet-open #sheetBackdrop{ opacity:1; pointer-events:auto; }
+    .side{
+      position:fixed; left:6px; right:6px; z-index:46;
+      bottom:max(6px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      max-width:640px; margin-inline:auto;
+      max-height:min(62dvh,560px); overflow-y:auto; overscroll-behavior:contain;
+      display:flex; flex-direction:column; gap:0;
+      background:linear-gradient(180deg,#222228,#141417);
+      border:1px solid #3a3a44; border-radius:16px;
+      padding:10px 14px 14px;
+      box-shadow:0 24px 60px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08);
+      transform:translateY(calc(100% + 18px)); visibility:hidden;
+      transition:transform .28s ease, visibility 0s linear .28s;
+    }
+    body.sheet-open .side{
+      transform:none; visibility:visible; transition:transform .28s ease;
+    }
+    .sheet-head{ display:none; }
+    body.sheet-open .sheet-head{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:2px 2px 9px; border-bottom:1px solid var(--line2); margin-bottom:11px;
+    }
+    #sheetTitle{
+      font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:15px;
+      letter-spacing:.3em; color:var(--dim);
+    }
+    .side .module{
+      display:none; background:none; border:none; border-radius:0;
+      padding:2px 0 4px; box-shadow:none;
+    }
+    .side .module.active{ display:block; }
+    .side .mod-title{ display:none; }
+    .title-input{ min-height:46px; font-size:16px; }
+    .segbtn{ min-height:40px; }
+    .swatch{ width:38px; height:38px; }
+    .info-grid{ font-size:14px; gap:7px 14px; }
+    .info-grid dd{ font-size:13px; }
+    .dl-link{ min-height:48px; line-height:48px; }
+    .keys-hint{ font-size:13.5px; line-height:2; }
+    .toast{ z-index:60; }
+  }
+  @media (max-width:900px) and (prefers-reduced-motion: reduce){
+    .side, #sheetBackdrop{ transition:none; }
+  }
+  /* short phones: squeeze the deck so the preview keeps real height */
+  @media (max-width:900px) and (max-height:780px){
+    .topbar{ padding-bottom:4px; }
+    .brand-logo{ width:min(122px,32vw); }
+    .bigbtn{ min-height:32px; }
+    .monitor{ padding:5px; }
+    .transport{ padding-top:5px; }
+    .tbtn{ height:30px; }
+    .timeline-mod{ padding:6px 8px 7px; }
+    .sheet-toggle{ min-height:28px; }
+    .ruler{ display:none; }
+    .track{ height:32px; }
+    .deck{ padding:7px 8px 17px; }
+    .deck-top{ gap:5px; }
+    .pbtn{ min-height:24px; }
+    .lcd{ padding:5px 8px; }
+    .lcd-main{ font-size:17px; }
+    .lcd-values{ margin-top:4px; }
+    .lcd-values div{ font-size:10.5px; }
+    .knob-row{ margin-top:6px; }
+    .knob{ width:min(34px,8.6vw,4.3dvh); height:min(34px,8.6vw,4.3dvh); }
+    .knob-label{ font-size:8.5px; }
+    .knob-val{ font-size:9.5px; }
+    .wheels{ margin-top:6px; }
+    .wheel-arcbtns{ margin-bottom:4px; }
+    .arcbtn{ min-height:21px; }
+    .wheel{ width:min(98px,26vw,11.5dvh); }
+    .wheel-name{ font-size:13.5px; margin-top:4px; }
+    .wheel-sub{ display:none; }
+    .level-row{ margin-top:1px; }
+    .level-row input{ height:15px; }
+  }
+  /* very short portrait phones */
+  @media (max-width:900px) and (max-height:660px) and (orientation:portrait){
+    .brandsub{ display:none; }
+    .brand-logo{ width:min(112px,31vw); }
+    .bigbtn{ min-height:30px; }
+    .tbtn{ height:28px; width:32px; }
+    .tbtn.play{ width:42px; }
+    .tc-read{ font-size:11.5px; padding:5px 7px; }
+    .timeline-mod{ padding:5px 8px 6px; margin-top:5px; }
+    .tl-head{ margin-bottom:4px; }
+    .sheet-toggle{ min-height:26px; font-size:11px; padding:0 8px; }
+    .track{ height:28px; }
+    .deck{ margin-top:5px; padding:6px 8px 15px; }
+    .lcd-tag{ display:none; }
+    .lcd-main{ font-size:17px; margin:0; }
+    .lcd-values div{ font-size:11px; }
+    .lcd-values small{ font-size:7.5px; }
+    .pbtn{ min-height:22px; font-size:8px; }
+    .knob{ width:min(32px,8.8vw,4.4dvh); height:min(32px,8.8vw,4.4dvh); }
+    .knob-label{ font-size:8px; }
+    .knob-val{ font-size:9px; }
+    .arcbtn{ min-height:19px; font-size:9px; }
+    .wheel{ width:min(96px,27vw,11.8dvh); }
+    .wheel-name{ font-size:12px; margin-top:3px; }
+    .level-row{ display:none; }
+    .maker{ font-size:10px; }
+    .maker-logo{ height:10px; }
+  }
+  /* narrow phones: toggles take the timeline head */
+  @media (max-width:560px){
+    .tl-head .mod-title{ display:none; }
+    .panel-toggles{ margin-left:0; }
+  }
+  @media (max-width:380px){
+    .sheet-toggle{ padding:0 4px; }
+    .bigbtn{ padding:0 8px; }
+  }
+  /* landscape phones: preview + timeline left, deck right, still one screen */
+  @media (max-width:900px) and (orientation:landscape) and (max-height:560px){
+    body{ padding:5px; }
+    .console{
+      display:grid; padding:7px 9px;
+      grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
+      grid-template-rows:auto minmax(0,1fr) auto;
+      grid-template-areas:"top top" "stage deck" "timeline deck";
+      column-gap:8px; row-gap:6px;
+    }
+    .topbar{ grid-area:top; padding:0 2px; }
+    .brand{ flex-direction:row; align-items:center; gap:10px; }
+    .brand-logo{ width:112px; }
+    .brandsub{ font-size:10px; padding-left:0; }
+    .bigbtn{ min-height:30px; }
+    .stage{ grid-area:stage; min-height:0; }
+    .timeline-mod{ grid-area:timeline; margin-top:0; padding:6px 8px 7px; }
+    .tl-head .mod-title{ display:none; }
+    .panel-toggles{ flex:1; margin-left:0; }
+    .sheet-toggle{ flex:1; min-height:26px; }
+    .ruler{ display:none; }
+    .track{ height:30px; }
+    .deck{ grid-area:deck; margin-top:0; padding:7px 8px 16px; overflow:hidden; }
+    .lcd-main{ font-size:16px; }
+    .lcd-values div{ font-size:11px; }
+    .pbtn{ min-height:21px; font-size:8px; }
+    .knob-row{ margin-top:6px; }
+    .knob{ width:min(34px,9dvh); height:min(34px,9dvh); }
+    .knob-label{ font-size:8px; }
+    .knob-val{ font-size:9px; }
+    .wheels{ margin-top:6px; }
+    .arcbtn{ min-height:19px; font-size:9px; }
+    .wheel{ width:min(88px,19dvh); }
+    .wheel-name{ font-size:12px; margin-top:3px; }
+    .wheel-sub{ display:none; }
+    .level-row{ display:none; }
+    .side{ max-height:88dvh; }
   }
 </style>
 </head>
@@ -567,8 +861,12 @@
       </div>
     </section>
 
-    <aside class="side">
-      <section class="module" aria-label="Title overlay">
+    <aside class="side" id="sideSheet">
+      <div class="sheet-head">
+        <span id="sheetTitle">TITLE</span>
+        <button class="smallbtn" id="sheetClose" type="button">CLOSE</button>
+      </div>
+      <section class="module" data-panel="title" aria-label="Title overlay">
         <h2 class="mod-title"><span class="dot"></span>TITLE</h2>
         <input class="title-input" id="titleInput" type="text" placeholder="Type your title…" maxlength="90" autocomplete="off">
         <div class="seg-row" role="group" aria-label="Title position">
@@ -591,7 +889,7 @@
         </div>
       </section>
 
-      <section class="module" aria-label="Clip and export">
+      <section class="module" data-panel="clip" aria-label="Clip and export">
         <h2 class="mod-title"><span class="dot"></span>CLIP / EXPORT</h2>
         <dl class="info-grid">
           <dt>CLIP</dt><dd id="infoName">Demo clip</dd>
@@ -605,7 +903,7 @@
         <p class="export-note">Export plays the edit through once and records it with your grade and title burned in. Keep this tab in front while it runs.</p>
       </section>
 
-      <section class="module" aria-label="Keyboard shortcuts">
+      <section class="module" data-panel="keys" aria-label="Keyboard shortcuts">
         <h2 class="mod-title"><span class="dot"></span>SHORTCUTS</h2>
         <p class="keys-hint">
           <kbd>Space</kbd> play / stop &nbsp; <kbd>I</kbd>/<kbd>O</kbd> trim in / out<br>
@@ -621,6 +919,11 @@
     <div class="tl-head">
       <h2 class="mod-title"><span class="dot"></span>TIMELINE</h2>
       <span class="tl-meta" id="tlMeta">1 segment · edited length 00:12</span>
+      <div class="panel-toggles" role="group" aria-label="Panels">
+        <button class="smallbtn sheet-toggle" data-sheet="title" type="button" aria-expanded="false">TITLE</button>
+        <button class="smallbtn sheet-toggle" data-sheet="clip" type="button" aria-expanded="false">CLIP / EXPORT</button>
+        <button class="smallbtn sheet-toggle" data-sheet="keys" type="button" aria-expanded="false">KEYS</button>
+      </div>
       <div class="tl-actions">
         <button class="smallbtn" id="trimInBtn" type="button">TRIM IN [I]</button>
         <button class="smallbtn" id="trimOutBtn" type="button">TRIM OUT [O]</button>
@@ -718,6 +1021,8 @@
     </div>
   </section>
 </div>
+
+<div id="sheetBackdrop"></div>
 
 <!-- SHORTCUTS SHEET -->
 <div class="veil" id="keysVeil" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
@@ -1271,14 +1576,14 @@ function setLoop(on){
 
 /* ================= KNOBS ================= */
 var KNOBS = [
-  { key: "exposure",    label: "EXPOSURE", min: -2,   max: 2,   fmt: function(v){ return signed(v, 2) + " EV"; } },
-  { key: "contrast",    label: "CONTRAST", min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
-  { key: "saturation",  label: "SATURAT.", min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
-  { key: "temperature", label: "TEMP",     min: -100, max: 100, fmt: function(v){ return signed(v, 0) + (v > 2 ? " warm" : v < -2 ? " cool" : ""); } },
-  { key: "tint",        label: "TINT",     min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
-  { key: "highlights",  label: "HIGHLIGHT",min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
-  { key: "shadows",     label: "SHADOWS",  min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
-  { key: "sharpness",   label: "SHARPNESS",min: 0,    max: 100, fmt: function(v){ return v.toFixed(0); } }
+  { key: "exposure",    label: "EXPOSURE", short: "EXP", min: -2,   max: 2,   fmt: function(v){ return signed(v, 2) + " EV"; } },
+  { key: "contrast",    label: "CONTRAST", short: "CONT", min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
+  { key: "saturation",  label: "SATURAT.", short: "SAT", min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
+  { key: "temperature", label: "TEMP", short: "TEMP",     min: -100, max: 100, fmt: function(v){ return signed(v, 0) + (v > 2 ? " warm" : v < -2 ? " cool" : ""); } },
+  { key: "tint",        label: "TINT", short: "TINT",     min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
+  { key: "highlights",  label: "HIGHLIGHT", short: "HIGH",min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
+  { key: "shadows",     label: "SHADOWS", short: "SHAD",  min: -100, max: 100, fmt: function(v){ return signed(v, 0); } },
+  { key: "sharpness",   label: "SHARPNESS", short: "SHARP",min: 0,    max: 100, fmt: function(v){ return v.toFixed(0); } }
 ];
 var knobEls = {};
 function buildKnobs(){
@@ -1294,7 +1599,9 @@ function buildKnobs(){
     row.appendChild(unit);
     var knob = unit.querySelector(".knob");
     var valEl = unit.querySelector(".knob-val");
-    knobEls[cfg.key] = { cfg: cfg, knob: knob, valEl: valEl };
+    var labelEl = unit.querySelector(".knob-label");
+    labelEl.textContent = window.innerWidth <= 900 ? cfg.short : cfg.label;
+    knobEls[cfg.key] = { cfg: cfg, knob: knob, valEl: valEl, labelEl: labelEl };
     function show(){
       var v = grade[cfg.key];
       var frac = (v - cfg.min) / (cfg.max - cfg.min);
@@ -1381,7 +1688,9 @@ function buildWheels(){
       var r = rect.width / 2;
       dot.style.transform = "translate(" + (w.x * r * 0.82) + "px," + (-w.y * r * 0.82) + "px)";
       var rgb = wheelRGB(w, 1);
-      sub.textContent = "R " + signed(rgb[0], 2) + " · G " + signed(rgb[1], 2) + " · B " + signed(rgb[2], 2);
+      sub.textContent = window.innerWidth <= 900
+        ? "R " + signed(rgb[0], 2) + " G " + signed(rgb[1], 2) + " B " + signed(rgb[2], 2)
+        : "R " + signed(rgb[0], 2) + " · G " + signed(rgb[1], 2) + " · B " + signed(rgb[2], 2);
       slider.value = w.level;
       lvlVal.textContent = signed(w.level, 0);
     }
@@ -1443,6 +1752,13 @@ function buildWheels(){
   });
 }
 function refreshWheels(){ WHEEL_DEFS.forEach(function(d){ wheelEls[d.key].show(); }); }
+function refreshKnobLabels(){
+  var phone = window.innerWidth <= 900;
+  KNOBS.forEach(function(cfg){
+    if (knobEls[cfg.key] && knobEls[cfg.key].labelEl)
+      knobEls[cfg.key].labelEl.textContent = phone ? cfg.short : cfg.label;
+  });
+}
 function resetGrade(){
   grade.lift = { x: 0, y: 0, level: 0 };
   grade.gamma = { x: 0, y: 0, level: 0 };
@@ -1639,6 +1955,9 @@ function startExport(){
   recorder.start(250);
   setPlaying(true);
   $("lcdState").textContent = "EXPORTING";
+  /* Progress + cancel live in the CLIP / EXPORT panel: on phones that
+     panel is a sheet, so open it where the user can see it. */
+  if (mobileMQ.matches) openSheet("clip");
   toast("Exporting " + ext + " — playing through the edit");
 }
 function stopExport(cancelled){
@@ -1671,10 +1990,51 @@ function finishExport(){
   link.download = "setubro-edit." + ext;
   link.textContent = "DOWNLOAD VIDEO · " + (blob.size / 1048576).toFixed(1) + " MB";
   link.classList.add("on");
-  try { link.scrollIntoView({ block: "nearest" }); } catch (e) {}
+  if (mobileMQ.matches) openSheet("clip");
+  else { try { link.scrollIntoView({ block: "nearest" }); } catch (e) {} }
   lcdParam("EXPORT DONE", (blob.size / 1048576).toFixed(1) + " MB", ext.toUpperCase() + " ready — tap DOWNLOAD VIDEO");
   toast("Export finished — download is ready");
 }
+
+/* ================= MOBILE PANEL SHEET =================
+   On phones TITLE / CLIP-EXPORT / SHORTCUTS live in a bottom sheet
+   (see the phone one-screen CSS) opened by the timeline-head toggle
+   buttons. On PC the modules stay in the side column as before. */
+var mobileMQ = window.matchMedia("(max-width:900px)");
+var SHEET_TITLES = { title: "TITLE", clip: "CLIP / EXPORT", keys: "SHORTCUTS" };
+var openPanel = null;
+function openSheet(name){
+  openPanel = name;
+  document.querySelectorAll(".side .module").forEach(function(mod){
+    mod.classList.toggle("active", mod.dataset.panel === name);
+  });
+  $("sheetTitle").textContent = SHEET_TITLES[name] || "PANEL";
+  document.body.classList.add("sheet-open");
+  document.querySelectorAll(".sheet-toggle").forEach(function(btn){
+    var on = btn.dataset.sheet === name;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+  });
+}
+function closeSheet(){
+  openPanel = null;
+  document.body.classList.remove("sheet-open");
+  document.querySelectorAll(".sheet-toggle").forEach(function(btn){
+    btn.classList.remove("on");
+    btn.setAttribute("aria-expanded", "false");
+  });
+}
+document.querySelectorAll(".sheet-toggle").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if (openPanel === btn.dataset.sheet && document.body.classList.contains("sheet-open")) closeSheet();
+    else openSheet(btn.dataset.sheet);
+  });
+});
+$("sheetClose").addEventListener("click", closeSheet);
+$("sheetBackdrop").addEventListener("click", closeSheet);
+if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", function(){
+  if (!mobileMQ.matches) closeSheet();
+});
 
 /* ================= WIRING ================= */
 $("playBtn").addEventListener("click", togglePlay);
@@ -1700,6 +2060,11 @@ $("pOut").addEventListener("click", trimOut);
 $("pSplit").addEventListener("click", splitAtPlayhead);
 $("pUndo").addEventListener("click", undo);
 $("pTitle").addEventListener("click", function(){
+  if (mobileMQ.matches){
+    openSheet("title");
+    setTimeout(function(){ $("titleInput").focus(); }, 320);
+    return;
+  }
   $("titleInput").scrollIntoView({ behavior: "smooth", block: "center" });
   setTimeout(function(){ $("titleInput").focus(); }, 350);
 });
@@ -1789,32 +2154,57 @@ document.addEventListener("keydown", function(e){
     case "End": e.preventDefault(); seekTimeline(totalDur(), true); break;
     case "l": case "L": if (!e.repeat) setLoop(!state.loop); break;
     case "?": if (!e.repeat) $("keysVeil").classList.toggle("on"); break;
-    case "Escape": $("keysVeil").classList.remove("on"); break;
+    case "Escape": $("keysVeil").classList.remove("on"); closeSheet(); break;
   }
 });
-/* One-screen fit (PC/Mac): size the preview to the monitor space left
-   after the transport, keeping the clip's aspect ratio. Outside fit
+/* One-screen fit (PC/Mac and phone): size the preview to the monitor
+   space left after the transport, keeping the clip's aspect ratio —
+   the preview shrinks, the timeline and deck stay put. Outside fit
    mode the inline size is cleared and the scrolling layout rules. */
 var fitMQ = window.matchMedia("(min-width:901px) and (min-height:641px)");
 function fitScreen(){
   var scr = $("screen");
-  if (!fitMQ || !fitMQ.matches){
+  var pcFit = fitMQ && fitMQ.matches;
+  if (!pcFit && !mobileMQ.matches){
     scr.style.width = ""; scr.style.height = "";
     return;
   }
   var mon = document.querySelector(".monitor");
   var tr = document.querySelector(".transport");
   var ar = state.vidW / state.vidH;
-  var availW = mon.clientWidth - 16;
-  var availH = mon.clientHeight - 16 - tr.offsetHeight - 7;
-  if (availW < 60 || availH < 60) return;
+  var availW, availH;
+  if (pcFit){
+    availW = mon.clientWidth - 16;
+    availH = mon.clientHeight - 16 - tr.offsetHeight - 7;
+  } else {
+    var cs = window.getComputedStyle(mon);
+    availW = mon.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    availH = mon.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+             - tr.offsetHeight;
+  }
+  if (availW < 40 || availH < 40) return;
   var w = Math.min(availW, availH * ar);
   scr.style.width = Math.floor(w) + "px";
   scr.style.height = Math.floor(w / ar) + "px";
 }
 window.addEventListener("resize", function(){ fitScreen(); refreshWheels(); });
+window.addEventListener("orientationchange", function(){
+  setTimeout(function(){ fitScreen(); refreshWheels(); }, 80);
+});
 if (fitMQ.addEventListener) fitMQ.addEventListener("change", fitScreen);
+if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", function(){
+  fitScreen(); refreshWheels(); refreshKnobLabels();
+});
 document.addEventListener("fullscreenchange", fitScreen);
+/* The monitor flexes as the deck/timeline settle (fonts, rotation,
+   keyboard): refit whenever its box actually changes size. */
+if (typeof ResizeObserver !== "undefined"){
+  var monRO = new ResizeObserver(function(){ fitScreen(); });
+  monRO.observe(document.querySelector(".monitor"));
+}
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(function(){ fitScreen(); refreshWheels(); });
+}
 
 /* ================= MAIN LOOP ================= */
 var lastTs = null, lastSegIndex = -1;
