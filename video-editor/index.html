@@ -1147,9 +1147,390 @@
     .exp-seg .segbtn{ min-height:46px; }
     .exp-group{ margin-top:13px; }
   }
+
+  /* ============ MONITOR-FIRST LAYOUT ============
+     The preview is the main surface on PC and phone: it takes every
+     pixel left after a compact timeline and a compact grading strip.
+     TEXT / CLIP / KEYS live in a drawer (PC) / bottom sheet (phone),
+     and the full grading deck collapses to an LCD strip, opened with
+     GRADE + (inline on PC, bottom sheet on phone). One screen, no
+     page scrolling, at every size. */
+  .veil{ z-index:58; }
+  #exportVeil{ z-index:60; }
+  .toast{ z-index:70; }
+  #sheetBackdrop{
+    display:block; position:fixed; inset:0; z-index:45;
+    background:rgba(4,4,6,.55); opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  body.sheet-open #sheetBackdrop{ opacity:1; pointer-events:auto; }
+  @media (max-width:900px){
+    body.deck-open #sheetBackdrop{ opacity:1; pointer-events:auto; }
+  }
+  @media (prefers-reduced-motion: reduce){ #sheetBackdrop{ transition:none; } }
+
+  /* ---------- PC / Mac: monitor takes the stage ---------- */
+  @media (min-width:901px){
+    html, body{ height:100%; }
+    body{ overflow:hidden; padding:6px; }
+    .console{
+      height:100%; max-width:none; margin:0 auto; overflow:hidden;
+      display:flex; flex-direction:column;
+      padding:7px 12px 6px; border-radius:16px;
+    }
+    .topbar{
+      flex:none; flex-wrap:nowrap; gap:8px; padding:0 2px 5px;
+      position:relative; z-index:47;
+    }
+    .brand{ flex-direction:row; align-items:center; gap:11px; flex:none; }
+    .brand-logo{ height:22px; }
+    .brandsub{ font-size:10.5px; padding-left:0; white-space:nowrap; }
+    .clipname{ font-size:11px; }
+    .bigbtn{ min-height:32px; padding:0 15px; font-size:14px; flex:none; }
+    .topbar .sheet-toggle{
+      min-height:32px; padding:0 12px; font-size:13px; letter-spacing:.14em; flex:none;
+    }
+    .topbar .sheet-toggle.on, #gradeTogglePc.on{
+      color:#171204; background:linear-gradient(180deg,#e8c65c,#c39a26); border-color:#8a6d18;
+    }
+
+    /* stage is the monitor alone; panels overlay it */
+    .stage{ flex:1 1 0; min-height:0; display:block; }
+    .monitor{
+      height:100%; min-height:0; min-width:0;
+      display:flex; flex-direction:column; padding:6px; overflow:hidden;
+    }
+    /* fitScreen() sizes .screen to the space left, keeping aspect. */
+    .screen{ flex:none; margin:auto; max-width:100%; }
+    .screen canvas{ width:100%; height:100%; max-height:none; }
+    .screen:fullscreen{ width:100% !important; height:100% !important; margin:0; }
+    .transport{ flex:none; flex-wrap:nowrap; gap:6px; padding-top:6px; }
+    .tbtn{ width:40px; height:32px; flex:none; }
+    .tbtn.play{ width:52px; }
+    .tc-read{ font-size:13px; padding:5px 9px; white-space:nowrap; }
+    .vol input{ width:82px; }
+
+    /* TEXT / CLIP / KEYS as a right-hand drawer over the monitor */
+    .side{
+      position:fixed; top:54px; right:10px; bottom:10px; z-index:46;
+      width:min(348px,92vw);
+      display:flex; flex-direction:column; gap:0;
+      background:linear-gradient(180deg,#222228,#141417);
+      border:1px solid #3a3a44; border-radius:16px;
+      padding:12px 14px 14px; overflow-y:auto; overscroll-behavior:contain;
+      box-shadow:0 24px 60px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08);
+      transform:translateX(calc(100% + 20px)); visibility:hidden;
+      transition:transform .28s ease, visibility 0s linear .28s;
+    }
+    body.sheet-open .side{
+      transform:none; visibility:visible; transition:transform .28s ease;
+    }
+    .sheet-head{ display:none; }
+    body.sheet-open .sheet-head{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:2px 2px 10px; border-bottom:1px solid var(--line2); margin-bottom:12px;
+    }
+    #sheetTitle{
+      font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:15px;
+      letter-spacing:.3em; color:var(--dim);
+    }
+    #sheetClose{ min-height:32px; }
+    .side .module{
+      display:none; background:none; border:none; border-radius:0;
+      padding:2px 0 4px; box-shadow:none;
+    }
+    .side .module.active{ display:block; }
+    .side .mod-title{ display:none; }
+    .side .title-input{ min-height:42px; font-size:16px; }
+    .side .segbtn{ min-height:34px; }
+    .side .swatch{ width:32px; height:32px; }
+    .side .keys-hint{ font-size:13px; line-height:1.9; }
+    @media (prefers-reduced-motion: reduce){ .side{ transition:none; } }
+
+    /* timeline: compact, but clips stay easy to grab with a mouse */
+    .timeline-mod{ flex:none; margin-top:7px; padding:7px 10px 8px; }
+    .tl-head{ margin-bottom:4px; gap:8px; flex-wrap:nowrap; }
+    .tl-meta{ font-size:11.5px; white-space:nowrap; }
+    .tl-actions{ flex-wrap:nowrap; }
+    .tl-actions .smallbtn{ min-height:30px; padding:0 11px; font-size:12.5px; white-space:nowrap; }
+    .tl-corner{ height:15px; } .ruler{ height:15px; font-size:10px; }
+    .tl-inner .playhead{ top:10px; }
+    .h-T1{ height:23px; } .h-V2{ height:31px; } .h-V1{ height:39px; } .h-A1,.h-A2{ height:29px; }
+    .lane,.track-head{ margin-bottom:3px; }
+    .track-head .th-label{ font-size:14px; }
+    .th-btn{ width:22px; height:22px; }
+    .handle{ width:26px; }
+    .trans-badge{ width:20px; }
+    .clip-label{ left:30px; right:30px; }
+
+    /* grading deck collapsed to a one-line LCD strip */
+    body.deck-compact .deck{
+      flex:none; margin-top:7px; padding:6px 10px;
+      display:flex; align-items:stretch; gap:12px;
+    }
+    body.deck-compact .btn-grid,
+    body.deck-compact .knob-row,
+    body.deck-compact .wheels,
+    body.deck-compact .grade-close,
+    body.deck-compact .deck-foot .hint{ display:none; }
+    body.deck-compact .deck-top{
+      display:flex; flex:1 1 auto; min-width:0; gap:10px;
+    }
+    body.deck-compact .lcd{
+      flex:1 1 0; min-width:0; min-height:0; padding:5px 12px;
+      display:flex; align-items:center; gap:16px;
+    }
+    body.deck-compact .lcd-tag,
+    body.deck-compact .lcd-sub{ display:none; }
+    body.deck-compact .lcd-main{
+      font-size:19px; margin:0; line-height:1.15; flex:none;
+    }
+    body.deck-compact .lcd-values{ flex:1 1 auto; margin:0; gap:8px; }
+    body.deck-compact .lcd-values div{ font-size:12.5px; line-height:1.15; }
+    body.deck-compact .lcd-values small{
+      font-size:8.5px; margin-top:1px; padding-top:2px;
+    }
+    body.deck-compact .deck-foot{
+      display:flex; align-items:center; padding:0; flex:none;
+    }
+    body.deck-compact .maker{ font-size:12.5px; }
+    body.deck-compact .maker-logo{ height:13px; }
+
+    /* grading deck open: full panel as a bottom sheet over the strip,
+       so the monitor and timeline stay big and visible while grading;
+       GRADE \u2212 in the timeline head (or Esc) collapses it */
+    body.deck-open .deck{
+      position:fixed; left:12px; right:12px; z-index:47;
+      bottom:max(12px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      max-width:1240px; margin:0 auto; padding:9px 12px 5px;
+      display:grid; align-items:start;
+      grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;
+      grid-template-areas:
+        "close close close close"
+        "btnL lcdL lcdR btnR"
+        "knobs knobs wheels wheels"
+        "foot foot foot foot";
+      column-gap:12px; row-gap:5px;
+      border-radius:16px; border-color:#3a3a44;
+      box-shadow:0 24px 60px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08);
+      max-height:min(44dvh,520px); overflow-y:auto; overscroll-behavior:contain;
+    }
+    body.deck-open .grade-close{
+      display:block; grid-area:close; width:100%; min-height:30px;
+      color:#171204; background:linear-gradient(180deg,#e8c65c,#c39a26);
+      border-color:#8a6d18; font-size:13px; letter-spacing:.14em;
+    }
+    body.deck-open .deck-top{ display:contents; }
+    body.deck-open .btn-grid{ display:grid; grid-template-columns:repeat(3,54px); gap:5px; }
+    body.deck-open .pbtn{ min-height:24px; font-size:10.5px; padding:2px 1px; }
+    body.deck-open .lcd{ min-height:0; padding:6px 12px; }
+    body.deck-open .lcd-tag{ font-size:10px; }
+    body.deck-open .lcd-main{ font-size:clamp(17px,2.2vh,22px); margin:1px 0; }
+    body.deck-open .lcd-sub{ font-size:11px; }
+    body.deck-open .lcd-values{ margin-top:5px; gap:8px; }
+    body.deck-open .lcd-values div{ font-size:13px; }
+    body.deck-open .lcd-values small{ font-size:9px; margin-top:2px; padding-top:3px; }
+    body.deck-open .knob-row{
+      grid-area:knobs; margin-top:0; height:100%;
+      display:grid; grid-template-columns:repeat(8,1fr);
+      gap:6px; align-content:center;
+    }
+    body.deck-open .knob{ width:min(40px,4.6vh); height:min(40px,4.6vh); }
+    body.deck-open .knob-label{ font-size:10px; letter-spacing:.08em; margin-top:3px; white-space:nowrap; }
+    body.deck-open .knob-val{ font-size:10.5px; }
+    body.deck-open .wheels{
+      grid-area:wheels; margin-top:0; gap:10px;
+      display:grid; grid-template-columns:repeat(3,1fr);
+    }
+    body.deck-open .wheel-arcbtns{ margin-bottom:5px; gap:5px; }
+    body.deck-open .arcbtn{ min-height:20px; min-width:46px; padding:0 6px; font-size:11px; letter-spacing:.06em; white-space:nowrap; }
+    body.deck-open .wheel{ width:min(84px,10.5vh,100%); }
+    body.deck-open .wheel-name{ font-size:12.5px; margin-top:3px; }
+    body.deck-open .wheel-sub{ font-size:10px; min-height:12px; }
+    body.deck-open .level-row{ margin-top:2px; width:min(190px,94%); }
+    body.deck-open .level-row input{ height:14px; }
+    body.deck-open .deck-foot{
+      grid-area:foot; padding:3px 2px 2px; flex-wrap:nowrap;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    body.deck-open .deck-foot .hint{
+      font-size:11px; max-width:none; flex:1 1 auto; min-width:0;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    body.deck-open .maker{ font-size:13px; }
+    body.deck-open .maker-logo{ height:14px; }
+  }
+
+  /* ---------- Phone: preview full width, timeline compact ---------- */
+  @media (max-width:900px){
+    body{ padding:4px 4px max(4px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+    .console{ padding:6px 7px 5px; border-radius:14px; }
+    .topbar{ gap:6px; padding:0 1px 5px; }
+    .brand{ flex-direction:row; align-items:center; gap:8px; }
+    .brand-logo{ height:17px; width:auto; }
+    .brandsub{ font-size:9px; letter-spacing:.24em; padding-left:0; white-space:nowrap; }
+    .topbar .sheet-toggle{ display:none; }
+    .bigbtn{ min-height:36px; padding:0 10px; font-size:13px; }
+
+    .monitor{ padding:4px; }
+    .transport{ padding-top:5px; gap:3px; }
+    .tbtn{ width:32px; height:36px; }
+    .tbtn.play{ width:44px; }
+    .tc-read{ padding:7px 6px; font-size:11.5px; }
+
+    /* timeline compact, tracks still finger-sized */
+    .timeline-mod{ margin-top:6px; padding:7px 8px 8px; }
+    .tl-head{ margin-bottom:5px; }
+    .panel-toggles{ gap:4px; }
+    .sheet-toggle, .panel-btn{ min-height:38px; }
+    .tl-headers{ width:112px; }
+    .tl-corner{ height:16px; font-size:9.5px; }
+    .ruler{ height:16px; font-size:10px; }
+    .tl-inner .playhead{ top:12px; }
+    .h-T1{ height:clamp(40px,5.6dvh,48px); }
+    .h-V2{ height:clamp(46px,6.4dvh,56px); }
+    .h-V1{ height:clamp(50px,7dvh,60px); }
+    .h-A1,.h-A2{ height:clamp(44px,6dvh,52px); }
+    .lane,.track-head{ margin-bottom:4px; }
+    .track-head{
+      grid-template-columns:40px minmax(0,1fr);
+      grid-template-rows:24px 11px; row-gap:1px;
+      align-content:center; padding:1px 5px;
+    }
+    .track-head .th-label{ font-size:17px; }
+    .th-btn{ width:28px; height:24px; font-size:13px; }
+    .th-add{ font-size:16px; }
+    .track-head .th-vol{ height:11px; }
+    .th-vol::-webkit-slider-thumb{ width:18px; height:18px; margin-top:-6.5px; }
+    .th-vol::-moz-range-thumb{ width:17px; height:17px; }
+    .clip-label{ top:7px; font-size:11px; }
+    .clip-dur{ bottom:5px; }
+    .trans-badge{ width:24px; }
+
+    /* grading strip: one LCD line, GRADE + opens the full deck */
+    body.deck-compact .deck{ margin-top:6px; padding:6px 8px 14px; }
+    body.deck-compact .btn-grid,
+    body.deck-compact .knob-row,
+    body.deck-compact .wheels{ display:none; }
+    body.deck-compact .deck-top{ grid-template-areas:"lcdL lcdR"; }
+    body.deck-compact .lcd{ padding:5px 8px 6px; }
+    body.deck-compact .lcd-main{ font-size:16px; }
+    body.deck-compact .lcd-values{ display:none; }
+    body.deck-compact .maker{ font-size:10.5px; }
+    body.deck-compact .maker-logo{ height:10px; }
+
+    /* full deck as a bottom sheet over the timeline */
+    body.deck-open .deck{
+      position:fixed; left:6px; right:6px; z-index:47; grid-area:auto;
+      bottom:max(6px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      max-width:640px; margin:0 auto;
+      max-height:min(68dvh,600px); overflow-y:auto; overscroll-behavior:contain;
+      border-radius:16px; padding:10px 11px 20px;
+      box-shadow:0 24px 60px rgba(0,0,0,.88), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    body.deck-open .grade-close{
+      display:block; width:100%; min-height:42px; margin-bottom:9px;
+      position:sticky; top:0; z-index:5;
+      color:#171204; background:linear-gradient(180deg,#e8c65c,#c39a26);
+      border-color:#8a6d18; font-size:14px; letter-spacing:.14em;
+    }
+    body.deck-open .deck-top{
+      grid-template-columns:1fr 1fr; gap:6px;
+      grid-template-areas:"lcdL lcdR" "btnL btnL" "btnR btnR";
+    }
+    body.deck-open .btn-grid{ display:grid; grid-template-columns:repeat(9,1fr); gap:4px; width:100%; }
+    body.deck-open .pbtn{ min-height:34px; font-size:10px; padding:2px 0; }
+    body.deck-open .lcd-tag{ display:flex; }
+    body.deck-open .lcd-main{ font-size:18px; }
+    body.deck-open .lcd-values{ display:grid; }
+    body.deck-open .knob-row{ display:grid; }
+    body.deck-open .knob{ width:min(42px,9.5vw); height:min(42px,9.5vw); }
+    body.deck-open .knob-label{ font-size:10px; }
+    body.deck-open .wheels{ display:grid; }
+    body.deck-open .wheel{ width:min(96px,24vw); }
+    body.deck-open .wheel-arcbtns{ max-width:118px; }
+    body.deck-open .arcbtn{ min-height:26px; font-size:10px; }
+    body.deck-open .level-row{ display:flex; max-width:118px; }
+    body.deck-open .level-row input{ height:22px; }
+  }
+  @media (max-width:400px){
+    .brandsub{ display:none; }
+  }
+  /* shorter portrait phones: same idea, a step tighter */
+  @media (max-width:900px) and (max-height:680px) and (orientation:portrait){
+    .h-T1{ height:38px; } .h-V2{ height:44px; } .h-V1{ height:48px; } .h-A1,.h-A2{ height:42px; }
+    .sheet-toggle, .panel-btn{ min-height:36px; }
+    .tl-corner{ height:14px; } .ruler{ height:14px; font-size:9.5px; }
+    .tl-inner .playhead{ top:10px; }
+    .track-head{ grid-template-rows:23px 10px; }
+    .th-btn{ height:23px; }
+    body.deck-compact .lcd-main{ font-size:15px; }
+    body.deck-open .deck{ max-height:88dvh; }
+  }
+  @media (max-width:900px) and (max-height:600px) and (orientation:portrait){
+    .h-T1{ height:36px; } .h-V2{ height:42px; } .h-V1{ height:46px; } .h-A1,.h-A2{ height:40px; }
+    .sheet-toggle, .panel-btn{ min-height:34px; }
+    .track-head{ grid-template-columns:36px minmax(0,1fr); grid-template-rows:22px 10px; }
+    .th-btn{ width:26px; height:22px; }
+    .tbtn{ height:32px; }
+    .bigbtn{ min-height:32px; }
+    .brand-logo{ height:15px; }
+  }
+  /* landscape phones: monitor full width on top, compact timeline
+     under it, grading deck hidden until GRADE + opens its sheet;
+     transport overlays the monitor like a video player */
+  @media (max-width:900px) and (orientation:landscape) and (max-height:560px){
+    body{ padding:4px; }
+    .console{
+      display:grid; padding:6px 8px;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:auto minmax(0,1fr) auto;
+      grid-template-areas:"top" "stage" "timeline";
+      column-gap:0; row-gap:5px;
+    }
+    .topbar{ grid-area:top; padding:0 1px; }
+    .brand-logo{ height:16px; width:auto; }
+    .brandsub{ display:block; font-size:9.5px; }
+    .bigbtn{ min-height:30px; }
+    .stage{ grid-area:stage; min-height:0; }
+    .monitor{ position:relative; height:100%; padding:4px; }
+    .transport{
+      position:absolute; left:50%; transform:translateX(-50%);
+      bottom:5px; z-index:4; padding:4px 6px; border-radius:11px;
+      background:rgba(9,9,12,.78); border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    }
+    .tbtn{ width:30px; height:30px; }
+    .tbtn.play{ width:42px; }
+    .tc-read{ padding:5px 7px; font-size:11.5px; }
+    .timeline-mod{ grid-area:timeline; margin-top:0; padding:6px 8px 7px; }
+    .tl-head{ margin-bottom:4px; }
+    .sheet-toggle, .panel-btn{ min-height:30px; }
+    .tl-headers{ width:92px; }
+    .tl-corner{ display:none; }
+    .ruler{ display:none; }
+    .tl-inner .playhead{ top:0; }
+    .h-T1{ height:21px; } .h-V2{ height:26px; } .h-V1{ height:30px; } .h-A1,.h-A2{ height:24px; }
+    .lane,.track-head{ margin-bottom:3px; }
+    .track-head{ display:flex; flex-wrap:nowrap; gap:3px; padding:0 4px 0 3px; }
+    .track-head .th-label{ font-size:14px; width:21px; height:auto; display:block; }
+    .th-btn{ width:24px; height:24px; font-size:12px; }
+    .th-add{ font-size:15px; }
+    .track-head .th-vol{ display:none; flex:1 1 auto; width:auto; height:24px; margin:0; }
+    .track-head.target .th-vol{ display:block; }
+    .track-head.target .th-add{ display:none; }
+    .clip-label{ left:24px; right:24px; top:50%; transform:translateY(-50%); font-size:10.5px; }
+    .clip-dur{ display:none; }
+    .handle{ width:24px; }
+    .trans-badge{ width:20px; }
+    body.deck-compact .deck{ display:none; }
+    body.deck-open .deck{ max-width:760px; max-height:92dvh; }
+    body.deck-open .knob{ width:min(38px,9dvh); height:min(38px,9dvh); }
+    body.deck-open .wheel{ width:min(84px,20dvh); }
+  }
 </style>
 </head>
-<body>
+<body class="deck-compact">
 <div class="console">
   <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
 
@@ -1180,6 +1561,9 @@
     </div>
     <div class="spacer"></div>
     <div class="clipname" id="clipNameTop">DEMO CLIP</div>
+    <button class="smallbtn sheet-toggle" data-sheet="title" type="button" aria-expanded="false">TEXT</button>
+    <button class="smallbtn sheet-toggle" data-sheet="clip" type="button" aria-expanded="false">CLIP</button>
+    <button class="smallbtn sheet-toggle" data-sheet="keys" type="button" aria-expanded="false">KEYS</button>
     <button class="bigbtn" id="importBtnTop" type="button">IMPORT</button>
     <button class="bigbtn gold" id="exportBtnTop" type="button">EXPORT</button>
     <input type="file" id="fileInput" accept="video/*,audio/*,image/*" multiple hidden>
@@ -1303,7 +1687,7 @@
           <button class="smallbtn" id="zoomFitBtn" type="button">FIT</button>
           <button class="smallbtn" id="zoomInBtn" type="button" aria-label="Zoom timeline in">+</button>
         </span>
-        <button class="smallbtn" id="gradeTogglePc" type="button">GRADE</button>
+        <button class="smallbtn" id="gradeTogglePc" type="button" aria-expanded="false">GRADE +</button>
       </div>
     </div>
     <div class="tl-body">
@@ -2329,9 +2713,9 @@ tlInner.addEventListener("pointerdown", function(e){
   if (badge && clipEl){
     state.selectedId = +clipEl.dataset.id;
     refreshTimeline(); syncPanels();
-    if (mobileMQ.matches) openSheet("clip");
-    else lcdParam("TRANSITION", selectedClip().transType.toUpperCase(),
-                  "Change it in the CLIP panel");
+    lcdParam("TRANSITION", selectedClip().transType.toUpperCase(),
+             "Change it in the CLIP panel");
+    openSheet("clip");
     return;
   }
   if (tool === "razor"){
@@ -2633,8 +3017,8 @@ function addTextClip(at, focus){
   refreshTimeline(); syncPanels();
   lcdParam("TEXT CLIP", "T1 · " + fmtMS(start) + "–" + fmtMS(start + dur), "Type in the TEXT panel · drag to move · edges trim");
   if (focus){
-    if (mobileMQ.matches) openSheet("title");
-    setTimeout(function(){ $("titleInput").focus(); $("titleInput").select(); }, mobileMQ.matches ? 320 : 30);
+    openSheet("title");
+    setTimeout(function(){ $("titleInput").focus(); $("titleInput").select(); }, 320);
   }
   return c;
 }
@@ -3756,7 +4140,6 @@ function beginExport(job){
   if (recorder) recorder.start(250);
   setPlaying(true);
   $("lcdState").textContent = "EXPORTING";
-  if (mobileMQ.matches) openSheet("clip");
   toast("Exporting " + label + " — playing through the edit");
 }
 function stopExport(cancelled){
@@ -3826,8 +4209,7 @@ function deliverExport(job, blob){
     "DOWNLOAD " + (job.mode === "audio" ? "AUDIO" : "VIDEO")) +
     " · " + fmtSize(blob.size);
   link.classList.add("on");
-  if (mobileMQ.matches) openSheet("clip");
-  else { try { link.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+  openSheet("clip");
   if (job.handle){
     lcdParam("EXPORT DONE", fmtSize(blob.size), "Writing " + job.filename + "…");
     job.handle.createWritable().then(function(writable){
@@ -3889,9 +4271,6 @@ $("sheetBackdrop").addEventListener("click", function(){
   if (document.body.classList.contains("deck-open")) closeGradeDeck();
   else closeSheet();
 });
-if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", function(){
-  if (!mobileMQ.matches) closeSheet();
-});
 
 /* ================= WIRING ================= */
 $("playBtn").addEventListener("click", togglePlay);
@@ -3914,70 +4293,49 @@ $("deleteBtn").addEventListener("click", function(){ deleteSelected(false); });
 $("zoomInBtn").addEventListener("click", function(){ setZoom(state.zoom * 1.5); });
 $("zoomOutBtn").addEventListener("click", function(){ setZoom(state.zoom / 1.5); });
 $("zoomFitBtn").addEventListener("click", function(){ setZoom(1); });
-/* Portrait phones start with the deck compact (LCD readout only) so
-   the preview and the tall timeline get the screen; GRADE + opens the
-   full deck as a bottom sheet. PC / landscape keep the show/hide deck. */
-var portraitMQ = window.matchMedia("(max-width:900px) and (orientation:portrait)");
+/* The grading deck starts compact (LCD strip) at every size so the
+   preview gets the screen; GRADE + opens the full deck (inline on
+   PC, bottom sheet on phone), GRADE \u2212 / DONE / backdrop collapses
+   it back to the strip. */
 function syncGradeToggle(){
-  var expanded = portraitMQ.matches
-    ? document.body.classList.contains("deck-open")
-    : !document.body.classList.contains("deck-hidden");
+  var expanded = document.body.classList.contains("deck-open");
   document.querySelectorAll("#gradeToggle,#gradeTogglePc").forEach(function(b){
     b.classList.toggle("on", expanded);
     b.setAttribute("aria-expanded", expanded ? "true" : "false");
+    b.textContent = expanded ? "GRADE \u2212" : "GRADE +";
   });
-  $("gradeToggle").textContent = portraitMQ.matches
-    ? (expanded ? "GRADE −" : "GRADE +") : "GRADE";
 }
 function openGradeDeck(){
   closeSheet();
-  document.body.classList.remove("deck-compact", "deck-hidden");
+  document.body.classList.remove("deck-compact");
   document.body.classList.add("deck-open");
   syncGradeToggle();
+  refreshWheels();
   setTimeout(fitScreen, 30);
 }
 function closeGradeDeck(){
   document.body.classList.remove("deck-open");
-  if (portraitMQ.matches) document.body.classList.add("deck-compact");
+  document.body.classList.add("deck-compact");
   syncGradeToggle();
   setTimeout(fitScreen, 30);
 }
 function toggleGradeDeck(){
-  if (portraitMQ.matches){
-    if (document.body.classList.contains("deck-open")){
-      closeGradeDeck();
-      toast("Grade compact — timeline & preview bigger");
-    } else {
-      openGradeDeck();
-      toast("Grade controls — DONE returns to the timeline");
-    }
-    return;
+  if (document.body.classList.contains("deck-open")){
+    closeGradeDeck();
+    toast("Grade compact \u2014 monitor bigger");
+  } else {
+    openGradeDeck();
+    toast("Grade controls \u2014 GRADE \u2212 returns to the big monitor");
   }
-  document.body.classList.remove("deck-compact", "deck-open");
-  var hidden = document.body.classList.toggle("deck-hidden");
-  syncGradeToggle();
-  setTimeout(fitScreen, 30);
-  toast(hidden ? "Grade deck hidden — preview bigger" : "Grade deck shown");
 }
 $("gradeToggle").addEventListener("click", toggleGradeDeck);
 $("gradeTogglePc").addEventListener("click", toggleGradeDeck);
 $("gradeClose").addEventListener("click", function(){
   closeGradeDeck();
-  toast("Grade compact — timeline & preview bigger");
+  toast("Grade compact \u2014 monitor bigger");
 });
-if (portraitMQ.matches) document.body.classList.add("deck-compact");
+document.body.classList.add("deck-compact");
 syncGradeToggle();
-if (portraitMQ.addEventListener) portraitMQ.addEventListener("change", function(){
-  document.body.classList.remove("deck-open");
-  if (portraitMQ.matches){
-    document.body.classList.remove("deck-hidden");
-    document.body.classList.add("deck-compact");
-  } else {
-    document.body.classList.remove("deck-compact");
-  }
-  syncGradeToggle();
-  setTimeout(fitScreen, 30);
-});
 /* phone timeline head: split + zoom without opening a panel */
 $("splitBtnM").addEventListener("click", splitAtPlayhead);
 $("zoomInBtnM").addEventListener("click", function(){ setZoom(state.zoom * 1.5); });
@@ -3993,13 +4351,8 @@ $("pOut").addEventListener("click", function(){ trimOut(false); });
 $("pSplit").addEventListener("click", splitAtPlayhead);
 $("pUndo").addEventListener("click", undo);
 $("pTitle").addEventListener("click", function(){
-  if (mobileMQ.matches){
-    openSheet("title");
-    setTimeout(function(){ $("titleInput").focus(); }, 320);
-    return;
-  }
-  $("titleInput").scrollIntoView({ behavior: "smooth", block: "center" });
-  setTimeout(function(){ $("titleInput").focus(); }, 350);
+  openSheet("title");
+  setTimeout(function(){ $("titleInput").focus(); }, 320);
 });
 $("pKeys").addEventListener("click", function(){ $("keysVeil").classList.add("on"); });
 $("keysClose").addEventListener("click", function(){ $("keysVeil").classList.remove("on"); });
@@ -4109,31 +4462,25 @@ document.addEventListener("keydown", function(e){
     case "Escape": if ($("exportVeil").classList.contains("on")){ closeExportDialog(); break; } $("keysVeil").classList.remove("on"); if (document.body.classList.contains("deck-open")) closeGradeDeck(); else closeSheet(); break;
   }
 });
-/* One-screen fit (PC/Mac and phone): size the preview to the monitor
-   space left after the transport, keeping the clip's aspect ratio —
-   the preview shrinks, the timeline and deck stay put. Outside fit
-   mode the inline size is cleared and the scrolling layout rules. */
-var fitMQ = window.matchMedia("(min-width:901px) and (min-height:641px)");
+/* One-screen fit at every size: size the preview to the monitor
+   space left after the transport, keeping the clip's aspect ratio.
+   The monitor flexes (deck opens/closes, rotation, keyboard), so
+   this refits whenever its box actually changes size. */
+var fitMQ = window.matchMedia("(min-width:901px)");
 function fitScreen(){
   var scr = $("screen");
-  var pcFit = fitMQ && fitMQ.matches;
-  if (!pcFit && !mobileMQ.matches){
-    scr.style.width = ""; scr.style.height = "";
-    return;
-  }
   var mon = document.querySelector(".monitor");
   var tr = document.querySelector(".transport");
   var ar = state.vidW / state.vidH;
-  var availW, availH;
-  if (pcFit){
-    availW = mon.clientWidth - 16;
-    availH = mon.clientHeight - 16 - tr.offsetHeight - 7;
-  } else {
-    var cs = window.getComputedStyle(mon);
-    availW = mon.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    availH = mon.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
-             - tr.offsetHeight;
-  }
+  var cs = window.getComputedStyle(mon);
+  var availW = mon.clientWidth
+    - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  /* landscape phones overlay the transport on the monitor, so it
+     does not take height away from the preview there */
+  var trH = window.getComputedStyle(tr).position === "absolute"
+    ? 0 : tr.offsetHeight;
+  var availH = mon.clientHeight
+    - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - trH;
   if (availW < 40 || availH < 40) return;
   var w = Math.min(availW, availH * ar);
   scr.style.width = Math.floor(w) + "px";
