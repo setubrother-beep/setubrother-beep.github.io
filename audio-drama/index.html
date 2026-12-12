@@ -23,6 +23,11 @@ h1{font-weight:200;letter-spacing:.35em;font-size:clamp(30px,7vw,56px);margin:26
 h2{font-weight:200;letter-spacing:.3em;font-size:22px;margin:34px 0 16px}
 .ep{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;width:100%;text-align:left;color:inherit;font-family:inherit}
 .ep:hover{border-color:#d4af37}.play{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#d4af37;color:#0a1224;display:flex;align-items:center;justify-content:center;font-size:18px}
+.thumb{position:relative;width:112px;height:63px;flex:0 0 112px;border-radius:10px;overflow:hidden;border:1px solid rgba(212,175,55,.45);background:#060b18}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent 55%,rgba(6,11,24,.45))}
+.thumb .ov i{width:28px;height:28px;border-radius:50%;background:rgba(10,18,36,.78);border:1px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;padding-left:2px}
+@media(max-width:480px){.ep{gap:12px;padding:12px}.thumb{width:88px;height:50px;flex-basis:88px}}
 .ep b{display:block;font-weight:600;letter-spacing:.06em}.ep span{font-size:12px;color:#a9b4c9;letter-spacing:.14em;text-transform:uppercase}
 .free{margin-left:auto;color:#d4af37;font-size:11px;font-weight:800;letter-spacing:.2em}
 .soon{display:flex;align-items:center;gap:16px;background:rgba(212,175,55,.06);border:1px dashed rgba(212,175,55,.55);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -55,7 +60,7 @@ const eps=[
 ["The Prodigal Son","অপচয়ী পুত্র","cfPNcaJSfo8"],["David & Goliath","দায়ূদ আর গোলিয়াত","MH0Zs8XOFiw"]];
 const list=document.getElementById('list'),player=document.getElementById('player');
 eps.forEach(e=>{const b=document.createElement('button');b.className='ep';
-b.innerHTML='<div class="play">▶</div><div><b>'+e[0]+'</b><span>'+e[1]+'</span></div><div class="free">FREE</div>';
+b.innerHTML='<div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/'+e[2]+'/hqdefault.jpg" alt=""><div class="ov"><i>▶</i></div></div><div><b>'+e[0]+'</b><span>'+e[1]+'</span></div><div class="free">FREE</div>';
 b.onclick=()=>{player.innerHTML='<iframe src="https://www.youtube.com/embed/'+e[2]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';player.scrollIntoView({behavior:'smooth'})};
 list.appendChild(b)});
 document.getElementById('share').onclick=async()=>{const d={title:'SetuBro Audio Drama — Our New World',text:'Our New World audio drama stories, free. সুন্দর পৃথিবীর জন্য।',url:location.href};
