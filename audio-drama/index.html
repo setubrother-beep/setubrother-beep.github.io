@@ -25,6 +25,9 @@ h2{font-weight:200;letter-spacing:.3em;font-size:22px;margin:34px 0 16px}
 .ep:hover{border-color:#d4af37}.play{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#d4af37;color:#0a1224;display:flex;align-items:center;justify-content:center;font-size:18px}
 .ep b{display:block;font-weight:600;letter-spacing:.06em}.ep span{font-size:12px;color:#a9b4c9;letter-spacing:.14em;text-transform:uppercase}
 .free{margin-left:auto;color:#d4af37;font-size:11px;font-weight:800;letter-spacing:.2em}
+.soon{display:flex;align-items:center;gap:16px;background:rgba(212,175,55,.06);border:1px dashed rgba(212,175,55,.55);border-radius:16px;padding:16px;margin-bottom:12px}
+.soon .play{background:transparent;border:1px solid #d4af37;color:#d4af37}
+.soon b{display:block;font-weight:600;letter-spacing:.06em}.soon span{font-size:12px;color:#a9b4c9;letter-spacing:.14em;text-transform:uppercase}
 footer{margin-top:40px;color:#7d8aa3;font-size:12px;letter-spacing:.15em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:#d4af37}
 </style></head><body><div class="wrap">
@@ -37,6 +40,9 @@ footer a{color:#d4af37}
 </div>
 <div class="player" id="player">EPISODE SELECT KORO — EKHAANE PLAY HOBE</div>
 <h2>EPISODES</h2><div id="list"></div>
+<h2>UPCOMING GOLPO</h2>
+<div class="soon"><div class="play">◷</div><div><b>Pasher Ghorei Se Ache</b><span>Audio Drama Soap · Episode 1</span></div><div class="free">COMING SOON</div></div>
+<div class="soon"><div class="play">◷</div><div><b>Next Story</b><span>Notun golpo shighroi ashche</span></div><div class="free">COMING SOON</div></div>
 <footer><span>© Setu</span><a href="https://www.youtube.com/@ournewworldsetu">YouTube — Our New World</a><a href="https://setubrother-beep.github.io/setu-biswas-portfolio/">Setu Biswas Portfolio</a></footer>
 </div><script>
 const eps=[
