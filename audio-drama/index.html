@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SetuBro Audio Drama — Our New World</title>
+<meta name="description" content="Our New World audio drama stories. Free. সুন্দর পৃথিবীর জন্য।">
+<meta property="og:title" content="SetuBro Audio Drama — Our New World">
+<meta property="og:description" content="Stories for everyone, young and old. Free download.">
+<meta property="og:image" content="https://setubrother-beep.github.io/audio-drama/onw.jpg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0a1224;color:#f2ead8;font-family:Montserrat,sans-serif;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{height:34px;width:auto}
+.onw{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;box-shadow:0 0 24px rgba(212,175,55,.35)}
+h1{font-weight:200;letter-spacing:.35em;font-size:clamp(30px,7vw,56px);margin:26px 0 6px}
+.sub{letter-spacing:.25em;font-size:12px;font-weight:600;color:#d4af37;text-transform:uppercase}
+.line{margin:14px 0 22px;color:#cbbf9f;font-weight:300}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{background:#d4af37;color:#0a1224;border:0;padding:14px 22px;border-radius:999px;font-family:inherit;font-weight:800;letter-spacing:.12em;font-size:13px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:#f2ead8;border:1px solid #d4af37}
+.player{aspect-ratio:16/9;background:#060b18;border:1px solid rgba(212,175,55,.4);border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8fa0bd;letter-spacing:.2em;font-size:12px;text-align:center;padding:20px}
+.player iframe{width:100%;height:100%;border:0}
+h2{font-weight:200;letter-spacing:.3em;font-size:22px;margin:34px 0 16px}
+.ep{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;width:100%;text-align:left;color:inherit;font-family:inherit}
+.ep:hover{border-color:#d4af37}.play{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#d4af37;color:#0a1224;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ep b{display:block;font-weight:600;letter-spacing:.06em}.ep span{font-size:12px;color:#a9b4c9;letter-spacing:.14em;text-transform:uppercase}
+.free{margin-left:auto;color:#d4af37;font-size:11px;font-weight:800;letter-spacing:.2em}
+footer{margin-top:40px;color:#7d8aa3;font-size:12px;letter-spacing:.15em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:#d4af37}
+</style></head><body><div class="wrap">
+<header><img class="logo" src="logo.png" alt="SETUBRO PRO"><img class="onw" src="onw.jpg" alt="Our New World"></header>
+<h1>AUDIO DRAMA</h1><div class="sub">Our New World · Free</div>
+<p class="line">Stories for everyone, young and old — no division over religion, no fight over power or money, no ego. সুন্দর পৃথিবীর জন্য।</p>
+<div class="btns">
+<a class="btn" href="https://github.com/setubrother-beep/setu-biswas-portfolio/releases/download/setubro-apps-v1/SetuBro-Audio-Drama.apk">FREE DOWNLOAD — ANDROID APK</a>
+<button class="btn ghost" id="share">SHARE</button>
+</div>
+<div class="player" id="player">EPISODE SELECT KORO — EKHAANE PLAY HOBE</div>
+<h2>EPISODES</h2><div id="list"></div>
+<footer><span>© Setu</span><a href="https://www.youtube.com/@ournewworldsetu">YouTube — Our New World</a><a href="https://setubrother-beep.github.io/setu-biswas-portfolio/">Setu Biswas Portfolio</a></footer>
+</div><script>
+const eps=[
+["Ibrahim — Kids","ইব্রাহিম আর আগুন","87XBtTvYueg"],["Ibrahim — Cinematic","ইব্রাহিম আর আগুন","DOSV4UZWzVo"],
+["Yunus — Kids","ইউনুস আর বড় মাছ","o4y4rBSoZQA"],["Yunus — Cinematic","ইউনুস আর বড় মাছ","naOlfjWPbz4"],
+["Musa — Kids","মূসা আর লোহিত সাগর","iAvgKftS6g4"],["Musa — Cinematic","মূসা আর লোহিত সাগর","scYOIWeENFs"],
+["Yusuf — Kids","ইউসুফের স্বপ্ন","noLpR20d16g"],["Yusuf — Cinematic","ইউসুফের স্বপ্ন","ZLFAN7Td-ck"],
+["Daniel — Kids","দানিয়েল সিংহের গুহায়","f1H37ubS9_M"],["Daniel — Cinematic","দানিয়েল সিংহের গুহায়","N-DUS46pWa4"],
+["Noah — Kids","নোহের জাহাজ","WZu_VjU_ArM"],["Noah — Cinematic","নোহের জাহাজ","HVpnnUAll8I"],
+["The Prodigal Son","অপচয়ী পুত্র","cfPNcaJSfo8"],["David & Goliath","দায়ূদ আর গোলিয়াত","MH0Zs8XOFiw"]];
+const list=document.getElementById('list'),player=document.getElementById('player');
+eps.forEach(e=>{const b=document.createElement('button');b.className='ep';
+b.innerHTML='<div class="play">▶</div><div><b>'+e[0]+'</b><span>'+e[1]+'</span></div><div class="free">FREE</div>';
+b.onclick=()=>{player.innerHTML='<iframe src="https://www.youtube.com/embed/'+e[2]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';player.scrollIntoView({behavior:'smooth'})};
+list.appendChild(b)});
+document.getElementById('share').onclick=async()=>{const d={title:'SetuBro Audio Drama — Our New World',text:'Our New World audio drama stories, free. সুন্দর পৃথিবীর জন্য।',url:location.href};
+if(navigator.share){try{await navigator.share(d)}catch(e){}}else{await navigator.clipboard.writeText(location.href);alert('Link copy hoyeche')}};
+</script></body></html>
