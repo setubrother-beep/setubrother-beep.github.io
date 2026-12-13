@@ -1798,5 +1798,36 @@ refreshSeq(false);seek(0);requestAnimationFrame(mtLoop);
  if(typeof syncKeys==='function')syncKeys();
 })();
 </script>
+
+<style>
+/* PC layout fix 2026-12-13: big full preview, compact timeline, panel on one screen */
+@media(min-width:1061px){
+ html,body{height:100dvh;overflow:hidden}
+ body{display:flex;flex-direction:column}
+ header{flex:0 0 auto}
+ .work{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px 14px 0}
+ .viewer-col{min-height:0;display:flex;align-items:center;justify-content:center}
+ .viewer{width:min(100%,calc((100dvh - 470px)*1.7778));min-width:min(100%,520px);aspect-ratio:16/9!important;height:auto!important;max-height:100%;margin:auto}
+ .viewer canvas,#gl,#mtOverlay{width:100%!important;height:100%!important;object-fit:contain!important}
+ .side{min-height:0;overflow:hidden}
+ .timeline{padding:5px 12px 7px}
+ .track{height:22px!important}
+ .mt-bar{margin:5px 0 4px}
+ .mt-btn{height:24px}
+ .mt-area{height:25px!important}
+ .mt-head{min-height:25px!important;font-size:10px}
+ .mt-head button{width:21px;height:21px}
+ .mt-insp{margin-top:5px;padding:5px 8px}
+ .mt-insp input,.mt-insp select{height:23px}
+ .deck-wrap{flex:0 0 auto;padding:6px 14px 2px;max-width:1280px}
+ .deck{zoom:.74;padding-bottom:6px}
+ .hint{display:none}
+}
+@media(min-width:1061px) and (max-height:760px){
+ .viewer{width:min(100%,calc((100dvh - 430px)*1.7778))}
+ .deck{zoom:.66}
+ .mt-area{height:22px!important}.mt-head{min-height:22px!important}
+}
+</style>
 </body>
 </html>
