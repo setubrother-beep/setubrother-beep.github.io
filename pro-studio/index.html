@@ -516,6 +516,32 @@ header{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-are
   <div><div class="nm">SETUBRO</div><div class="sb"><span class="pill">PRO</span><span>STUDIO</span></div></div></div>
  <div class="proj"><b id="projName">Demo Reel</b><span id="projInfo">Colour · 1280×720 · 30p</span></div>
  <div class="hdr-r">
+  <div class="screen-size" id="screenSizeBox" title="Screen / sequence size — preview always fits your screen">
+   <span class="ss-label">SCREEN SIZE</span>
+   <select id="ssPreset" aria-label="Screen size preset">
+    <option value="auto" selected>Auto · Fit Screen</option>
+    <option value="1920x1080">1920 × 1080 · 16:9</option>
+    <option value="1280x720">1280 × 720 · 16:9</option>
+    <option value="3840x2160">3840 × 2160 · 4K</option>
+    <option value="2560x1440">2560 × 1440 · QHD</option>
+    <option value="1366x768">1366 × 768 · Laptop</option>
+    <option value="1920x1200">1920 × 1200 · 16:10</option>
+    <option value="2048x858">2048 × 858 · 2.39:1 Cinema</option>
+    <option value="1080x1920">1080 × 1920 · 9:16 Vertical</option>
+    <option value="1080x1350">1080 × 1350 · 4:5</option>
+    <option value="1080x1080">1080 × 1080 · 1:1 Square</option>
+    <option value="custom">Custom Size…</option>
+   </select>
+   <span class="ss-custom" id="ssCustom" hidden>
+    <input id="ssW" type="number" min="160" max="7680" step="2" value="1920" aria-label="Custom width">
+    <i>×</i>
+    <input id="ssH" type="number" min="160" max="7680" step="2" value="1080" aria-label="Custom height">
+   </span>
+   <span class="ss-fit" role="group" aria-label="Preview fit mode">
+    <button type="button" id="ssFit" class="on" title="Fit: full picture visible, black bars if needed">FIT</button>
+    <button type="button" id="ssFill" title="Fill: frame full, edges cropped">FILL</button>
+   </span>
+  </div>
   <button class="hbtn" id="hImport">Import</button>
   <button class="hbtn gold" id="hExport">Export</button>
  </div>
@@ -673,7 +699,7 @@ function glFail(){const v=document.querySelector('#viewer');if(v&&!v.querySelect
 if(!gl)glFail();
 const VS='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-varying vec2 vUv;uniform sampler2D uTex;uniform vec2 uTexel;uniform float uAsp;
+varying vec2 vUv;uniform sampler2D uTex;uniform vec2 uTexel;uniform float uAsp;uniform float uDstAsp;uniform float uFill;
 uniform vec4 uLift,uGamma,uGain,uOff;uniform vec3 uY;
 uniform float uCon,uPiv,uMid,uBoost,uSh,uHi,uSat,uHue,uTemp,uVig,uGrain,uFade,uLookMix,uZoom,uRot,uMaster,uTime,uBypass,uSplit;
 uniform vec2 uPan;uniform int uLook;
@@ -690,7 +716,7 @@ vec3 look(vec3 c){float l=luma(c);
  return c;}
 vec3 tex(vec2 u){return texture2D(uTex,u).rgb;}
 void main(){
- vec2 uv=vUv;vec2 p=uv-.5;p-=uPan*vec2(-.5,.5);p.x*=uAsp;float cs=cos(uRot),sn=sin(uRot);p=mat2(cs,-sn,sn,cs)*p;p.x/=uAsp;p/=uZoom;vec2 su=p+.5;
+ vec2 uv=vUv;float ratio=uDstAsp/max(uAsp,.0001);vec2 rect=uFill>.5?vec2(max(1.,1./ratio),max(1.,ratio)):vec2(min(1.,1./ratio),min(1.,ratio));vec2 suv=.5+(uv-.5)/rect;vec2 p=suv-.5;p-=uPan*vec2(-.5,.5);p.x*=uAsp;float cs=cos(uRot),sn=sin(uRot);p=mat2(cs,-sn,sn,cs)*p;p.x/=uAsp;p/=uZoom;vec2 su=p+.5;
  bool inside=su.x>=0.&&su.y>=0.&&su.x<=1.&&su.y<=1.;
  vec3 c=inside?tex(su):vec3(0.);
  bool orig=uBypass>.5||(uSplit>.5&&uv.x<.5);
@@ -724,7 +750,7 @@ const ap=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(ap);gl.vertex
 const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
 [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]));
 gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-const U={};['uTex','uTexel','uAsp','uLift','uGamma','uGain','uOff','uY','uCon','uPiv','uMid','uBoost','uSh','uHi','uSat','uHue','uTemp','uVig','uGrain','uFade','uLookMix','uZoom','uRot','uMaster','uTime','uBypass','uSplit','uPan','uLook'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+const U={};['uTex','uTexel','uAsp','uDstAsp','uFill','uLift','uGamma','uGain','uOff','uY','uCon','uPiv','uMid','uBoost','uSh','uHi','uSat','uHue','uTemp','uVig','uGrain','uFade','uLookMix','uZoom','uRot','uMaster','uTime','uBypass','uSplit','uPan','uLook'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
 const w4=w=>[V[w+'_r'],V[w+'_g'],V[w+'_b'],V[w+'_y']];
 
 /* ---------------- source: demo or video ---------------- */
@@ -894,8 +920,9 @@ let rsT;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(buildThu
 
 /* ---------------- loading ---------------- */
 function setSource(w,h){
- const k=Math.min(1,1920/w);cv.width=Math.round(w*k);cv.height=Math.round(h*k);gl.viewport(0,0,cv.width,cv.height);
- src.w=w;src.h=h;$('#viewer').style.aspectRatio=w+'/'+h;
+ src.w=w;src.h=h;
+ if(window.__applyScreenSize){window.__applyScreenSize();}
+ else{const k=Math.min(1,1920/w);cv.width=Math.round(w*k);cv.height=Math.round(h*k);gl.viewport(0,0,cv.width,cv.height);$('#viewer').style.aspectRatio=w+'/'+h;}
  $('#vtag').textContent='SOURCE · '+w+'×'+h;$('#mRes').textContent=w+' × '+h;$('#mName').textContent=src.name;$('#projName').textContent=src.name;
  $('#projInfo').textContent='Colour · '+w+'×'+h+' · '+FPS+'p';$('#mDur').textContent=tc(src.dur);
  inT=0;outT=src.dur;tlZoom=1;tlStart=0;uiDirty=true;buildThumbs();
@@ -955,7 +982,7 @@ function render(){
  else if(vid.readyState>=2){try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,vid);}catch(e){}}
  let f=1;if(V.fin>0)f=Math.min(f,(t-inT)/V.fin);if(V.fout>0)f=Math.min(f,(outT-t)/V.fout);f=Math.max(0,Math.min(1,f));
  if(gainNode)gainNode.gain.value=S.mute?0:V.vol*f;
- gl.uniform1i(U.uTex,0);gl.uniform2f(U.uTexel,1/src.w,1/src.h);gl.uniform1f(U.uAsp,src.w/src.h);
+ gl.uniform1i(U.uTex,0);gl.uniform2f(U.uTexel,1/src.w,1/src.h);gl.uniform1f(U.uAsp,src.w/src.h);gl.uniform1f(U.uDstAsp,window.__seqAsp||(src.w/src.h));gl.uniform1f(U.uFill,window.__seqFill?1:0);
  gl.uniform4fv(U.uLift,w4('lift').map(v=>v*.5));gl.uniform4fv(U.uGamma,w4('gamma'));gl.uniform4fv(U.uGain,w4('gain'));gl.uniform4fv(U.uOff,w4('offset').map(v=>v*.25));
  gl.uniform3f(U.uY,V.ylift*.5,V.ygamma,V.ygain);
  const u1={uCon:V.contrast,uPiv:V.pivot,uMid:V.mid,uBoost:V.boost,uSh:V.shadows,uHi:V.highlights,uSat:V.sat,uHue:V.hue,uTemp:V.temp,uVig:V.vig,uGrain:V.grain,uFade:V.fade,uLookMix:V.lookmix,uZoom:V.zoom,uRot:V.rot*Math.PI/4,uMaster:f,uTime:(t*FPS|0)%97,uBypass:S.bypass?1:0,uSplit:S.split?1:0};
@@ -1829,5 +1856,116 @@ refreshSeq(false);seek(0);requestAnimationFrame(mtLoop);
  .mt-area{height:22px!important}.mt-head{min-height:22px!important}
 }
 </style>
+
+<style>
+/* ===== SCREEN SIZE customise 2026-12-13: any size, preview always fits ===== */
+.screen-size{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(217,184,114,.35);border-radius:10px;padding:4px 6px 4px 11px}
+.ss-label{font:700 8.5px var(--sans);letter-spacing:.18em;color:#c9b07a;white-space:nowrap}
+.screen-size select{height:27px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:#0c0c0e;color:#f2efe6;padding:0 6px;font:600 11.5px var(--sans);max-width:190px}
+.ss-custom{display:flex;align-items:center;gap:4px}
+.ss-custom[hidden]{display:none}
+.ss-custom input{width:62px;height:27px;border-radius:7px;border:1px solid rgba(217,184,114,.45);background:#0c0c0e;color:#f3e2b3;padding:0 6px;font:600 11.5px var(--mono);text-align:center}
+.ss-custom i{font-style:normal;color:var(--sub);font-size:11px}
+.ss-fit{display:flex;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ss-fit button{height:27px;padding:0 10px;font:700 9px var(--sans);letter-spacing:.14em;color:#bdbcb8;background:rgba(255,255,255,.04)}
+.ss-fit button.on{background:var(--goldg);color:#17130c}
+.viewer-col{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+.viewer{flex:0 0 auto;margin:auto}
+.viewer canvas,#gl,#mtOverlay{width:100%!important;height:100%!important;object-fit:contain!important}
+#mtOverlay{position:absolute;inset:0;pointer-events:none}
+@media(max-width:1060px){
+ .screen-size{padding:3px 4px 3px 8px;gap:5px}
+ .ss-label{display:none}
+ .screen-size select{max-width:132px;height:29px;font-size:11px}
+ .ss-custom input{width:52px;height:29px}
+ .ss-fit button{height:29px;padding:0 8px}
+ header{flex-wrap:wrap}
+ .hdr-r{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:1450px) and (min-width:1061px){
+ .ss-label{display:none}
+ .proj b{max-width:20vw}
+ .screen-size select{max-width:168px}
+}
+@media(max-width:1180px) and (min-width:1061px){
+ .proj{display:none}
+}
+@media(min-width:1061px){
+ /* viewer box is sized in JS to fit the chosen aspect inside the available
+    area at ANY window size (1920x1080, laptop, ultrawide, small window) */
+ .viewer{width:auto;height:auto;min-width:0;max-width:100%;max-height:100%}
+}
+</style>
+<script>
+/* ===== SCREEN SIZE: presets + custom W x H + FIT/FILL, preview fit ===== */
+(function(){
+ var preset=document.querySelector('#ssPreset'),custom=document.querySelector('#ssCustom'),
+     inW=document.querySelector('#ssW'),inH=document.querySelector('#ssH'),
+     bFit=document.querySelector('#ssFit'),bFill=document.querySelector('#ssFill'),
+     viewer=document.querySelector('#viewer'),col=document.querySelector('.viewer-col');
+ if(!preset||!viewer||!col)return;
+ var fill=false;
+ try{
+  var saved=JSON.parse(localStorage.getItem('setubro-screen-size')||'null');
+  if(saved){if(saved.preset)preset.value=saved.preset;if(saved.w)inW.value=saved.w;if(saved.h)inH.value=saved.h;fill=!!saved.fill;}
+ }catch(e){}
+ function even(n){n=Math.round(+n||0);n=Math.max(160,Math.min(7680,n));return n%2?n+1:n;}
+ function seqSize(){
+  if(preset.value==='custom')return{w:even(inW.value),h:even(inH.value),label:'CUSTOM'};
+  if(preset.value==='auto')return{w:(typeof src!=='undefined'&&src.w)||1920,h:(typeof src!=='undefined'&&src.h)||1080,label:'AUTO'};
+  var a=preset.value.split('x');return{w:+a[0],h:+a[1],label:'SCREEN'};
+ }
+ function fitViewer(){
+  var s=seqSize(),asp=s.w/s.h;
+  var availW=col.clientWidth,availH=col.clientHeight;
+  if(window.innerWidth>1060){
+   /* PC: col height comes from the grid row; if it collapses, derive from window */
+   if(availH<80)availH=Math.max(160,window.innerHeight-470);
+  }else{
+   if(availH<80)availH=Math.max(160,Math.min(window.innerHeight*.52,availW/asp));
+  }
+  if(availW<40)return;
+  var w=Math.min(availW,availH*asp),h=w/asp;
+  viewer.style.width=Math.floor(w)+'px';
+  viewer.style.height=Math.floor(h)+'px';
+  viewer.style.aspectRatio=s.w+'/'+s.h;
+ }
+ window.__applyScreenSize=function(){
+  var s=seqSize();
+  window.__seqAsp=s.w/s.h;window.__seqFill=fill;
+  /* preview render canvas = sequence aspect, capped at 1920 long edge for speed;
+     the chosen size itself is kept for label/export reference */
+  var k=Math.min(1,1920/Math.max(s.w,s.h));
+  var cw=Math.max(2,Math.round(s.w*k/2)*2),ch=Math.max(2,Math.round(s.h*k/2)*2);
+  if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;gl.viewport(0,0,cw,ch);}
+  custom.hidden=preset.value!=='custom';
+  bFit.classList.toggle('on',!fill);bFill.classList.toggle('on',fill);
+  var tag=document.querySelector('#vtag');
+  if(tag&&typeof src!=='undefined')tag.textContent=s.label+' · '+s.w+'×'+s.h+' · '+(fill?'FILL':'FIT')+' · SOURCE '+src.w+'×'+src.h;
+  var pi=document.querySelector('#projInfo');
+  if(pi)pi.textContent='Colour · '+s.w+'×'+s.h+' · '+(typeof FPS!=='undefined'?FPS:30)+'p';
+  try{localStorage.setItem('setubro-screen-size',JSON.stringify({preset:preset.value,w:inW.value,h:inH.value,fill:fill}));}catch(e){}
+  fitViewer();
+  if(typeof toast==='function')toast('Screen size',s.w+' × '+s.h+' · '+(fill?'Fill (crop)':'Fit (full picture)'));
+ };
+ preset.addEventListener('change',window.__applyScreenSize);
+ [inW,inH].forEach(function(el){el.addEventListener('change',window.__applyScreenSize);
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();window.__applyScreenSize();el.blur();}});});
+ bFit.addEventListener('click',function(){fill=false;window.__applyScreenSize();});
+ bFill.addEventListener('click',function(){fill=true;window.__applyScreenSize();});
+ var raf=0;
+ function refit(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fitViewer);}
+ window.addEventListener('resize',refit);
+ window.addEventListener('orientationchange',function(){setTimeout(refit,120);});
+ if(window.ResizeObserver){new ResizeObserver(refit).observe(col);
+  var work=document.querySelector('.work');if(work)new ResizeObserver(refit).observe(work);}
+ document.addEventListener('fullscreenchange',function(){setTimeout(refit,120);});
+ /* deck collapse changes available height */
+ document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('.deck-toggle,[data-decktab]'))setTimeout(refit,60);});
+ window.__applyScreenSize();
+ setTimeout(refit,80);setTimeout(refit,400);
+})();
+</script>
 </body>
 </html>
