@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SetuBro Promo Maker — Free</title><meta name="description" content="Give it your footage. It finds the important moments, cuts them, blends them perfectly — and builds your promo.">
+<meta property="og:title" content="SetuBro Promo Maker"><meta property="og:description" content="Footage in. Promo out. Auto Cut · Perfect Blend · Free in your browser.">
+<meta property="og:image" content="https://setubrother-beep.github.io/landing/promo-maker/icon.png">
+<link rel="icon" href="icon.png"><style>
+:root{--bg:#0d0a12;--panel:#17121f;--ink:#f5f1ea;--mut:#b8aec4;--hot:#ff4d6d;--gold:#ffb347;--line:#2c2438}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.top{display:flex;align-items:center;gap:26px;padding:20px 0}.top img{width:190px;height:auto;display:block;filter:invert(1)}
+.top nav{margin-left:auto;display:flex;gap:24px;font-weight:700;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+.pill{background:linear-gradient(90deg,var(--hot),var(--gold));color:#160a10;border-radius:999px;padding:14px 26px;font-weight:800;letter-spacing:.18em;font-size:13px;text-transform:uppercase;display:inline-block;border:0;cursor:pointer;font-family:inherit}
+.word{font-size:clamp(52px,11vw,138px);font-weight:200;letter-spacing:.16em;line-height:1;text-align:center;margin:26px 0 6px}
+.appname{text-align:center;font-weight:800;letter-spacing:.42em;font-size:clamp(13px,2.4vw,20px);text-transform:uppercase;color:var(--gold)}
+.hero{text-align:center;margin:44px auto 34px;max-width:860px}.tag{font-size:clamp(28px,4.6vw,52px);line-height:1.18;font-weight:300}
+.tag b{background:linear-gradient(90deg,var(--hot),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spec{font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;line-height:2;color:var(--mut);margin-top:18px;font-size:15px}
+.stage{position:relative;padding:10px 0 8px}
+.device{position:relative;background:#000;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.55);max-width:980px;margin:auto}
+.screen{background:var(--panel);border-radius:12px;overflow:hidden}
+.transport{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.transport .brand{font-weight:800;letter-spacing:.2em}.transport .brand span{color:var(--hot)}
+.tbtn{background:#241b31;color:#fff;border:1px solid var(--line);border-radius:9px;width:52px;height:44px;font-size:18px;cursor:pointer}
+.tc{margin-left:auto;font-family:ui-monospace,monospace;background:#000;color:var(--gold);padding:9px 14px;border-radius:8px;letter-spacing:.15em}
+.lanes{position:relative;padding:8px 0}.lane{display:grid;grid-template-columns:150px 1fr;align-items:center;border-bottom:1px solid var(--line)}
+.lane label{padding:16px;font-size:14px;color:var(--mut);font-weight:700;letter-spacing:.12em}
+.cuts{display:flex;gap:6px;margin:8px 14px}.cut{height:52px;border-radius:6px;position:relative;overflow:hidden;flex:1}
+.cut i{position:absolute;inset:8px 10px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 2px,transparent 2px 9px);opacity:.5}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:170px;box-shadow:0 0 8px #fff}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:38px 0 10px}
+.cta2{border:3px solid var(--ink);border-radius:999px;padding:15px 30px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.foot{text-align:center;color:var(--mut);margin-bottom:40px}
+.ticker{background:linear-gradient(90deg,var(--hot),var(--gold));color:#160a10;overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:800;letter-spacing:.24em}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.dark{padding:84px 0}.dark h2{font-size:clamp(36px,6vw,68px);font-weight:200;letter-spacing:.06em;line-height:1.1}
+.lede{font-size:20px;line-height:1.6;color:var(--mut);max-width:760px;margin:24px 0 50px}
+.feat{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:24px;padding:30px 0;border-top:1px solid var(--line);align-items:start}
+.feat b{font-size:34px;font-weight:200;color:var(--hot)}.feat h3{font-size:24px;letter-spacing:.04em}.feat p{color:var(--mut);line-height:1.65;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#000}.stat{padding:38px 20px;text-align:center;border-right:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(30px,5vw,54px);font-weight:200;color:var(--gold)}.stat span{font-weight:800;letter-spacing:.24em;font-size:12px}
+.close{padding:80px 0;text-align:center}.close img{width:110px;height:110px;border-radius:24px}
+footer{background:#000;color:#ddd;padding:44px 0}footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+footer img{width:170px;height:auto;filter:invert(1)}footer a{text-decoration:underline}
+@media(max-width:760px){.feat{grid-template-columns:56px 1fr}.feat p{grid-column:2}.stats{grid-template-columns:repeat(2,1fr)}.top nav{display:none}.lane{grid-template-columns:96px 1fr}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}*{transition:none!important}}
+</style></head><body>
+<header class="wrap top"><img src="logo.png" alt="SETUBRO PRO"><nav><a href="#features">Features</a></nav><a class="pill" href="https://setubrother-beep.github.io/promo-maker/">Open the app</a></header>
+<main class="wrap"><h1 class="word">SETUBRO</h1><div class="appname">PROMO MAKER</div>
+<section class="hero"><p class="tag">Footage in. <b>Promo out.</b></p><p class="spec">AUTO CUT · PERFECT BLEND · HOOK · END CARD</p></section>
+<section class="stage"><div class="device"><div class="screen">
+<div class="transport"><span class="brand">SETU<span>BRO</span></span><button class="tbtn" id="stop" aria-label="Stop">■</button><button class="tbtn" id="play" aria-label="Play preview">▶</button><span class="tc" id="tc">0:00.0</span></div>
+<div class="lanes"><div class="playhead" id="ph"></div>
+<div class="lane"><label>HOOK</label><div class="cuts"><div class="cut" style="background:#ff4d6d"><i></i></div><div class="cut" style="background:#ff7a59"><i></i></div></div></div>
+<div class="lane"><label>BEST CUTS</label><div class="cuts"><div class="cut" style="background:#ffb347"><i></i></div><div class="cut" style="background:#ffd166"><i></i></div><div class="cut" style="background:#ff4d6d"><i></i></div><div class="cut" style="background:#c77dff"><i></i></div></div></div>
+<div class="lane"><label>MUSIC</label><div class="cuts"><div class="cut" style="background:#4cc2ff"><i></i></div></div></div>
+<div class="lane"><label>END CARD</label><div class="cuts"><div class="cut" style="background:#3ddc84"><i></i></div></div></div>
+</div></div></div></section>
+<div class="ctas"><a class="pill" href="https://setubrother-beep.github.io/promo-maker/">Open Promo Maker — Free</a><button class="cta2" id="shareBtn" type="button">Share</button></div>
+<p class="foot">Free in your browser · Phone, Mac &amp; PC · iPhone: Safari Share → Add to Home Screen</p></main>
+<div class="ticker"><div>AUTO CUT ✦ PERFECT BLEND ✦ BEAT CUTS ✦ HOOK ✦ TITLE &amp; LOWER-THIRD ✦ END CARD ✦ AUTO CUT ✦ PERFECT BLEND ✦ BEAT CUTS ✦ HOOK ✦ TITLE &amp; LOWER-THIRD ✦ END CARD ✦ </div></div>
+<section class="dark" id="features"><div class="wrap"><h2>Your footage,<br>cut like a promo.</h2><p class="lede">Give Promo Maker everything you shot — footage, music, photos, logo. It finds the important moments, cuts them, and blends every cut perfectly into the next.</p>
+<div class="feat"><b>01</b><h3>Auto Cut</h3><p>Long footage in, important moments out. Promo Maker scans what you give it and picks the parts worth keeping — no timeline scrubbing for hours.</p></div>
+<div class="feat"><b>02</b><h3>Perfect Blend</h3><p>Every cut melts into the next with smooth crossfades and beat-matched timing, so the promo flows like it was edited by hand.</p></div>
+<div class="feat"><b>03</b><h3>Hook, title, end card</h3><p>Opens with a hook, carries your title and lower-third, and closes on a clean end card with your logo — the full promo structure, built in.</p></div>
+<div class="feat"><b>04</b><h3>Music that ducks</h3><p>Your music rides under the voice and lifts in the gaps. Formats and styles for Facebook, YouTube and Shorts, then export and post.</p></div>
+</div></section>
+<section class="stats"><div class="stat"><b>Auto</b><span>CUT</span></div><div class="stat"><b>Blend</b><span>PERFECT</span></div><div class="stat"><b>9:16</b><span>+ 16:9 FORMATS</span></div><div class="stat"><b>Free</b><span>IN BROWSER</span></div></section>
+<section class="close"><img src="icon.png" alt="SetuBro Promo Maker icon"><h2 class="word">SETUBRO</h2><div class="appname">PROMO MAKER</div>
+<div class="ctas"><a class="pill" href="https://setubrother-beep.github.io/promo-maker/">Open the app — Free</a></div></section>
+<footer><div class="wrap"><img src="logo.png" alt="SETUBRO PRO"><span>© Setu</span><a href="https://www.linkedin.com/in/setu-biswas">LinkedIn</a><a href="https://setubrother-beep.github.io/setu-biswas-portfolio/">Portfolio</a></div></footer>
+<script>
+document.getElementById('shareBtn').addEventListener('click',async()=>{const d={title:document.title,url:location.href};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(location.href);document.getElementById('shareBtn').textContent='Link Copied'}}catch(e){}});
+let playing=false,t=0,raf;const ph=document.getElementById('ph'),tc=document.getElementById('tc'),btn=document.getElementById('play');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(){if(!playing)return;t+=1/60;const lanes=document.querySelector('.lanes'),w=Math.max(60,lanes.clientWidth-190);ph.style.left=(170+(t*36)%w)+'px';
+tc.textContent='0:'+String(Math.floor(t)%60).padStart(2,'0')+'.'+Math.floor(t%1*10);raf=requestAnimationFrame(frame)}
+btn.onclick=()=>{playing=!playing;btn.textContent=playing?'❚❚':'▶';if(playing&&!reduced)frame();else cancelAnimationFrame(raf)};
+document.getElementById('stop').onclick=()=>{playing=false;t=0;btn.textContent='▶';tc.textContent='0:00.0';ph.style.left='170px'};
+</script></body></html>
