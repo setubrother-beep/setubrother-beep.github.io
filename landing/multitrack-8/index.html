@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SetuBro MultiTrack 8 — Free</title><meta name="description" content="MultiTrack 8 — the vintage-console multi-track studio. Add tracks, add your own plugins, record and bounce. Free in your browser.">
+<meta property="og:title" content="SetuBro MultiTrack 8"><meta property="og:description" content="Add track. Add plugin. Record. The vintage console, in your browser.">
+<meta property="og:image" content="https://setubrother-beep.github.io/landing/multitrack-8/icon.png">
+<link rel="icon" href="icon.png"><style>
+:root{--bg:#0a1220;--panel:#101a2c;--ink:#eef2f8;--mut:#9fb0c6;--silver:#d7dee9;--line:#22334d;--blue:#3d9bff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.top{display:flex;align-items:center;gap:26px;padding:20px 0}.top img{width:190px;height:auto;display:block;filter:invert(1)}
+.top nav{margin-left:auto;display:flex;gap:24px;font-weight:700;letter-spacing:.22em;font-size:12px;text-transform:uppercase;color:var(--mut)}
+.pill{background:linear-gradient(180deg,#f4f7fb,#b9c6d8);color:#0a1220;border-radius:999px;padding:14px 26px;font-weight:800;letter-spacing:.18em;font-size:13px;text-transform:uppercase;display:inline-block;border:0;cursor:pointer;font-family:inherit}
+.word{font-size:clamp(44px,9vw,118px);font-weight:200;letter-spacing:.16em;line-height:1;text-align:center;margin:26px 0 6px}
+.appname{text-align:center;font-weight:800;letter-spacing:.42em;font-size:clamp(13px,2.4vw,20px);text-transform:uppercase;color:var(--silver)}
+.hero{text-align:center;margin:40px auto 30px;max-width:860px}.tag{font-size:clamp(28px,4.6vw,52px);line-height:1.18;font-weight:300}
+.spec{font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;line-height:2;color:var(--mut);margin-top:18px;font-size:15px}
+.iconhero{display:block;width:150px;height:150px;border-radius:32px;margin:0 auto;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.stage{position:relative;padding:10px 0 8px}
+.device{position:relative;background:#060b14;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.55);max-width:980px;margin:auto}
+.screen{background:var(--panel);border-radius:12px;overflow:hidden}
+.transport{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.transport .brand{font-weight:800;letter-spacing:.2em}.transport .brand span{color:var(--blue)}
+.tbtn{background:#1a2942;color:#fff;border:1px solid var(--line);border-radius:9px;width:52px;height:44px;font-size:18px;cursor:pointer}
+.rec{color:#ff4040}.tc{margin-left:auto;font-family:ui-monospace,monospace;background:#000;color:#ffb347;padding:9px 14px;border-radius:8px;letter-spacing:.15em}
+.lanes{position:relative;padding:8px 0}.lane{display:grid;grid-template-columns:150px 1fr;align-items:center;border-bottom:1px solid var(--line)}
+.lane label{padding:16px;font-size:14px;color:var(--mut);font-weight:700;letter-spacing:.12em}
+.clip{height:52px;margin:8px 14px;border-radius:6px;position:relative;overflow:hidden}
+.clip i{position:absolute;inset:8px 10px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 2px,transparent 2px 9px);opacity:.5}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:170px;box-shadow:0 0 8px #fff}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:38px 0 10px}
+.cta2{border:3px solid var(--ink);border-radius:999px;padding:15px 30px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.foot{text-align:center;color:var(--mut);margin-bottom:40px}.foot a{text-decoration:underline}
+.ticker{background:linear-gradient(180deg,#f4f7fb,#b9c6d8);color:#0a1220;overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:800;letter-spacing:.24em}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.dark{padding:84px 0}.dark h2{font-size:clamp(36px,6vw,68px);font-weight:200;letter-spacing:.06em;line-height:1.1}
+.lede{font-size:20px;line-height:1.6;color:var(--mut);max-width:760px;margin:24px 0 50px}
+.feat{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:24px;padding:30px 0;border-top:1px solid var(--line);align-items:start}
+.feat b{font-size:34px;font-weight:200;color:var(--silver)}.feat h3{font-size:24px;letter-spacing:.04em}.feat p{color:var(--mut);line-height:1.65;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#060b14}.stat{padding:38px 20px;text-align:center;border-right:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(30px,5vw,54px);font-weight:200;color:var(--silver)}.stat span{font-weight:800;letter-spacing:.24em;font-size:12px}
+.close{padding:80px 0;text-align:center}.close img{width:110px;height:110px;border-radius:24px}
+footer{background:#060b14;color:#ddd;padding:44px 0}footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+footer img{width:170px;height:auto;filter:invert(1)}footer a{text-decoration:underline}
+@media(max-width:760px){.feat{grid-template-columns:56px 1fr}.feat p{grid-column:2}.stats{grid-template-columns:repeat(2,1fr)}.top nav{display:none}.lane{grid-template-columns:96px 1fr}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}*{transition:none!important}}
+</style></head><body>
+<header class="wrap top"><img src="logo.png" alt="SETUBRO PRO"><nav><a href="#features">Features</a><a href="https://setubrother-beep.github.io/landing/multi-track/">Multi-Track</a></nav><a class="pill" href="https://setubrother-beep.github.io/multitrack-8/">Open the app</a></header>
+<main class="wrap"><h1 class="word">SETUBRO</h1><div class="appname">MULTITRACK 8</div>
+<section class="hero"><img class="iconhero" src="icon.png" alt="MultiTrack 8 icon"><p class="tag" style="margin-top:30px">Add track. Add plugin. <b>Record.</b></p><p class="spec">VINTAGE CONSOLE · YOUR OWN PLUGIN CHAIN · WAV / MP3 / STEMS</p></section>
+<section class="stage"><div class="device"><div class="screen">
+<div class="transport"><span class="brand">SETU<span>BRO</span></span><button class="tbtn" id="stop" aria-label="Stop">■</button><button class="tbtn" id="play" aria-label="Play preview">▶</button><button class="tbtn rec" aria-label="Record">●</button><span class="tc" id="tc">0:00.0</span></div>
+<div class="lanes"><div class="playhead" id="ph"></div>
+<div class="lane"><label>TRACK 1</label><div class="clip" style="background:#3d9bff"><i></i></div></div>
+<div class="lane"><label>TRACK 2</label><div class="clip" style="background:#ffb347"><i></i></div></div>
+<div class="lane"><label>TRACK 3</label><div class="clip" style="background:#37e08b"><i></i></div></div>
+<div class="lane"><label>TRACK 4</label><div class="clip" style="background:#ff4d9d"><i></i></div></div>
+</div></div></div></section>
+<div class="ctas"><a class="pill" href="https://setubrother-beep.github.io/multitrack-8/">Open MultiTrack 8 — Free</a><button class="cta2" id="shareBtn" type="button">Share</button></div>
+<p class="foot">Free in your browser · Phone, Mac &amp; PC · iPhone: Safari Share → Add to Home Screen<br>The original <a href="https://setubrother-beep.github.io/landing/multi-track/">Multi-Track</a> is still here too.</p></main>
+<div class="ticker"><div>ADD TRACK ✦ ADD PLUGIN ✦ TRIM · EQ · COMP · SATURATE ✦ CHORUS · DELAY · SB VERB · WIDTH ✦ LOOP · CLICK · PUNCH ✦ WAV / MP3 / STEMS ✦ ADD TRACK ✦ ADD PLUGIN ✦ TRIM · EQ · COMP · SATURATE ✦ CHORUS · DELAY · SB VERB · WIDTH ✦ LOOP · CLICK · PUNCH ✦ WAV / MP3 / STEMS ✦ </div></div>
+<section class="dark" id="features"><div class="wrap"><h2>A vintage console,<br>your signal chain.</h2><p class="lede">MultiTrack 8 starts with eight tracks on a vintage console — then it is yours. Add tracks when you need them, and build every channel's plugin chain yourself, in your own order.</p>
+<div class="feat"><b>01</b><h3>Add track, up to 32</h3><p>Eight tracks to start, and a clear + ADD TRACK button on the first screen — phone and PC. Grow the session to 32 tracks, delete what you do not need.</p></div>
+<div class="feat"><b>02</b><h3>Add your own plugins</h3><p>Every track has empty insert slots. Pick from Trim, EQ, Comp, Saturate, Chorus, Delay, SB Verb and Width — remove, bypass, and reorder them, and the sound really follows your order.</p></div>
+<div class="feat"><b>03</b><h3>Record like a studio</h3><p>Loop, click and punch-in, tap tempo at 120 BPM and 4/4, takes auto-saved in the app — close it, reopen it, your session is right there.</p></div>
+<div class="feat"><b>04</b><h3>Bounce it out</h3><p>Export the mix as WAV or MP3, or pull every track out as clean stems for the next stage. Straight to your Downloads folder.</p></div>
+</div></section>
+<section class="stats"><div class="stat"><b>32</b><span>TRACKS MAX</span></div><div class="stat"><b>8</b><span>PLUGINS TO INSERT</span></div><div class="stat"><b>120</b><span>BPM · TAP TEMPO</span></div><div class="stat"><b>WAV+MP3</b><span>MIX &amp; STEMS</span></div></section>
+<section class="close"><img src="icon.png" alt="MultiTrack 8 icon"><h2 class="word">SETUBRO</h2><div class="appname">MULTITRACK 8</div>
+<div class="ctas"><a class="pill" href="https://setubrother-beep.github.io/multitrack-8/">Open the app — Free</a><a class="cta2" href="https://setubrother-beep.github.io/landing/multi-track/">Original Multi-Track</a></div></section>
+<footer><div class="wrap"><img src="logo.png" alt="SETUBRO PRO"><span>© Setu</span><a href="https://www.linkedin.com/in/setu-biswas">LinkedIn</a><a href="https://setubrother-beep.github.io/setu-biswas-portfolio/">Portfolio</a></div></footer>
+<script>
+document.getElementById('shareBtn').addEventListener('click',async()=>{const d={title:document.title,url:location.href};try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(location.href);document.getElementById('shareBtn').textContent='Link Copied'}}catch(e){}});
+let playing=false,t=0,raf;const ph=document.getElementById('ph'),tc=document.getElementById('tc'),btn=document.getElementById('play');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(){if(!playing)return;t+=1/60;const lanes=document.querySelector('.lanes'),w=Math.max(60,lanes.clientWidth-190);ph.style.left=(170+(t*36)%w)+'px';
+tc.textContent='0:'+String(Math.floor(t)%60).padStart(2,'0')+'.'+Math.floor(t%1*10);raf=requestAnimationFrame(frame)}
+btn.onclick=()=>{playing=!playing;btn.textContent=playing?'❚❚':'▶';if(playing&&!reduced)frame();else cancelAnimationFrame(raf)};
+document.getElementById('stop').onclick=()=>{playing=false;t=0;btn.textContent='▶';tc.textContent='0:00.0';ph.style.left='170px'};
+</script></body></html>
