@@ -938,8 +938,8 @@ $('#hExport').onclick=()=>exportVideo();
 
 /* ---------------- export / still ---------------- */
 const xc=document.createElement('canvas'),xctx=xc.getContext('2d');
-function compose(){xc.width=cv.width;xc.height=cv.height;xctx.drawImage(cv,0,0);if(S.credit){const s=Math.max(12,cv.height*.022);xctx.font='500 '+s+'px Inter,Arial';xctx.textAlign='right';xctx.fillStyle='rgba(255,255,255,.55)';xctx.shadowColor='rgba(0,0,0,.6)';xctx.shadowBlur=s*.4;xctx.fillText('© Setu',cv.width-s*1.2,cv.height-s*1.1);xctx.shadowBlur=0;}}
-function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);}
+function compose(){if(xc.width!==cv.width)xc.width=cv.width;if(xc.height!==cv.height)xc.height=cv.height;xctx.drawImage(cv,0,0);if(S.credit){const s=Math.max(12,cv.height*.022);xctx.font='500 '+s+'px Inter,Arial';xctx.textAlign='right';xctx.fillStyle='rgba(255,255,255,.55)';xctx.shadowColor='rgba(0,0,0,.6)';xctx.shadowBlur=s*.4;xctx.fillText('© Setu',cv.width-s*1.2,cv.height-s*1.1);xctx.shadowBlur=0;}}
+function download(blob,name){if(!blob||!blob.size){toast('Export','failed — 0 byte, nothing saved. Try again');return false;}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},60000);return true;}
 function grabStill(){render();compose();xc.toBlob(b=>download(b,'SetuBro_'+src.name.replace(/\W+/g,'_')+'_'+tc(curT()).replace(/:/g,'')+'.png'),'image/png');toast('Still','saved');}
 let rec=null,chunks=[],xCancel=false,xMime='';
 function pickMime(){const L=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];return L.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';}
@@ -957,7 +957,7 @@ function exportVideo(){
  seek(inT);const go=()=>{S.exporting=true;rec.start(250);play();};
  if(src.type==='video'){let d=false;const f=()=>{if(d)return;d=true;vid.removeEventListener('seeked',f);go();};vid.addEventListener('seeked',f);setTimeout(f,800);}else go();
 }
-function finishExport(){if(!S.exporting)return;S.exporting=false;pause();if(rec&&rec.state!=='inactive')rec.stop();}
+function finishExport(){if(!S.exporting)return;S.exporting=false;pause();if(rec&&rec.state!=='inactive'){try{rec.requestData();}catch(e){}setTimeout(()=>{try{if(rec.state!=='inactive')rec.stop();}catch(e){}},350);}}
 $('#xCancel').onclick=()=>{xCancel=true;if(S.exporting)finishExport();else $('#xov').classList.remove('on');};
 
 /* ---------------- scopes ---------------- */
@@ -1290,7 +1290,7 @@ function openExport(){
  var nm=xd('xdName');
  if(nm.dataset.for!==src.name){nm.value='SetuBro_'+src.name.replace(/\W+/g,'_');nm.dataset.for=src.name;}
  var canPick=!!window.showSaveFilePicker;
- xd('xdLoc').disabled=!canPick;if(canPick&&!xd('xdLoc').dataset.touched)xd('xdLoc').checked=true;
+ xd('xdLoc').disabled=!canPick;if(canPick&&!xd('xdLoc').dataset.touched)xd('xdLoc').checked=false;
  xBuildFormats();xSummary();
  xd('xdlg').classList.add('on');
 }
@@ -1331,9 +1331,12 @@ async function xPickHandle(cfg,ext,mimeBase){
  catch(e){if(e&&e.name==='AbortError')return 'cancel';return null;}
 }
 async function xSave(blob,cfg,ext,handle){
+ if(!blob||!blob.size){toast('Export','failed — 0 byte, nothing saved. Try again');return 'failed (0 byte)';}
  if(handle&&handle!=='cancel'){
-  try{var w=await handle.createWritable();await w.write(blob);await w.close();return handle.name;}
-  catch(e){}
+  try{var w=await handle.createWritable();await w.write(blob);await w.close();
+   var f=await handle.getFile();if(f&&f.size===blob.size)return handle.name;
+   toast('Export','chosen file was empty — saving to Downloads instead');}
+  catch(e){toast('Export','could not write chosen file — saving to Downloads');}
  }
  download(blob,cfg.name+'.'+ext);return cfg.name+'.'+ext;
 }
