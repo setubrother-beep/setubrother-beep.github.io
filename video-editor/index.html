@@ -4568,9 +4568,10 @@ function stopExport(cancelled){
   state.exportCancelled = !!cancelled;
   setPlaying(false);
   if (recorder && recorder.state !== "inactive"){
+    try { recorder.requestData(); } catch (e) {}
     setTimeout(function(){
       try { recorder.stop(); } catch (e) { finishExport(); }
-    }, 250);
+    }, 400);
   } else if (exportJob && exportJob.mode === "audio"){
     /* let the last audio block reach the tap before encoding */
     setTimeout(finishExport, cancelled ? 0 : 220);
@@ -4638,6 +4639,13 @@ function finishExport(){
   deliverExport(job, blob);
 }
 function deliverExport(job, blob){
+  if (!blob || !blob.size){
+    exportEncoding = false; exportJob = null;
+    hideExportBar(); $("exportProgress").classList.remove("on");
+    lcdParam("EXPORT FAILED", "0 byte", "Nothing was saved — export again");
+    toast("Export failed — 0 byte, nothing saved. Try again");
+    return;
+  }
   exportEncoding = false;
   $("exportBarCancel").disabled = false;
   hideExportBar();
@@ -4656,21 +4664,24 @@ function deliverExport(job, blob){
     lcdParam("EXPORT DONE", fmtSize(blob.size), "Writing " + job.filename + "…");
     job.handle.createWritable().then(function(writable){
       return writable.write(blob).then(function(){ return writable.close(); });
-    }).then(function(){
+    }).then(function(){ return job.handle.getFile(); }).then(function(f){
+      if (!f || f.size !== blob.size) throw new Error("empty");
       lcdParam("EXPORT SAVED", fmtSize(blob.size),
                job.filename + " written to the chosen location");
       toast("Saved " + job.filename + " to the chosen location");
     }).catch(function(){
       lcdParam("EXPORT DONE", fmtSize(blob.size),
-               "Could not write to the chosen location — tap DOWNLOAD AGAIN");
-      toast("Could not write to the chosen location — use the download button");
+               "Chosen file was empty — downloading to Downloads instead");
+      toast("Chosen file was empty — downloading to Downloads instead");
+      try { link.click(); } catch (e) {}
     });
     return;
   }
   lcdParam("EXPORT DONE", fmtSize(blob.size),
            job.filename + " ready — tap DOWNLOAD " +
            (job.mode === "audio" ? "AUDIO" : "VIDEO"));
-  toast("Export finished — download is ready");
+  toast("Export finished — downloading " + fmtSize(blob.size));
+  try { link.click(); } catch (e) {}
 }
 
 /* ================= MOBILE PANEL SHEET =================
