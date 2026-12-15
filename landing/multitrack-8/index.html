@@ -40,7 +40,12 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:
 .close{padding:80px 0;text-align:center}.close img{width:110px;height:110px;border-radius:24px}
 footer{background:#060b14;color:#ddd;padding:44px 0}footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 footer img{width:170px;height:auto;filter:invert(1)}footer a{text-decoration:underline}
-@media(max-width:760px){.feat{grid-template-columns:56px 1fr}.feat p{grid-column:2}.stats{grid-template-columns:repeat(2,1fr)}.top nav{display:none}.lane{grid-template-columns:96px 1fr}}
+.plugins{padding:0 0 84px}.plugins h2{font-size:clamp(36px,6vw,68px);font-weight:200;letter-spacing:.06em;line-height:1.1}
+.pluggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.plug{border:1px solid var(--line);border-radius:16px;padding:26px 22px;background:#060b14}
+.plug b{display:block;font-size:15px;font-weight:200;letter-spacing:.3em;color:var(--mut);margin-bottom:14px}
+.plug span{font-weight:800;letter-spacing:.18em;font-size:15px;text-transform:uppercase;color:var(--silver);line-height:1.7}
+@media(max-width:760px){.feat{grid-template-columns:56px 1fr}.feat p{grid-column:2}.stats{grid-template-columns:repeat(2,1fr)}.top nav{display:none}.lane{grid-template-columns:96px 1fr}.pluggrid{grid-template-columns:1fr 1fr}.plug{padding:20px 16px}.plug span{font-size:13px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}*{transition:none!important}}
 </style></head><body>
 <header class="wrap top"><img src="logo.png" alt="SETUBRO PRO"><nav><a href="#features">Features</a><a href="https://setubrother-beep.github.io/landing/multi-track/">Multi-Track</a></nav><a class="pill" href="https://setubrother-beep.github.io/multitrack-8/">Open the app</a></header>
@@ -63,7 +68,19 @@ footer img{width:170px;height:auto;filter:invert(1)}footer a{text-decoration:und
 <div class="feat"><b>03</b><h3>Record like a studio</h3><p>Loop, click and punch-in, tap tempo at 120 BPM and 4/4, takes auto-saved in the app — close it, reopen it, your session is right there.</p></div>
 <div class="feat"><b>04</b><h3>Bounce it out</h3><p>Export the mix as WAV or MP3, or pull every track out as clean stems for the next stage. Straight to your Downloads folder.</p></div>
 </div></section>
-<section class="stats"><div class="stat"><b>32</b><span>TRACKS MAX</span></div><div class="stat"><b>8</b><span>PLUGINS TO INSERT</span></div><div class="stat"><b>120</b><span>BPM · TAP TEMPO</span></div><div class="stat"><b>WAV+MP3</b><span>MIX &amp; STEMS</span></div></section>
+<section class="plugins" id="plugins"><div class="wrap"><h2>9 vintage plugins.<br>Every track.</h2><p class="lede">Designed by SetuBro. Add them to any track, in your own order — mix and master like a studio, from your phone.</p>
+<div class="pluggrid">
+<div class="plug"><b>01</b><span>SB Console Pre C8</span></div>
+<div class="plug"><b>02</b><span>SB Channel EQ 8E</span></div>
+<div class="plug"><b>03</b><span>SB FET Comp F8</span></div>
+<div class="plug"><b>04</b><span>SB Opto Comp 2T</span></div>
+<div class="plug"><b>05</b><span>SB Tape 8</span></div>
+<div class="plug"><b>06</b><span>SB De-Esser S8</span></div>
+<div class="plug"><b>07</b><span>SB Echo-8</span></div>
+<div class="plug"><b>08</b><span>SB Bus Comp B8</span></div>
+<div class="plug"><b>09</b><span>SB Peak Limiter L8</span></div>
+</div></div></section>
+<section class="stats"><div class="stat"><b>32</b><span>TRACKS MAX</span></div><div class="stat"><b>9</b><span>VINTAGE PLUGINS</span></div><div class="stat"><b>120</b><span>BPM · TAP TEMPO</span></div><div class="stat"><b>WAV+MP3</b><span>MIX &amp; STEMS</span></div></section>
 <section class="close"><img src="icon.png" alt="MultiTrack 8 icon"><h2 class="word">SETUBRO</h2><div class="appname">MULTITRACK 8</div>
 <div class="ctas"><a class="pill" href="https://setubrother-beep.github.io/multitrack-8/">Open the app — Free for 14 days</a><a class="cta2" href="https://setubrother-beep.github.io/landing/multi-track/">Original Multi-Track</a></div></section>
 <footer><div class="wrap"><img src="logo.png" alt="SETUBRO PRO"><span>© Setu</span><a href="https://www.linkedin.com/in/setu-biswas">LinkedIn</a><a href="https://setubrother-beep.github.io/setu-biswas-portfolio/">Portfolio</a></div></footer>
