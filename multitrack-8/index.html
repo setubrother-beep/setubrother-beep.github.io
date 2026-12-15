@@ -25575,5 +25575,41 @@ am(i3).render(i(n1, {
 
 })();
 </script>
+  <!-- MultiTrack 8 free-period date check: 14 free days from first open, then lock screen pointing to Google Play ($4.99). Owner bypass: open once with ?unlock=setubro (stored on device). -->
+<script id="multitrack8-date-lock">
+(function(){
+"use strict";
+var FIRST="multitrack8_first_open", UNLOCK="multitrack8_unlock", DAY=86400000, FREE=14;
+try{
+  var q=new URLSearchParams(location.search);
+  if(q.get("unlock")==="setubro"){localStorage.setItem(UNLOCK,"1");}
+  if(localStorage.getItem(UNLOCK)==="1")return;
+  var now=Date.now(), first=parseInt(localStorage.getItem(FIRST),10);
+  if(!first||isNaN(first)||first>now){first=now;localStorage.setItem(FIRST,String(first));}
+  var elapsed=Math.floor((now-first)/DAY), left=FREE-elapsed;
+  function el(tag,css,text){var e=document.createElement(tag);e.style.cssText=css;if(text)e.textContent=text;return e;}
+  if(left<=0){
+    var lock=el("div","position:fixed;inset:0;z-index:2147483647;background:#f4f6f8;color:#10151c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;box-sizing:border-box");
+    lock.setAttribute("role","alertdialog");lock.setAttribute("aria-label","Free period over");
+    var logo=el("div","width:min(82vw,360px);margin-bottom:40px");
+    logo.setAttribute("role","img");logo.setAttribute("aria-label","SETUBRO PRO");
+    logo.innerHTML='<svg viewBox="0 0 360 48" width="100%" aria-hidden="true"><polygon points="24,3 45,24 24,45 3,24" fill="none" stroke="#10151c" stroke-width="3" stroke-linejoin="round"/><line x1="24" y1="12" x2="24" y2="36" stroke="#10151c" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="#2f7fc4"/><text x="58" y="34" font-family="system-ui,sans-serif" font-size="30" font-weight="200" letter-spacing="8.5" fill="#10151c">SETUBRO</text><rect x="280" y="10" width="62" height="28" rx="8" fill="#10151c"/><text x="311" y="30" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#ffffff">PRO</text></svg>';
+    var h=el("div","font-size:clamp(28px,7vw,44px);font-weight:200;letter-spacing:.04em;line-height:1.2","Your 14 free days are over.");
+    var p=el("p","margin:18px 0 34px;font-size:16px;line-height:1.6;color:#3c4654;max-width:420px","SetuBro MultiTrack Pro is now on Google Play for $4.99.");
+    var a=el("a","display:inline-block;background:#10151c;color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:16px 30px;border-radius:999px","Get it on Google Play");
+    a.href="https://setubrother-beep.github.io/landing/multitrack-8/";
+    var small=el("div","margin-top:22px;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#7a8494","MultiTrack 8 · Add track. Add plugin. Record.");
+    lock.appendChild(logo);lock.appendChild(h);lock.appendChild(p);lock.appendChild(a);lock.appendChild(small);
+    document.body.appendChild(lock);
+    document.documentElement.style.overflow="hidden";
+  }else{
+    var badge=el("div","position:fixed;right:10px;bottom:10px;z-index:2147483000;background:rgba(16,21,28,.88);color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:7px 12px;border-radius:999px;pointer-events:none",
+      "Free — "+left+(left===1?" day":" days")+" left");
+    badge.id="multitrack8-free-badge";
+    document.body.appendChild(badge);
+  }
+}catch(e){}
+})();
+</script>
 </body>
 </html>
