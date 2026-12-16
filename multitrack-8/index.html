@@ -25862,5 +25862,47 @@ new MutationObserver(apply).observe(document.documentElement,{childList:true,sub
 apply();
 })();
 </script>
+
+<style>.sb-face-wrap{position:relative;margin:10px 0 12px}.sb-face-wrap .sb-original-face{margin:0}.sb-panel-knob{position:absolute;border-radius:50%;cursor:ns-resize;touch-action:none;transform-origin:50% 50%;box-shadow:0 2px 8px rgba(0,0,0,.35)}.sb-panel-knob:active{filter:brightness(1.08)}</style>
+<script id="sb-panel-knobs">
+(function(){
+var MAP={
+"SB Console Pre C8":[["gain",72,26,11]],
+"SB Channel EQ 8E":[["low",16,40,5],["mid",38,40,5],["high",83,40,5]],
+"SB De-Esser S8":[["amount",16,31,4],["frequency",25,48,8],["threshold",68,48,8]],
+"SB FET Comp F8":[["threshold",25,62,9],["ratio",38,44,3.5]],
+"SB Opto Comp 2T":[["squeeze",25,72,10],["makeup",72,72,10]],
+"SB Tape 8":[["drive",25,80,7],["mix",72,80,7]],
+"SB Echo-8":[["time",38,42,4],["feedback",61,42,4],["mix",84,42,4]],
+"SB Bus Comp B8":[["threshold",25,52,9],["makeup",68,52,9]],
+"SB Peak Limiter L8":[["ceiling",25,62,4],["drive",25,80,8]]};
+function slider(sec,name,param){return sec.querySelector('[role="slider"]:not(.sb-panel-knob)[aria-label^="'+name+' '+param+'"]')}
+function frac(el){var a=+el.getAttribute('aria-valuemin'),b=+el.getAttribute('aria-valuemax'),v=+el.getAttribute('aria-valuenow');return (v-a)/(b-a)}
+function setFrac(el,target){var cur=frac(el);el.setPointerCapture=function(){};var o={bubbles:true,pointerId:991,clientX:0};el.dispatchEvent(new PointerEvent('pointerdown',Object.assign({},o,{clientY:1000})));el.dispatchEvent(new PointerEvent('pointermove',Object.assign({},o,{clientY:1000-(target-cur)*160})));el.dispatchEvent(new PointerEvent('pointerup',Object.assign({},o,{clientY:1000-(target-cur)*160})));}
+function build(){
+ document.querySelectorAll('section[aria-label$=" plugin"]').forEach(function(sec){
+  var name=sec.getAttribute('aria-label').replace(/ plugin$/,'');
+  var img=sec.querySelector('.sb-original-face'); if(!img||!MAP[name])return; if(img.parentElement.classList.contains('sb-face-wrap')){sec.querySelectorAll('.sb-panel-knob:not([data-wired])').forEach(function(d){wire(sec,name,d,d.dataset.param)});return;}
+  var wrap=document.createElement('div');wrap.className='sb-face-wrap';img.parentNode.insertBefore(wrap,img);wrap.appendChild(img);
+  MAP[name].forEach(function(k){
+   var param=k[0],x=k[1],y=k[2],r=k[3];
+   var d=document.createElement('div');d.className='sb-panel-knob';d.title=name+' '+param;d.setAttribute('role','slider');d.setAttribute('aria-label',name+' '+param+' panel knob');
+   var size=r*2; d.style.cssText='left:'+(x-r)+'%;top:calc('+(y*1.7513-r*1.7513)+'% );width:'+size+'%;aspect-ratio:1;background-image:url("'+img.src+'");background-size:'+(10000/size)+'% auto;background-position:'+((x-r)/(100-size)*100)+'% '+(((y-r*0.571)/(100*0.571-size*0.571))*100)+'%';
+   // simpler background positioning in px on resize
+   function bg(){var W=wrap.clientWidth,H=wrap.clientHeight;var S=size/100*W;d.style.backgroundSize=W+'px '+H+'px';d.style.backgroundPosition=(-(x-r)/100*W)+'px '+(-(y/100*H-S/2))+'px';d.style.top=(y/100*H-S/2)+'px';}
+   wrap.appendChild(d);bg();new ResizeObserver(bg).observe(wrap);
+   d.dataset.param=param; wire(sec,name,d,param);});});}
+function wire(sec,name,d,param){var el=slider(sec,name,param); if(!el||d.dataset.wired)return; d.dataset.wired=1; var base=frac(el);
+   function rot(){d.style.transform='rotate('+((frac(el)-base)*270)+'deg)';d.setAttribute('aria-valuenow',el.getAttribute('aria-valuenow'));}
+   rot(); new MutationObserver(rot).observe(el,{attributes:true,attributeFilter:['aria-valuenow']});
+   var startY=0,startF=0,drag=false;
+   d.addEventListener('pointerdown',function(e){drag=true;startY=e.clientY;startF=frac(el);d.setPointerCapture(e.pointerId);e.preventDefault();});
+   d.addEventListener('pointermove',function(e){if(!drag)return;var t=Math.max(0,Math.min(1,startF+(startY-e.clientY)/180));setFrac(el,t);rot();});
+   d.addEventListener('pointerup',function(){drag=false;});
+   d.addEventListener('wheel',function(e){e.preventDefault();setFrac(el,Math.max(0,Math.min(1,frac(el)+(e.deltaY<0?0.02:-0.02))));rot();},{passive:false});
+}
+new MutationObserver(build).observe(document.documentElement,{childList:true,subtree:true});build();setInterval(build,700);
+})();
+</script>
 </body>
 </html>
