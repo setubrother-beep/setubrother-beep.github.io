@@ -42,8 +42,8 @@ svg[aria-label="SetuBro Pro logo"]{aspect-ratio:308/48;max-width:100%}
     ></div>
   <script id="multitrack8-local-actions">
 /* MultiTrack 8 website build: no server behind GitHub Pages, so the
-   studio actions run locally in the browser. Session + takes are saved
-   on this device (localStorage) and reopen exactly as left. */
+   studio actions run locally in the browser. Session settings are saved in localStorage;
+   audio takes are saved in IndexedDB and reopen exactly as left. */
 (function(){
 "use strict";
 var KEY="multitrack8.session.v1", AKEY="multitrack8.audio.";
@@ -56,6 +56,21 @@ function fresh(){var tr=[];for(var i=0;i<8;i++)tr.push(track(i+1,i,"Track "+(i+1
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.project&&Array.isArray(s.tracks)&&s.tracks.length)return s;}catch(e){} var s=fresh();save(s);return s;}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
 function find(s,id){return s.tracks.filter(function(x){return x.id===id;})[0];}
+/* Audio takes live in IndexedDB as binary Blobs (localStorage quota is
+   only ~5MB and base64 inflates audio by a third — that was the
+   "exceeded the quota" bug). Settings stay in localStorage. */
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open("multitrack8",1);
+ r.onupgradeneeded=function(){r.result.createObjectStore("takes");};
+ r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+function idbTx(mode,fn){return idb().then(function(db){return new Promise(function(res,rej){
+ var tx=db.transaction("takes",mode),req=fn(tx.objectStore("takes"));
+ tx.oncomplete=function(){res(req&&req.result);};tx.onerror=function(){rej(tx.error);};tx.onabort=function(){rej(tx.error);};});});}
+function idbPut(id,blob){return idbTx("readwrite",function(st){return st.put(blob,String(id));});}
+function idbGet(id){return idbTx("readonly",function(st){return st.get(String(id));});}
+function idbDel(id){return idbTx("readwrite",function(st){return st.delete(String(id));});}
+function b64ToBlob(b64,mime){var bin=atob(b64),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return new Blob([bytes],{type:mime||"audio/wav"});}
 var handlers={
  getProject:function(){var s=load();return{project:s.project,tracks:s.tracks};},
  renameProject:function(a){var s=load();s.project.name=a.name;save(s);return{ok:true};},
@@ -64,22 +79,24 @@ var handlers={
  updateTrack:function(a){var s=load(),tr=find(s,a.trackId);if(!tr)throw new Error("track not found");
    if(a.armed===true)s.tracks.forEach(function(x){x.armed=false;});
    Object.keys(a).forEach(function(k){if(k!=="trackId")tr[k]=a[k];});save(s);return{ok:true};},
- saveTake:function(a){var s=load(),tr=find(s,a.trackId);if(!tr)throw new Error("track not found");
-   localStorage.setItem(AKEY+a.trackId,JSON.stringify({mimeType:a.mimeType,b64:a.audioBase64}));
+ saveTake:async function(a){var s=load(),tr=find(s,a.trackId);if(!tr)throw new Error("track not found");
+   try{await idbPut(a.trackId,b64ToBlob(a.audioBase64,a.mimeType));}catch(e){throw new Error("your phone storage is full. Free some space, then record again.");}
+   try{localStorage.removeItem(AKEY+a.trackId);}catch(e){}
    tr.hasAudio=true;tr.mimeType=a.mimeType;tr.durationSec=a.durationSec;tr.peaks=a.peaks||[];tr.clipEdit=Object.assign({},CLIP);
    s.project.takeCounter=(s.project.takeCounter||0)+1;save(s);return{takeNumber:s.project.takeCounter};},
- getTrackAudio:function(a){var raw=null;try{raw=localStorage.getItem(AKEY+a.trackId);}catch(e){}
-   if(!raw)return{url:null};var o=JSON.parse(raw),bin=atob(o.b64),bytes=new Uint8Array(bin.length);
-   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-   return{url:URL.createObjectURL(new Blob([bytes],{type:o.mimeType||"audio/wav"}))};},
- clearTrack:function(a){var s=load(),tr=find(s,a.trackId);try{localStorage.removeItem(AKEY+a.trackId);}catch(e){}
+ getTrackAudio:async function(a){var blob=null;try{blob=await idbGet(a.trackId);}catch(e){}
+   if(!blob){var raw=null;try{raw=localStorage.getItem(AKEY+a.trackId);}catch(e){}
+     if(raw){try{var o=JSON.parse(raw);blob=b64ToBlob(o.b64,o.mimeType);await idbPut(a.trackId,blob);localStorage.removeItem(AKEY+a.trackId);}catch(e){}}}
+   if(!blob)return{url:null};
+   return{url:URL.createObjectURL(blob)};},
+ clearTrack:async function(a){var s=load(),tr=find(s,a.trackId);try{localStorage.removeItem(AKEY+a.trackId);}catch(e){} try{await idbDel(a.trackId);}catch(e){}
    if(tr){tr.hasAudio=false;tr.mimeType=null;tr.durationSec=null;tr.peaks=[];tr.clipEdit=Object.assign({},CLIP);}save(s);return{ok:true};},
  addTrack:function(){var s=load();if(s.tracks.length>=32)throw new Error("This session already has 32 tracks — delete one before adding another.");
    var pos=s.tracks.length,names={},n=pos+1;s.tracks.forEach(function(x){names[x.name]=1;});while(names["Track "+n])n++;
    var tr=track(s.nextId++,pos,"Track "+n,COLORS[pos%COLORS.length],false);s.tracks.push(tr);save(s);return{track:tr};},
- deleteTrack:function(a){var s=load(),tr=find(s,a.trackId);if(!tr)return{ok:true};
+ deleteTrack:async function(a){var s=load(),tr=find(s,a.trackId);if(!tr)return{ok:true};
    if(s.tracks.length<=1)throw new Error("A session needs at least one track.");
-   try{localStorage.removeItem(AKEY+a.trackId);}catch(e){}
+   try{localStorage.removeItem(AKEY+a.trackId);}catch(e){} try{await idbDel(a.trackId);}catch(e){}
    s.tracks=s.tracks.filter(function(x){return x.id!==a.trackId;});
    s.tracks.forEach(function(x,i){x.position=i;});
    if(tr.armed&&s.tracks[0])s.tracks[0].armed=true;save(s);return{ok:true};}
@@ -91,13 +108,12 @@ window.fetch=function(input,init){
  if(/(^|\/)actions$/.test(path)){
    var body={};try{body=JSON.parse((init&&init.body)||"{}");}catch(e){}
    var fn=handlers[body.action];
-   var out;
-   try{ if(!fn)throw new Error("unknown action "+body.action);
-     out={data:fn(body.args||{})};
-     return Promise.resolve(new Response(JSON.stringify(out),{status:200,headers:{"content-type":"application/json"}}));
-   }catch(err){
-     return Promise.resolve(new Response(JSON.stringify({error:String(err&&err.message||err)}),{status:500,headers:{"content-type":"application/json"}}));
-   }
+   if(!fn)return Promise.resolve(new Response(JSON.stringify({error:"unknown action "+body.action}),{status:500,headers:{"content-type":"application/json"}}));
+   return Promise.resolve().then(function(){return fn(body.args||{});}).then(function(data){
+     return new Response(JSON.stringify({data:data}),{status:200,headers:{"content-type":"application/json"}});
+   },function(err){
+     return new Response(JSON.stringify({error:String(err&&err.message||err)}),{status:500,headers:{"content-type":"application/json"}});
+   });
  }
  return origFetch(input,init);
 };
