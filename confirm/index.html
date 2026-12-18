@@ -113,6 +113,7 @@
   var q = new URLSearchParams(window.location.search);
   function clean(v){ return (v || "").trim().slice(0, 120); }
   var guestName = clean(q.get("n")), guestPhone = clean(q.get("p")), guestOrg = clean(q.get("o"));
+  if (!guestName && q.get("g")) { var gp = q.get("g").split("|"); guestName = clean(gp[0]); guestPhone = clean(gp[1] || ""); }
 
   if (guestName) {
     var g = document.getElementById("greeting");
