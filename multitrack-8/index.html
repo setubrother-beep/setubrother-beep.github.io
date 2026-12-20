@@ -17955,28 +17955,28 @@ function vf(e) {
       sampleRate: t,
       length: n
     } = e,
-    l = 3,
-    r = a * 3,
+    l = (window.__sbExportWavBits === 16 ? 2 : 3),
+    r = a * l,
     o = n * r,
     u = new ArrayBuffer(44 + o),
     c = new DataView(u),
     C = (x, I) => {
       for (let D = 0; D < I.length; D++) c.setUint8(x + D, I.charCodeAt(D));
     };
-  C(0, "RIFF"), c.setUint32(4, 36 + o, !0), C(8, "WAVE"), C(12, "fmt "), c.setUint32(16, 16, !0), c.setUint16(20, 1, !0), c.setUint16(22, a, !0), c.setUint32(24, t, !0), c.setUint32(28, t * r, !0), c.setUint16(32, r, !0), c.setUint16(34, 24, !0), C(36, "data"), c.setUint32(40, o, !0);
+  C(0, "RIFF"), c.setUint32(4, 36 + o, !0), C(8, "WAVE"), C(12, "fmt "), c.setUint32(16, 16, !0), c.setUint16(20, 1, !0), c.setUint16(22, a, !0), c.setUint32(24, t, !0), c.setUint32(28, t * r, !0), c.setUint16(32, r, !0), c.setUint16(34, l * 8, !0), C(36, "data"), c.setUint32(40, o, !0);
   let m = [];
   for (let x = 0; x < a; x++) m.push(e.getChannelData(x));
   let h = 44;
   for (let x = 0; x < n; x++) for (let I = 0; I < a; I++) {
     let D = m[I],
       P = Math.max(-1, Math.min(1, D?.[x] ?? 0));
-    (() => { let v = Math.round(Math.max(-1, Math.min(1, P)) * 8388607); c.setUint8(h, v & 255), c.setUint8(h + 1, v >> 8 & 255), c.setUint8(h + 2, v >> 16 & 255); })(), h += 3;
+    (() => { if (l === 2) { c.setInt16(h, Math.round(Math.max(-1, Math.min(1, P)) * 32767), !0); } else { let v = Math.round(Math.max(-1, Math.min(1, P)) * 8388607); c.setUint8(h, v & 255), c.setUint8(h + 1, v >> 8 & 255), c.setUint8(h + 2, v >> 16 & 255); } })(), h += l;
   }
   return new Blob([u], {
     type: "audio/wav"
   });
 }
-function g8(e, a = 192) {
+function g8(e, a = (window.__sbExportKbps || 192)) {
   let t = new Nv(2, e.sampleRate, a),
     n = e.getChannelData(0),
     l = e.numberOfChannels > 1 ? e.getChannelData(1) : n,
@@ -22432,7 +22432,9 @@ function s3() {
     dd = il({
       mutationFn: async s => await al.saveTake(s),
       onSuccess: s => {
-        lt(!1), Ye(new Date()), Qe(`Take ${s.takeNumber} saved to this session — it's stored in SetuBro, safe to close the app.`);
+        e.invalidateQueries({
+          queryKey: ["project"]
+        }), lt(!1), Ye(new Date()), Qe(`Take ${s.takeNumber} saved to this session — it's stored in SetuBro, safe to close the app.`);
       },
       onError: s => {
         lt(!1), Qe(`Couldn't save the take: ${s.message}`);
@@ -22656,7 +22658,7 @@ function s3() {
       let qe = 0;
       for (let ke of be) qe = Math.max(qe, ii(ke) + Gv(ke));
       if (qe <= 0) return null;
-      let we = 44100,
+      let we = (window.__sbExportRate === 48000 ? 48000 : 44100),
         Ae = new OfflineAudioContext(2, Math.ceil(qe * we), we),
         Fe = Ae.createGain();
       await __mt8EnsureGate(Ae);
@@ -26992,7 +26994,7 @@ panel.innerHTML=
  '<div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">'+
  '<button id="sb-ab" style="'+B+'">A/B compare</button><button id="sb-bypass" style="'+B+'">Bypass all</button>'+
  '<button id="sb-split" style="'+B+'">Split take (C)</button><button id="sb-dup" style="'+B+'">Duplicate take</button></div>'+
- '<div style="font-size:11px;opacity:.8;margin-top:8px;line-height:1.5">WAV mix + stems now export <b>24-bit</b>. '+
+ '<div style="font-size:11px;opacity:.8;margin-top:8px;line-height:1.5">WAV mix + stems export <b>16/24-bit</b> and MP3 <b>128–320 kbps</b> — choose in the EXPORT panel. '+
  'Shortcuts: Ctrl+Z/Y undo/redo · C split · L loop. Phone mic unproven until tested on device.</div>';
 var toastEl=document.createElement("div");toastEl.id="sb-toast";
 toastEl.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483002;background:"+DARK+
@@ -27168,5 +27170,250 @@ var st=document.createElement("style");st.textContent="button{min-height:24px}";
 document.head.appendChild(st);
 })();
 </script>
+<script id="sb-export-panel">
+/* SetuBro MultiTrack 8 — Export panel. © Setu
+   One clear EXPORT button (always visible on phone) opening a panel:
+   format WAV/MP3, MP3 bitrate 128/192/256/320 kbps, WAV 16/24-bit,
+   Mixdown or All Stems, file name. It drives the app's own export
+   buttons (same render/engine); bitrate/depth are read by the patched
+   encoders via window.__sbExportKbps / window.__sbExportWavBits.
+   Sample rate 44.1/48 kHz is applied to the offline render itself. */
+(function(){
+"use strict";
+if(window.__sbExportPanel)return; window.__sbExportPanel=true;
+var SETK="sb.export.settings";
+var state={format:"mp3",kbps:192,bits:24,mode:"mix",rate:44100};
+try{var sv=JSON.parse(localStorage.getItem(SETK)||"null");
+  if(sv){if(sv.format==="wav"||sv.format==="mp3")state.format=sv.format;
+    if([128,192,256,320].indexOf(sv.kbps)>=0)state.kbps=sv.kbps;
+    if(sv.bits===16||sv.bits===24)state.bits=sv.bits;
+    if(sv.mode==="mix"||sv.mode==="stems")state.mode=sv.mode;
+    if(sv.rate===44100||sv.rate===48000)state.rate=sv.rate;}}catch(e){}
+if(state.mode==="stems")state.format="wav";
+function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(state));}catch(e){}}
+function applyEncoders(){window.__sbExportKbps=state.kbps;window.__sbExportWavBits=state.bits;window.__sbExportRate=state.rate;}
+applyEncoders();
+function session(){try{return JSON.parse(localStorage.getItem("multitrack8.session.v1"));}catch(e){return null;}}
+function slug(s){return String(s||"").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase()||"studio-session";}
+function sessionName(){var s=session();return (s&&s.project&&s.project.name)||"Untitled Session";}
+function hasTake(){var s=session();return !!(s&&s.tracks&&s.tracks.some(function(t){return t.hasAudio;}));}
+var LABELS={wav:"Export mix as WAV",mp3:"Export mix as MP3",stems:"Export all tracks as stem WAV files"};
+function targetBtn(kind){
+  var all=document.querySelectorAll('button[aria-label="'+LABELS[kind]+'"]'),i,best=null;
+  for(i=0;i<all.length;i++){if(!all[i].disabled&&all[i].offsetParent!==null)return all[i];}
+  for(i=0;i<all.length;i++){if(!all[i].disabled)best=all[i];}
+  return best||all[0]||null;
+}
+var NAVY="#0d1b2e",NAVY2="#12263f",SILVER="#d7dde6",MUT="#93a5bb",GOLD="#c9a45c",LINE="rgba(215,221,230,.22)";
+var css=document.createElement("style");
+css.textContent=
+"#sb-export-btn{position:fixed;right:10px;bottom:150px;z-index:2147483000;box-sizing:border-box;"+
+"background:linear-gradient(180deg,#1a3a5f,#0d1b2e);color:#eef2f8;border:1px solid "+GOLD+";border-radius:999px;"+
+"padding:11px 18px;font:800 13px/1 system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;"+
+"box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);min-height:42px}"+
+"#sb-export-btn:active{transform:translateY(1px)}"+
+"#sb-export-wrap{position:fixed;inset:0;z-index:2147483005;background:rgba(4,8,14,.72);display:none;"+
+"align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}"+
+"#sb-export-card{box-sizing:border-box;width:100%;max-width:400px;max-height:88vh;overflow:auto;"+
+"background:linear-gradient(180deg,"+NAVY2+","+NAVY+");color:"+SILVER+";border:1px solid "+LINE+";"+
+"border-radius:14px;padding:16px 16px 14px;font:14px/1.45 system-ui,sans-serif;"+
+"box-shadow:0 18px 50px rgba(0,0,0,.65)}"+
+"#sb-export-card h2{margin:0;font:800 17px/1.2 system-ui,sans-serif;letter-spacing:.18em;color:#f2f5f9}"+
+".sbx-lab{font:700 10px/1 system-ui,sans-serif;letter-spacing:.2em;color:"+MUT+";margin:14px 0 7px}"+
+".sbx-row{display:flex;gap:6px;flex-wrap:wrap}"+
+".sbx-opt{flex:1 1 auto;box-sizing:border-box;background:rgba(255,255,255,.06);color:"+SILVER+";"+
+"border:1px solid "+LINE+";border-radius:8px;padding:10px 8px;font:700 13px/1 system-ui,sans-serif;"+
+"letter-spacing:.06em;cursor:pointer;min-height:40px}"+
+".sbx-opt[aria-pressed=\"true\"]{background:linear-gradient(180deg,#e8cf96,#c9a45c);color:#141a24;border-color:#e8cf96}"+
+".sbx-opt:disabled{opacity:.38;cursor:default}"+
+"#sb-export-name{box-sizing:border-box;width:100%;background:rgba(0,0,0,.35);color:#f2f5f9;"+
+"border:1px solid "+LINE+";border-radius:8px;padding:11px 12px;font:600 15px/1.2 system-ui,sans-serif}"+
+"#sb-export-note{margin-top:12px;font-size:12.5px;color:#f0d9a0;display:none}"+
+"#sb-export-preview{margin-top:6px;font-size:11.5px;color:"+MUT+";word-break:break-all}"+
+"#sb-export-go{box-sizing:border-box;width:100%;margin-top:16px;background:linear-gradient(180deg,#2e6db4,#174a7d);"+
+"color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:15px 12px;"+
+"font:800 16px/1 system-ui,sans-serif;letter-spacing:.16em;cursor:pointer;min-height:52px;"+
+"box-shadow:0 10px 24px rgba(0,0,0,.5)}"+
+"#sb-export-go:disabled{opacity:.42;cursor:default}"+
+"#sb-export-close{background:rgba(255,255,255,.07);color:"+SILVER+";border:1px solid "+LINE+";"+
+"border-radius:8px;width:38px;height:38px;font-size:18px;line-height:1;cursor:pointer;flex:0 0 auto}";
+document.head.appendChild(css);
+var btn=document.createElement("button");
+btn.id="sb-export-btn";btn.type="button";btn.textContent="\u2193 EXPORT";
+btn.setAttribute("aria-label","Open export panel");
+var wrap=document.createElement("div");wrap.id="sb-export-wrap";
+wrap.innerHTML=
+'<div id="sb-export-card" role="dialog" aria-label="Export panel">'+
+'<div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">EXPORT</h2>'+
+'<button id="sb-export-close" type="button" aria-label="Close export panel">\u00d7</button></div>'+
+'<div class="sbx-lab">WHAT</div><div class="sbx-row" role="group" aria-label="Mixdown or stems">'+
+'<button type="button" class="sbx-opt" data-k="mode" data-v="mix">Mixdown</button>'+
+'<button type="button" class="sbx-opt" data-k="mode" data-v="stems">All Stems</button></div>'+
+'<div class="sbx-lab">FORMAT</div><div class="sbx-row" role="group" aria-label="Format">'+
+'<button type="button" class="sbx-opt" data-k="format" data-v="wav">WAV</button>'+
+'<button type="button" class="sbx-opt" data-k="format" data-v="mp3">MP3</button></div>'+
+'<div id="sbx-kbps"><div class="sbx-lab">MP3 BITRATE</div><div class="sbx-row" role="group" aria-label="MP3 bitrate">'+
+[128,192,256,320].map(function(k){return '<button type="button" class="sbx-opt" data-k="kbps" data-v="'+k+'">'+k+' kbps</button>';}).join("")+
+'</div></div>'+
+'<div id="sbx-bits"><div class="sbx-lab">WAV BIT DEPTH</div><div class="sbx-row" role="group" aria-label="WAV bit depth">'+
+'<button type="button" class="sbx-opt" data-k="bits" data-v="16">16-bit</button>'+
+'<button type="button" class="sbx-opt" data-k="bits" data-v="24">24-bit</button></div></div>'+
+'<div class="sbx-lab">SAMPLE RATE</div><div class="sbx-row" role="group" aria-label="Sample rate">'+
+'<button type="button" class="sbx-opt" data-k="rate" data-v="44100">44.1 kHz</button>'+
+'<button type="button" class="sbx-opt" data-k="rate" data-v="48000">48 kHz</button></div>'+
+'<div class="sbx-lab">FILE NAME</div>'+
+'<input id="sb-export-name" type="text" autocomplete="off" aria-label="Export file name">'+
+'<div id="sb-export-preview"></div>'+
+'<div id="sb-export-note" role="status"></div>'+
+'<button id="sb-export-go" type="button">EXPORT</button>'+
+'<div style="margin-top:10px;font-size:11px;color:'+MUT+'">'+
+'Files save to your Downloads folder. <span style="float:right">\u00a9 Setu</span></div>'+
+'</div>';
+function mount(){
+  if(!document.body)return false;
+  if(!btn.parentNode)document.body.appendChild(btn);
+  if(!wrap.parentNode)document.body.appendChild(wrap);
+  place();return true;
+}
+/* Sit just above the fixed EDIT bar (its height wraps by width), so the
+   button never covers the edit bar, bottom dock, countdown or badge. */
+function place(){
+  var bar=document.getElementById("sb-editbar"),bottom=64;
+  if(bar){var r=bar.getBoundingClientRect();
+    if(r.height>0)bottom=Math.round(window.innerHeight-r.top)+10;}
+  btn.style.bottom=bottom+"px";
+}
+var placeTries=0,placeTimer=setInterval(function(){
+  if(mount()){place();if(++placeTries>20)clearInterval(placeTimer);}
+},300);
+window.addEventListener("resize",place);
+if(window.ResizeObserver){
+  var roTries=0,roTimer=setInterval(function(){
+    var bar=document.getElementById("sb-editbar");
+    if(bar){try{new ResizeObserver(place).observe(bar);}catch(e){}clearInterval(roTimer);}
+    else if(++roTries>20)clearInterval(roTimer);
+  },300);
+}
+var nameInput=null,lastSessionName="";
+function el(id){return document.getElementById(id);}
+function preview(){
+  var base=slug(nameInput?nameInput.value:"");
+  var rate=(state.rate===48000?"48 kHz":"44.1 kHz");
+  if(state.mode==="stems")return "Saves one WAV per track: "+base+"-<track>-stem.wav \u00b7 "+state.bits+"-bit \u00b7 "+rate;
+  return "Saves as: "+base+"."+state.format+
+    (state.format==="mp3"?" \u00b7 "+state.kbps+" kbps":" \u00b7 "+state.bits+"-bit")+" \u00b7 "+rate;
+}
+function refresh(){
+  if(!nameInput)nameInput=el("sb-export-name");
+  var opts=wrap.querySelectorAll(".sbx-opt"),i,o,k,v,on;
+  for(i=0;i<opts.length;i++){o=opts[i];k=o.getAttribute("data-k");v=o.getAttribute("data-v");
+    on=String(state[k])===v;o.setAttribute("aria-pressed",on?"true":"false");
+    if(k==="format"&&v==="mp3")o.disabled=(state.mode==="stems");}
+  el("sbx-kbps").style.display=(state.format==="mp3"&&state.mode==="mix")?"block":"none";
+  el("sbx-bits").style.display=(state.format==="wav"||state.mode==="stems")?"block":"none";
+  el("sb-export-preview").textContent=preview();
+  var kind=state.mode==="stems"?"stems":state.format;
+  var tb=targetBtn(kind),take=hasTake();
+  var busy=take&&(!tb||tb.disabled);
+  var note=el("sb-export-note"),go=el("sb-export-go");
+  if(!take){note.style.display="block";
+    note.textContent="Record a take first \u2014 then Export will save your mix or stems.";
+    go.disabled=true;go.textContent="EXPORT";}
+  else if(busy){note.style.display="block";
+    note.textContent="Export is busy right now (recording or rendering) \u2014 wait a moment.";
+    go.disabled=true;go.textContent="EXPORT";}
+  else{note.style.display=(state.mode==="stems")?"block":"none";
+    note.textContent="Stems are WAV, one file per track with a take.";
+    go.disabled=false;
+    go.textContent=state.mode==="stems"?("EXPORT STEMS \u00b7 WAV "+state.bits+"-BIT"):
+      ("EXPORT "+state.format.toUpperCase()+(state.format==="mp3"?(" \u00b7 "+state.kbps+" KBPS"):(" \u00b7 "+state.bits+"-BIT")));}
+}
+var poll=null;
+function openPanel(){
+  mount();place();
+  if(!nameInput)nameInput=el("sb-export-name");
+  var sn=sessionName();
+  if(nameInput&&(!nameInput.value||nameInput.value===lastSessionName))nameInput.value=sn;
+  lastSessionName=sn;
+  wrap.style.display="flex";refresh();
+  if(poll)clearInterval(poll);
+  poll=setInterval(function(){if(!document.hidden)refresh();},600);
+}
+function closePanel(){wrap.style.display="none";if(poll){clearInterval(poll);poll=null;}}
+btn.onclick=openPanel;
+wrap.addEventListener("click",function(e){if(e.target===wrap)closePanel();});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&wrap.style.display!=="none")closePanel();});
+/* Download rename: capture the app's own download anchor before it fires.
+   Web: rename the download attribute. APK (AndroidExport bridge): save
+   through the bridge with the chosen name, since WebView's download
+   listener cannot see the anchor's download name. */
+var pending=null;
+function newNameFor(orig){
+  if(!pending)return orig;
+  if(pending.mode==="stems"){
+    var pre=pending.sessionSlug+"-",rest=orig;
+    if(orig.indexOf(pre)===0)rest=orig.slice(pre.length);
+    return pending.base+"-"+rest;
+  }
+  return pending.base+"."+pending.format;
+}
+document.addEventListener("click",function(e){
+  if(!pending||Date.now()>pending.until)return;
+  var a=e.target&&e.target.closest?e.target.closest("a[download]"):null;
+  if(!a)return;
+  var orig=a.getAttribute("download")||"",name=newNameFor(orig);
+  window.__sbExportLast={name:name,original:orig,mode:pending.mode,
+    format:pending.format,kbps:state.kbps,bits:state.bits,rate:state.rate,at:Date.now()};
+  if(pending.mode==="mix")pending=null;else pending.until=Date.now()+120000;
+  if(window.AndroidExport&&window.AndroidExport.saveFile){
+    e.preventDefault();e.stopPropagation();
+    var href=a.href,mime=name.slice(-4)===".mp3"?"audio/mpeg":"audio/wav";
+    fetch(href).then(function(r){return r.blob();}).then(function(b){
+      var fr=new FileReader();
+      fr.onload=function(){try{window.AndroidExport.saveFile(name,mime,
+        String(fr.result).split(",")[1]);}catch(err){}};
+      fr.readAsDataURL(b);
+    }).catch(function(){
+      var a2=document.createElement("a");a2.href=href;a2.download=name;
+      document.body.appendChild(a2);a2.click();a2.remove();});
+  }else{
+    a.download=name;
+  }
+},true);
+function wire(){
+  el("sb-export-close").onclick=closePanel;
+  if(!nameInput)nameInput=el("sb-export-name");
+  nameInput.addEventListener("input",function(){
+    el("sb-export-preview").textContent=preview();});
+  var opts=wrap.querySelectorAll(".sbx-opt"),i;
+  for(i=0;i<opts.length;i++)(function(o){
+    o.onclick=function(){
+      var k=o.getAttribute("data-k"),v=o.getAttribute("data-v");
+      if(k==="kbps"||k==="bits"||k==="rate")state[k]=parseInt(v,10);else state[k]=v;
+      if(state.mode==="stems")state.format="wav";
+      saveSet();applyEncoders();refresh();
+    };})(opts[i]);
+  el("sb-export-go").onclick=function(){
+    var kind=state.mode==="stems"?"stems":state.format;
+    var tb=targetBtn(kind);
+    if(!tb||tb.disabled){refresh();return;}
+    applyEncoders();
+    pending={base:slug(nameInput.value),mode:state.mode,format:state.format,
+      sessionSlug:slug(sessionName()),until:Date.now()+180000};
+    closePanel();
+    tb.click();
+  };
+}
+if(document.body){mount();wire();}
+else document.addEventListener("DOMContentLoaded",function(){mount();wire();});
+window.__sbExportApi={open:openPanel,close:closePanel,refresh:refresh,
+  state:function(){return JSON.parse(JSON.stringify(state));},
+  set:function(p){for(var k in p)state[k]=p[k];
+    if(state.mode==="stems")state.format="wav";
+    saveSet();applyEncoders();refresh();}};
+})();
+</script>
+
 </body>
 </html>
